@@ -58,7 +58,7 @@ public static class CollectionMenu
     {
         var actions = App.GetService<IMediaItemActions>();
         var pins = App.GetService<ISidebarPinActions>();
-        var menu = new MenuFlyout { MenuFlyoutPresenterStyle = TrackMenu.PresenterStyle };
+        var menu = new MenuFlyout { ShouldConstrainToRootBounds = HushMusic.App.Services.Shell.DesignSystems.IsLiquidActive, MenuFlyoutPresenterStyle = TrackMenu.PresenterStyle };
         if (item is Album or Playlist)
         {
             menu.Items.Add(Item("Play", "", () => actions.PlayAsync(item)));

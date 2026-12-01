@@ -160,7 +160,7 @@ public static class TrackMenu
 
         var actions = App.GetService<IMediaItemActions>();
         IReadOnlyList<Track> single = [track];
-        var menu = new MenuFlyout { MenuFlyoutPresenterStyle = PresenterStyle };
+        var menu = new MenuFlyout { ShouldConstrainToRootBounds = HushMusic.App.Services.Shell.DesignSystems.IsLiquidActive, MenuFlyoutPresenterStyle = PresenterStyle };
 
         menu.Items.Add(Item("Play", "", () => host is not null ? host.PlayFromTrackAsync(track) : actions.PlayTrackAsync(track)));
         menu.Items.Add(Item("Play next", "", () => actions.PlayNext(single)));
@@ -227,7 +227,7 @@ public static class TrackMenu
     // Right-click on one of several selected songs: the actions of the selection bar.
     private static MenuFlyout CreateSelectionMenu(TrackSelection selection)
     {
-        var menu = new MenuFlyout { MenuFlyoutPresenterStyle = PresenterStyle };
+        var menu = new MenuFlyout { ShouldConstrainToRootBounds = HushMusic.App.Services.Shell.DesignSystems.IsLiquidActive, MenuFlyoutPresenterStyle = PresenterStyle };
         menu.Items.Add(Item($"Play {selection.Count} songs", "", () => selection.PlayCommand.ExecuteAsync(null)));
         menu.Items.Add(Item("Play next", "", () => selection.PlayNextCommand.Execute(null)));
         menu.Items.Add(Item("Add to queue", "", () => selection.AddToQueueCommand.Execute(null)));
@@ -253,7 +253,7 @@ public static class TrackMenu
     {
         var favorites = App.GetService<IRadioFavorites>();
         var notifications = App.GetService<INotificationService>();
-        var menu = new MenuFlyout { MenuFlyoutPresenterStyle = PresenterStyle };
+        var menu = new MenuFlyout { ShouldConstrainToRootBounds = HushMusic.App.Services.Shell.DesignSystems.IsLiquidActive, MenuFlyoutPresenterStyle = PresenterStyle };
         var isFavorite = favorites.Contains(station.Id);
         menu.Items.Add(Item(isFavorite ? "Remove from favourites" : "Add to favourites", isFavorite ? "\uEB52" : "\uEB51", async () =>
         {

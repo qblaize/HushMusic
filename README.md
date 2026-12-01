@@ -120,7 +120,12 @@ Windows taskbar.
 
 **Windows**
 
-- Two designs: Hush's own, or the standard Windows 11 look (Mica, Segoe UI, stock controls). Settings → Appearance → Design.
+- Three designs (Settings → Appearance → Design): Hush's own; the standard Windows 11 look (Mica, Segoe UI, stock
+  controls); or **Hush Liquid**, Apple-style liquid glass that bends what is behind it at its curved edges: the
+  floating sidebar and player bar, buttons, segmented controls, search, menus, dialogs, notifications and Now Playing.
+  Settings → Appearance → **Glass** goes from clear to frosted, and **Customize the glass** tunes every optical setting
+  (refraction, edge width, thickness, highlights, tint and more) live, separately for light and dark. Glass turns
+  solid while Windows transparency effects are off or energy saver is on.
 - Light, Dark or Auto theme. The accent colour follows the album art, or pick one of five presets or your Windows accent colour.
 - Standard or Minimal player layout. Minimal docks a simple player bar (cover, title, previous / play / next, volume) and keeps Now Playing to the cover and controls.
 - Media keys and the Windows media flyout, taskbar thumbnail buttons and progress.

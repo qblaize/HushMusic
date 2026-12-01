@@ -35,7 +35,8 @@
             <Border
                 x:Name="PanelSurface"
                 Background="{ThemeResource GlassStrongBrush}"
-                BorderBrush="{ThemeResource SeparatorBrush}"
+                helpers:LiquidGlass.IsShaped="True"
+                BorderBrush="{ThemeResource GlassRimBrush}"
                 BorderThickness="1"
                 CornerRadius="{StaticResource RadiusXL}"
                 Shadow="{StaticResource ShellShadow}"

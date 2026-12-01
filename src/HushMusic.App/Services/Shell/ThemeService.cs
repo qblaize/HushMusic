@@ -123,7 +123,7 @@ public sealed class ThemeService(ISettingsService settings, IUiDispatcher dispat
         }
     }
 
-    // Hush: caption buttons blend into the chrome (no fill, secondary glyphs, a faint hover fill).
+    // Hush and Hush Liquid: caption buttons blend into the chrome (no fill, secondary glyphs, a faint hover fill).
     // Windows: the stock buttons for the theme, transparent over the Mica.
     private static void StyleCaptionButtons(AppWindowTitleBar titleBar, ElementTheme theme)
     {
@@ -145,15 +145,15 @@ public sealed class ThemeService(ISettingsService settings, IUiDispatcher dispat
             return;
         }
 
-        titleBar.ButtonForegroundColor = Get("TextSecondaryColor", ColorHelper.FromArgb(0xFF, 0xA1, 0xA1, 0xA6));
-        titleBar.ButtonInactiveForegroundColor = Get("TextTertiaryColor", ColorHelper.FromArgb(0xFF, 0x6E, 0x6E, 0x73));
-
-        // Hover/pressed colours may not honour alpha, so pre-blend the translucent fills over the window background.
+        // Caption colours may not honour alpha, so pre-blend translucent ones (fills; Hush Liquid's text colours) over the
+        // window background. Opaque colours come out as they are.
         var background = Get("AppBackgroundColor", light ? Colors.White : ColorHelper.FromArgb(0xFF, 0x0B, 0x0B, 0x0C));
+        titleBar.ButtonForegroundColor = Over(Get("TextSecondaryColor", ColorHelper.FromArgb(0xFF, 0xA1, 0xA1, 0xA6)), background);
+        titleBar.ButtonInactiveForegroundColor = Over(Get("TextTertiaryColor", ColorHelper.FromArgb(0xFF, 0x6E, 0x6E, 0x73)), background);
         titleBar.ButtonHoverBackgroundColor = Over(Get("HoverFillColor", ColorHelper.FromArgb(0x0F, 0x80, 0x80, 0x80)), background);
-        titleBar.ButtonHoverForegroundColor = Get("TextPrimaryColor", light ? Colors.Black : Colors.White);
+        titleBar.ButtonHoverForegroundColor = Over(Get("TextPrimaryColor", light ? Colors.Black : Colors.White), background);
         titleBar.ButtonPressedBackgroundColor = Over(Get("PressedFillColor", ColorHelper.FromArgb(0x08, 0x80, 0x80, 0x80)), background);
-        titleBar.ButtonPressedForegroundColor = Get("TextSecondaryColor", ColorHelper.FromArgb(0xFF, 0x80, 0x80, 0x80));
+        titleBar.ButtonPressedForegroundColor = Over(Get("TextSecondaryColor", ColorHelper.FromArgb(0xFF, 0x80, 0x80, 0x80)), background);
     }
 
     private static Color Over(Color fill, Color background)

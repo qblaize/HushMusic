@@ -191,7 +191,7 @@ internal sealed class EdgeFade
         {
             try
             {
-                var factory = compositor.CreateEffectFactory(BlurEffect.Create(new CompositionEffectSourceParameter("content"), BlurAmount));
+                var factory = compositor.CreateEffectFactory(Direct2DEffect.GaussianBlur(new CompositionEffectSourceParameter("content"), BlurAmount));
                 if (factory.LoadStatus == CompositionEffectFactoryLoadStatus.Success)
                 {
                     s_blurFactory = factory;

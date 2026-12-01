@@ -65,6 +65,7 @@ public sealed partial class SettingsViewModel : ViewModelBase, INavigationAware
         ILyricsService lyrics,
         SmartSkipSettingsViewModel smartSkip,
         BlockedArtistsSettingsViewModel blockedArtists,
+        GlassTuningViewModel glassTuning,
         INotificationService notifications,
         ILogger<SettingsViewModel> logger)
         : base(notifications)
@@ -83,6 +84,7 @@ public sealed partial class SettingsViewModel : ViewModelBase, INavigationAware
         _logger = logger;
         Account = account;
         SmartSkip = smartSkip;
+        GlassTuning = glassTuning;
         BlockedArtists = blockedArtists;
         AccentSwatches = BuildAccentSwatches();
         Hotkeys = [.. GlobalHotkeyMap.Actions.Select(a => new HotkeySettingViewModel(a, OnHotkeyEdited, hotkeys.Pause))];
@@ -92,6 +94,9 @@ public sealed partial class SettingsViewModel : ViewModelBase, INavigationAware
 
     /// <summary>Playback: smart skip and the songs it leaves out.</summary>
     public SmartSkipSettingsViewModel SmartSkip { get; }
+
+    /// <summary>Settings → Appearance → Customize the glass (Hush Liquid).</summary>
+    public GlassTuningViewModel GlassTuning { get; }
 
     /// <summary>Playback: the artists whose songs radio, autoplay and the weekly mix leave out.</summary>
     public BlockedArtistsSettingsViewModel BlockedArtists { get; }
@@ -105,11 +110,9 @@ public sealed partial class SettingsViewModel : ViewModelBase, INavigationAware
         new("System", "Auto"),
     ];
 
+    /// <summary>Hush, Windows, Hush Liquid (Settings → Appearance → Design).</summary>
     public IReadOnlyList<SettingsChoice> DesignSystemOptions { get; } =
-    [
-        new(DesignSystems.Hush, "Hush"),
-        new(DesignSystems.Windows, "Windows"),
-    ];
+        [.. DesignSystemSetting.All.Select(design => new SettingsChoice(design, DesignSystemSetting.Label(design)))];
 
     public IReadOnlyList<SettingsChoice> PlayerLayoutOptions { get; } =
     [
@@ -155,8 +158,33 @@ public sealed partial class SettingsViewModel : ViewModelBase, INavigationAware
     };
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(IsDesignRestartPending))]
+    [NotifyPropertyChangedFor(nameof(IsDesignRestartPending), nameof(DesignSystemIndex))]
     public partial string DesignSystem { get; set; } = DesignSystems.Hush;
+
+    /// <summary>Index of <see cref="DesignSystem"/> in <see cref="DesignSystemOptions"/> (the Design drop-down's SelectedIndex).</summary>
+    public int DesignSystemIndex
+    {
+        get
+        {
+            for (var i = 0; i < DesignSystemOptions.Count; i++)
+            {
+                if (DesignSystemOptions[i].Value == DesignSystem)
+                {
+                    return i;
+                }
+            }
+
+            return -1;
+        }
+
+        set
+        {
+            if (value >= 0 && value < DesignSystemOptions.Count)
+            {
+                DesignSystem = DesignSystemOptions[value].Value;
+            }
+        }
+    }
 
     /// <summary>The chosen design differs from the one the app started with.</summary>
     public bool IsDesignRestartPending => DesignSystem != DesignSystems.Active;
@@ -203,6 +231,13 @@ public sealed partial class SettingsViewModel : ViewModelBase, INavigationAware
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(CrossfadeLabel))]
     public partial double CrossfadeSeconds { get; set; }
+
+    /// <summary>Hush Liquid's glass, 0 (clear) to 100 (frosted); applied live.</summary>
+    [ObservableProperty]
+    public partial double GlassFrostPercent { get; set; }
+
+    /// <summary>The app runs Hush Liquid: its glass setting shows.</summary>
+    public bool IsLiquidDesign => HushMusic.App.Services.Shell.DesignSystems.IsLiquidActive;
 
     public string CrossfadeLabel => CrossfadeSeconds < 0.5 ? "Off" : $"{CrossfadeSeconds:0} s";
 
@@ -409,6 +444,7 @@ public sealed partial class SettingsViewModel : ViewModelBase, INavigationAware
         UseAccountForStreams = current.UseAccountForStreams;
         NormalizeVolume = current.NormalizeVolume;
         CrossfadeSeconds = Math.Clamp(Math.Round(current.CrossfadeSeconds), 0, 12);
+        GlassFrostPercent = Math.Round(Math.Clamp(current.LiquidGlassFrost, 0, 1) * 100);
         _audioOutput = AudioOutputChoice.Normalize(current.AudioOutputDeviceId);
         ShowAudioOutputs(null);
         AutoplayWhenQueueEnds = current.AutoplayWhenQueueEnds;
@@ -435,6 +471,7 @@ public sealed partial class SettingsViewModel : ViewModelBase, INavigationAware
         {
             _subscribed = true;
             _theme.ThemeChanged += OnAppThemeChanged;
+            GlassTuning.Attach();
             SystemAccent.Changed += OnSystemAccentChanged;
             _lastFm.StateChanged += OnLastFmStateChanged;
             _settings.Changed += OnSettingsChanged;
@@ -460,6 +497,7 @@ public sealed partial class SettingsViewModel : ViewModelBase, INavigationAware
         {
             _subscribed = false;
             _theme.ThemeChanged -= OnAppThemeChanged;
+            GlassTuning.Detach();
             SystemAccent.Changed -= OnSystemAccentChanged;
             _lastFm.StateChanged -= OnLastFmStateChanged;
             _settings.Changed -= OnSettingsChanged;
@@ -725,6 +763,13 @@ public sealed partial class SettingsViewModel : ViewModelBase, INavigationAware
     partial void OnNormalizeVolumeChanged(bool value) => Save(s => s.NormalizeVolume = value);
 
     partial void OnCrossfadeSecondsChanged(double value) => Save(s => s.CrossfadeSeconds = Math.Clamp(Math.Round(value), 0, 12));
+
+    partial void OnGlassFrostPercentChanged(double value)
+    {
+        var frost = Math.Clamp(value, 0, 100) / 100;
+        HushMusic.App.Helpers.LiquidGlassTuning.SetFrost(frost);
+        Save(s => s.LiquidGlassFrost = frost);
+    }
 
     partial void OnAudioOutputIndexChanged(int value)
     {

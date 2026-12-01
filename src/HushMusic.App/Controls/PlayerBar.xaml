@@ -42,14 +42,7 @@
             </VisualStateGroup>
         </VisualStateManager.VisualStateGroups>
 
-        <Border
-            Padding="14,0,14,0"
-            Background="{ThemeResource GlassBrush}"
-            BorderBrush="{ThemeResource SeparatorBrush}"
-            BorderThickness="1"
-            CornerRadius="{StaticResource RadiusLarge}"
-            Shadow="{StaticResource ShellShadow}"
-            Translation="0,0,24">
+        <Border Style="{StaticResource PlayerBarSurfaceStyle}" Translation="0,0,24">
             <Grid ColumnSpacing="16">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" MinWidth="200" />

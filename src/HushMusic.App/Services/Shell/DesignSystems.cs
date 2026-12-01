@@ -4,31 +4,35 @@ using System.Globalization;
 using System.Runtime.InteropServices;
 using Microsoft.Windows.AppLifecycle;
 using Windows.ApplicationModel.Core;
+using HushMusic.Core.Services;
 
 namespace HushMusic.App.Services.Shell;
 
 /// <summary>
-/// The two looks of the app: Hush's own design, or the stock Windows 11 (Fluent) one. The choice is stored in
-/// <see cref="Core.Abstractions.AppSettings.DesignSystem"/> and applied once at startup, before the window is created.
+/// The three looks of the app: Hush's own design, the stock Windows 11 (Fluent) one, or Hush Liquid (Hush with
+/// translucent floating glass). The choice is stored in <see cref="Core.Abstractions.AppSettings.DesignSystem"/>
+/// (values: <see cref="DesignSystemSetting"/>) and applied once at startup, before the window is created.
 /// </summary>
 public static class DesignSystems
 {
-    public const string Hush = "Hush";
+    public const string Hush = DesignSystemSetting.Hush;
 
-    public const string Windows = "Windows";
+    public const string Windows = DesignSystemSetting.Windows;
+
+    public const string Liquid = DesignSystemSetting.Liquid;
 
     /// <summary>A restarted copy gets <c>--restart-after &lt;process id&gt;</c> and waits for that process to exit.</summary>
     public const string RestartArgument = "--restart-after";
 
     private static readonly TimeSpan RestartWait = TimeSpan.FromSeconds(15);
 
-    // Each Hush dictionary merged in App.xaml, and the Windows design's dictionary that redefines its keys.
-    private static readonly Dictionary<string, string> Overrides = new(StringComparer.OrdinalIgnoreCase)
+    // The dictionaries App.xaml merges that a design may redefine (Resources/<folder>/ holds one file per name).
+    private static readonly HashSet<string> Overridable = new(StringComparer.OrdinalIgnoreCase)
     {
-        ["ms-appx:///Resources/Theme.xaml"] = "ms-appx:///Resources/Fluent/Theme.xaml",
-        ["ms-appx:///Resources/Styles.xaml"] = "ms-appx:///Resources/Fluent/Styles.xaml",
-        ["ms-appx:///Resources/ShellResources.xaml"] = "ms-appx:///Resources/Fluent/ShellResources.xaml",
-        ["ms-appx:///Resources/PageResources.xaml"] = "ms-appx:///Resources/Fluent/PageResources.xaml",
+        "ms-appx:///Resources/Theme.xaml",
+        "ms-appx:///Resources/Styles.xaml",
+        "ms-appx:///Resources/ShellResources.xaml",
+        "ms-appx:///Resources/PageResources.xaml",
     };
 
     // Theme.xaml gives stock controls Hush's violet. These are system resources, not entries of the stock dictionary.
@@ -48,28 +52,41 @@ public static class DesignSystems
 
     public static bool IsWindowsActive => IsWindows(Active);
 
-    public static bool IsWindows(string? value) => string.Equals(value, Windows, StringComparison.OrdinalIgnoreCase);
+    /// <summary>Hush Liquid is running. The one switch for code that must differ in that design.</summary>
+    public static bool IsLiquidActive => DesignSystemSetting.IsLiquid(Active);
 
-    public static string Normalize(string? value) => IsWindows(value) ? Windows : Hush;
+    public static bool IsWindows(string? value) => DesignSystemSetting.IsWindows(value);
+
+    public static bool IsLiquid(string? value) => DesignSystemSetting.IsLiquid(value);
+
+    public static string Normalize(string? value) => DesignSystemSetting.Normalize(value);
 
     /// <summary>
-    /// Puts the Windows design over the Hush dictionaries merged in App.xaml. Call once, before any window or page exists.
-    /// Returns how many stock overrides were dropped from the Hush theme.
+    /// Puts <paramref name="design"/>'s override dictionaries over the Hush dictionaries merged in App.xaml. Call once,
+    /// before any window or page exists. Does nothing for Hush. Returns how many stock overrides were dropped from the
+    /// Hush theme (Windows design only).
     /// </summary>
     /// <remarks>
-    /// Resources/Fluent has one dictionary per Hush dictionary, redefining its keys with Fluent values. Each is merged right
-    /// after the dictionary it overrides, and the Hush dictionaries after that are loaded again, so their StaticResource
-    /// references (BasedOn styles, setter values) find the overrides whether XAML resolves them on load or on first use.
-    /// The Hush theme also restyles stock keys (Fluent brushes, the type ramp, corner radii, the accent): those entries are
-    /// dropped, so stock controls get their own values and the Windows accent colour.
+    /// Resources/Fluent (Windows) and Resources/Liquid (Hush Liquid) each have one dictionary per Hush dictionary,
+    /// redefining the keys that design changes. Each is merged right after the dictionary it overrides, and the Hush
+    /// dictionaries after that are loaded again, so their StaticResource references (BasedOn styles, setter values) find
+    /// the overrides whether XAML resolves them on load or on first use.
+    /// The Hush theme also restyles stock keys (Fluent brushes, the type ramp, corner radii, the accent). The Windows
+    /// design drops those entries, so stock controls get their own values and the Windows accent colour; Hush Liquid
+    /// keeps them and builds on them.
     /// </remarks>
-    public static int UseWindowsResources(ResourceDictionary resources)
+    public static int UseDesignResources(ResourceDictionary resources, string design)
     {
+        if (DesignSystemSetting.OverrideFolder(design) is not { } folder)
+        {
+            return 0;
+        }
+
         var merged = resources.MergedDictionaries;
         var first = -1;
         for (var i = 0; i < merged.Count && first < 0; i++)
         {
-            if (Overrides.ContainsKey(SourceOf(merged[i])))
+            if (Overridable.Contains(SourceOf(merged[i])))
             {
                 first = i;
             }
@@ -81,7 +98,7 @@ public static class DesignSystems
         }
 
         var original = merged.ToList();
-        var dropped = DropStockOverrides(merged[first], original.Take(first).ToList());
+        var dropped = DesignSystemSetting.UsesStockControls(design) ? DropStockOverrides(merged[first], original.Take(first).ToList()) : 0;
         try
         {
             while (merged.Count > first + 1)
@@ -89,20 +106,21 @@ public static class DesignSystems
                 merged.RemoveAt(merged.Count - 1);
             }
 
-            merged.Add(Load(Overrides[SourceOf(original[first])]));
+            merged.Add(Load(OverrideOf(SourceOf(original[first]), folder)));
             foreach (var dictionary in original.Skip(first + 1))
             {
                 var source = SourceOf(dictionary);
                 merged.Add(source.Length > 0 ? Load(source) : dictionary);
-                if (Overrides.TryGetValue(source, out var windows))
+                if (Overridable.Contains(source))
                 {
-                    merged.Add(Load(windows));
+                    merged.Add(Load(OverrideOf(source, folder)));
                 }
             }
         }
         catch
         {
-            // Back to the dictionaries App.xaml loaded, so the app still starts in the Hush design (stock controls stay stock).
+            // Back to the dictionaries App.xaml loaded, so the app still starts in the Hush design. Entries dropped from
+            // the Hush theme stay dropped (stock controls keep their stock look); everything else is Hush.
             merged.Clear();
             original.ForEach(merged.Add);
             throw;
@@ -210,6 +228,9 @@ public static class DesignSystems
         || dictionary.MergedDictionaries.Any(merged => Defines(merged, key));
 
     private static ResourceDictionary Load(string source) => new() { Source = new Uri(source) };
+
+    private static string OverrideOf(string source, string folder) =>
+        DesignSystemSetting.OverrideSource(source, folder) ?? throw new InvalidOperationException($"No {folder} override for {source}");
 
     private static string SourceOf(ResourceDictionary dictionary) => dictionary.Source?.OriginalString ?? string.Empty;
 

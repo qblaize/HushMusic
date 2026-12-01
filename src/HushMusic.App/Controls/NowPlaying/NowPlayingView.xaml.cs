@@ -44,6 +44,14 @@ public sealed partial class NowPlayingView : UserControl
     public NowPlayingView()
     {
         InitializeComponent();
+        if (Services.Shell.DesignSystems.IsLiquidActive)
+        {
+            TabsPanel.Margin = new Thickness(0, 16, 16, 16);
+            TabsPanel.CornerRadius = new CornerRadius(24);
+            LiquidGlass.SetSurface(TabsPanel, "NowPlayingPanelGlassBrush");
+            PanelScrim.Visibility = Visibility.Collapsed;
+        }
+
         _pulse = new NowPlayingPulse(Root, Backdrop, Glow, ViewModel.Pulse);
         Backdrop.Animate = false;
         HeroArt.Animate = false;
@@ -445,7 +453,7 @@ public sealed partial class NowPlayingView : UserControl
         TabsPanel.Visibility = _panelProgress > 0.001 ? Visibility.Visible : Visibility.Collapsed;
         PanelScrim.Width = _panelWidth + ScrimReach;
         PanelScrim.Opacity = _panelProgress;
-        PanelScrim.Visibility = TabsPanel.Visibility;
+        PanelScrim.Visibility = Services.Shell.DesignSystems.IsLiquidActive ? Visibility.Collapsed : TabsPanel.Visibility;
     }
 
     private void OnPlayerAreaSizeChanged(object sender, SizeChangedEventArgs e)

@@ -97,7 +97,7 @@
         </Style>
 
         <!--  Right-click, or the "More options" button on the artwork.  -->
-        <MenuFlyout x:Key="StationMenu" MenuFlyoutPresenterStyle="{StaticResource AppMenuFlyoutPresenterStyle}">
+        <MenuFlyout ShouldConstrainToRootBounds="{StaticResource MenusInWindow}" x:Key="StationMenu" MenuFlyoutPresenterStyle="{StaticResource AppMenuFlyoutPresenterStyle}">
             <MenuFlyoutItem
                 Command="{x:Bind Item.PlayCommand, Mode=OneWay}"
                 Style="{StaticResource AppMenuFlyoutItemStyle}"

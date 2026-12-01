@@ -8,7 +8,7 @@
     Width="{StaticResource SidebarWidth}">
 
     <!--  Fixed-width icon rail. It never expands; labels appear next to the icons on hover (see ShellPage).  -->
-    <Grid>
+    <Grid x:Name="Surface" Style="{StaticResource RailSurfaceStyle}">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
@@ -145,7 +145,7 @@
                                 Style="{StaticResource RailButtonStyle}"
                                 Unloaded="OnPinUnloaded">
                                 <shell:RailButton.ContextFlyout>
-                                    <MenuFlyout MenuFlyoutPresenterStyle="{StaticResource AppMenuFlyoutPresenterStyle}">
+                                    <MenuFlyout ShouldConstrainToRootBounds="{StaticResource MenusInWindow}" MenuFlyoutPresenterStyle="{StaticResource AppMenuFlyoutPresenterStyle}">
                                         <MenuFlyoutItem
                                             AutomationProperties.AutomationId="PinUnpin"
                                             Command="{x:Bind UnpinCommand}"

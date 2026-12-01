@@ -69,7 +69,7 @@ public sealed partial class SettingsPage : Page
 
         var up = new MenuFlyoutItem { Text = "Move up", Icon = new FontIcon { Glyph = "\uE74A" } };
         var down = new MenuFlyoutItem { Text = "Move down", Icon = new FontIcon { Glyph = "\uE74B" } };
-        var menu = new MenuFlyout { Items = { up, down } };
+        var menu = new MenuFlyout { ShouldConstrainToRootBounds = HushMusic.App.Services.Shell.DesignSystems.IsLiquidActive, Items = { up, down } };
         menu.Opening += (_, _) =>
         {
             var item = SourceOf(menu);

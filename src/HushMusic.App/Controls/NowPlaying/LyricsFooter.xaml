@@ -56,7 +56,7 @@
                 Style="{StaticResource TextActionButtonStyle}"
                 ToolTipService.ToolTip="Show this song's lyrics from another source">
                 <Button.Flyout>
-                    <MenuFlyout
+                    <MenuFlyout ShouldConstrainToRootBounds="{StaticResource MenusInWindow}"
                         x:Name="SourceMenu"
                         Closed="OnSourceMenuClosed"
                         Opening="OnSourceMenuOpening"

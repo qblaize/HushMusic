@@ -2,6 +2,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using Microsoft.UI.Dispatching;
+using HushMusic.App.Helpers;
 using HushMusic.App.Hosting;
 using HushMusic.App.Services.Performance;
 using HushMusic.App.Services.Shell;
@@ -61,6 +62,7 @@ public partial class App : Application
         await settings.LoadAsync();
         AppHost.ApplyLogLevel(Services, settings.Current.LogLevel);
         ApplyDesignSystem(settings.Current.DesignSystem);
+        LiquidGlassTuning.Apply(settings.Current.LiquidGlassFrost, settings.Current.LiquidGlassDark, settings.Current.LiquidGlassLight);
         startup.Mark("settings");
 
         // The player sets up Media Foundation (two MediaPlayers and the system media controls), which takes a while:
@@ -114,21 +116,22 @@ public partial class App : Application
     // The design can't change while running: its resources must be in place before the first window or page loads.
     private void ApplyDesignSystem(string? setting)
     {
-        DesignSystems.Active = DesignSystems.Normalize(setting);
-        if (!DesignSystems.IsWindowsActive)
+        var design = DesignSystems.Normalize(setting);
+        DesignSystems.Active = design;
+        if (design == DesignSystems.Hush)
         {
             return;
         }
 
         try
         {
-            var dropped = DesignSystems.UseWindowsResources(Resources);
-            _logger?.LogInformation("Design: Windows ({Dropped} stock overrides of the Hush theme dropped)", dropped);
+            var dropped = DesignSystems.UseDesignResources(Resources, design);
+            _logger?.LogInformation("Design: {Design} ({Dropped} stock overrides of the Hush theme dropped)", design, dropped);
         }
         catch (Exception ex)
         {
             DesignSystems.Active = DesignSystems.Hush;
-            _logger?.LogError(ex, "Could not load the Windows design");
+            _logger?.LogError(ex, "Could not load the {Design} design", design);
         }
     }
 

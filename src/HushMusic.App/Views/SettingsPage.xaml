@@ -98,12 +98,109 @@
                     Text="{x:Bind helpers:Format.SectionHeader('Appearance')}" />
                 <Border Style="{StaticResource SettingsGroupStyle}">
                     <StackPanel>
-                        <settings:SettingsRow Title="Design" Description="Hush's own look, or the standard Windows 11 look (Mica, Segoe UI, stock controls).">
-                            <settings:SegmentedPicker
+                        <settings:SettingsRow Title="Design" Description="Hush's own look, the standard Windows 11 look, or Hush Liquid: translucent glass that floats over the app.">
+                            <ComboBox
+                                MinWidth="160"
                                 AutomationProperties.AutomationId="DesignSystemPicker"
-                                Options="{x:Bind ViewModel.DesignSystemOptions}"
-                                SelectedValue="{x:Bind ViewModel.DesignSystem, Mode=TwoWay}" />
+                                AutomationProperties.Name="Design"
+                                ItemsSource="{x:Bind ViewModel.DesignSystemOptions}"
+                                SelectedIndex="{x:Bind ViewModel.DesignSystemIndex, Mode=TwoWay}">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate x:DataType="settings:SettingsChoice">
+                                        <TextBlock Text="{x:Bind Label}" />
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
                         </settings:SettingsRow>
+                        <settings:SettingsRow
+                            Title="Glass"
+                            Description="How much the glass blurs what is behind it."
+                            Visibility="{x:Bind ViewModel.IsLiquidDesign}">
+                            <StackPanel Orientation="Horizontal" Spacing="10">
+                                <TextBlock VerticalAlignment="Center" Style="{StaticResource FootnoteStyle}" Text="Clear" />
+                                <Slider
+                                    Width="160"
+                                    VerticalAlignment="Center"
+                                    AutomationProperties.AutomationId="GlassFrostSlider"
+                                    AutomationProperties.Name="Glass, clear to frosted"
+                                    Maximum="100"
+                                    Minimum="0"
+                                    StepFrequency="1"
+                                    Value="{x:Bind ViewModel.GlassFrostPercent, Mode=TwoWay}" />
+                                <TextBlock VerticalAlignment="Center" Style="{StaticResource FootnoteStyle}" Text="Frosted" />
+                            </StackPanel>
+                        </settings:SettingsRow>
+                        <settings:SettingsRow
+                            Title="Customize the glass"
+                            Description="Every optical setting, live, for the theme on screen."
+                            Visibility="{x:Bind ViewModel.IsLiquidDesign}">
+                            <Button
+                                AutomationProperties.AutomationId="GlassTuningToggle"
+                                Command="{x:Bind ViewModel.GlassTuning.ToggleCommand}"
+                                Content="{x:Bind ViewModel.GlassTuning.ToggleText, Mode=OneWay}"
+                                Style="{StaticResource PillSecondaryButtonStyle}" />
+                        </settings:SettingsRow>
+                        <StackPanel
+                            Padding="16,0,16,14"
+                            Spacing="2"
+                            Visibility="{x:Bind ViewModel.GlassTuning.IsOpen, Mode=OneWay}">
+                            <Grid ColumnSpacing="12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock
+                                    VerticalAlignment="Center"
+                                    Style="{StaticResource FootnoteStyle}"
+                                    Text="{x:Bind ViewModel.GlassTuning.Heading, Mode=OneWay}"
+                                    TextWrapping="Wrap" />
+                                <Button
+                                    Grid.Column="1"
+                                    AutomationProperties.AutomationId="GlassTuningReset"
+                                    Command="{x:Bind ViewModel.GlassTuning.ResetCommand}"
+                                    Content="Reset"
+                                    Style="{StaticResource TextActionButtonStyle}" />
+                            </Grid>
+                            <ItemsControl IsTabStop="False" ItemsSource="{x:Bind ViewModel.GlassTuning.Items}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="viewmodels:GlassParameterItem">
+                                        <StackPanel>
+                                            <TextBlock
+                                                Margin="0,14,0,4"
+                                                Style="{StaticResource EyebrowStyle}"
+                                                Text="{x:Bind Group}"
+                                                Visibility="{x:Bind StartsGroup}" />
+                                            <Grid ColumnSpacing="12">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="170" />
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="64" />
+                                                </Grid.ColumnDefinitions>
+                                                <TextBlock
+                                                    VerticalAlignment="Center"
+                                                    Foreground="{ThemeResource TextPrimaryBrush}"
+                                                    Style="{StaticResource BodyStyle}"
+                                                    Text="{x:Bind Label}" />
+                                                <Slider
+                                                    Grid.Column="1"
+                                                    VerticalAlignment="Center"
+                                                    AutomationProperties.Name="{x:Bind Label}"
+                                                    Maximum="{x:Bind Maximum}"
+                                                    Minimum="{x:Bind Minimum}"
+                                                    StepFrequency="{x:Bind Step}"
+                                                    Value="{x:Bind Value, Mode=TwoWay}" />
+                                                <TextBlock
+                                                    Grid.Column="2"
+                                                    VerticalAlignment="Center"
+                                                    HorizontalTextAlignment="Right"
+                                                    Style="{StaticResource FootnoteStyle}"
+                                                    Text="{x:Bind ValueText, Mode=OneWay}" />
+                                            </Grid>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
                         <settings:SettingsRow
                             Title="Restart to apply the new design"
                             Description="The rest of your settings stay as they are."

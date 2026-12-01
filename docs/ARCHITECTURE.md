@@ -179,6 +179,13 @@ a blurred backdrop, a floating glass player bar and a full-window Now Playing vi
 - `IThemeService` applies Light, Dark or Auto. `IAccentColorService` takes the accent from the current album art, a
   preset (`AccentPresets`: Crimson, Forest, Frost, Ember, Iris) or the Windows accent colour, tuned per theme for
   legibility.
+- `AppSettings.DesignSystem` picks one of three designs (values in `DesignSystemSetting`): Hush, Windows (stock
+  Windows 11 controls, Mica) and Liquid (Hush Liquid: Hush with floating glass chrome). Windows and Liquid redefine Hush
+  keys in `Resources/Fluent` and `Resources/Liquid`, one file per Hush dictionary, which `DesignSystems` merges after
+  each Hush dictionary at startup (a change needs a restart). Liquid's glass is `LiquidGlassBrush` (in-app backdrop,
+  blur, `VibrancyMatrix` saturation, tint and a top sheen, described to Composition by `Direct2DEffect` without Win2D)
+  with `GlassRimBrush` as its edge; its springs are `LiquidMotion`, attached by its styles. Code that must differ in
+  Liquid checks `DesignSystems.IsLiquidActive`.
 - `AppSettings.PlayerLayout` switches between the Standard player (floating glass bar, Cover Flow) and Minimal (a docked
   bar with the essentials and a "…" menu; Now Playing shows the single cover). It applies live.
 - The typeface is [Inter](https://github.com/rsms/inter) (bundled, SIL OFL 1.1). Icons are Segoe Fluent Icons from

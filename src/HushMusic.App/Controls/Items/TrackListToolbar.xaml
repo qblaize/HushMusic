@@ -118,7 +118,7 @@
                     Visibility="{x:Bind helpers:Format.VisibleIfNotEmpty(Filter.DirectionGlyph), Mode=OneWay, FallbackValue=Collapsed}" />
             </StackPanel>
             <Button.Flyout>
-                <MenuFlyout
+                <MenuFlyout ShouldConstrainToRootBounds="{StaticResource MenusInWindow}"
                     MenuFlyoutPresenterStyle="{StaticResource AppMenuFlyoutPresenterStyle}"
                     Opening="OnSortMenuOpening"
                     Placement="BottomEdgeAlignedRight">

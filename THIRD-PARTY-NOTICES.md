@@ -16,6 +16,7 @@ These are compiled into Hush or included in the installer.
 | [Microsoft.Extensions.*](https://github.com/dotnet/runtime) (Hosting, DependencyInjection, Http, Logging, Options) | MIT | Dependency injection, hosting, `HttpClient` factory, options. |
 | [Serilog](https://github.com/serilog/serilog), [Serilog.Extensions.Hosting](https://github.com/serilog/serilog-extensions-hosting), [Serilog.Extensions.Logging](https://github.com/serilog/serilog-extensions-logging), [Serilog.Sinks.File](https://github.com/serilog/serilog-sinks-file) | Apache-2.0 | The rolling log file. |
 | [Velopack](https://github.com/velopack/velopack) | MIT | Installer and in-app updates. |
+| [WinUI.Composition.Hlsl](https://github.com/Millennium-Science-Technology-R-D-Inst/WinUI.Composition.Hlsl) | MIT | The refracting glass of the Hush Liquid design. |
 | [Inter](https://github.com/rsms/inter) (font) | SIL Open Font License 1.1 | The app's typeface. `InterVariable.ttf` ships in `Assets/Fonts`, with its licence in `Assets/Fonts/Inter-LICENSE.txt`. |
 
 The MIT-licensed .NET components above are Copyright (c) .NET Foundation and Contributors / Microsoft Corporation.

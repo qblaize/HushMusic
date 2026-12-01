@@ -74,7 +74,7 @@
                                 Visibility="{x:Bind ViewModel.Pin.CanPin, Mode=OneWay}">
                                 <FontIcon Glyph="&#xE712;" />
                                 <Button.Flyout>
-                                    <MenuFlyout MenuFlyoutPresenterStyle="{StaticResource AppMenuFlyoutPresenterStyle}" Placement="BottomEdgeAlignedLeft">
+                                    <MenuFlyout ShouldConstrainToRootBounds="{StaticResource MenusInWindow}" MenuFlyoutPresenterStyle="{StaticResource AppMenuFlyoutPresenterStyle}" Placement="BottomEdgeAlignedLeft">
                                         <MenuFlyoutItem
                                             AutomationProperties.AutomationId="PinToSidebar"
                                             Command="{x:Bind ViewModel.Pin.ToggleCommand}"

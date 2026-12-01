@@ -27,6 +27,8 @@
         <ResourceDictionary x:Key="Default">
             <!-- The window surface behind the shell (the Windows design makes it transparent for Mica). -->
             <StaticResource x:Key="WindowBackgroundBrush" ResourceKey="AppBackgroundBrush" />
+            <!-- The edge of glass surfaces: a hairline here (Hush Liquid draws a specular gradient). -->
+            <StaticResource x:Key="GlassRimBrush" ResourceKey="SeparatorBrush" />
             <!-- App mark in the sidebar: the light plate stands out on the dark chrome. -->
             <BitmapImage x:Key="AppMarkImage" DecodePixelWidth="64" UriSource="ms-appx:///Assets/Brand/HushMark.png" />
             <Color x:Key="AppBackgroundColor">#0B0B0C</Color>
@@ -152,6 +154,8 @@
         <ResourceDictionary x:Key="Dark">
             <!-- The window surface behind the shell (the Windows design makes it transparent for Mica). -->
             <StaticResource x:Key="WindowBackgroundBrush" ResourceKey="AppBackgroundBrush" />
+            <!-- The edge of glass surfaces: a hairline here (Hush Liquid draws a specular gradient). -->
+            <StaticResource x:Key="GlassRimBrush" ResourceKey="SeparatorBrush" />
             <!-- App mark in the sidebar: the light plate stands out on the dark chrome. -->
             <BitmapImage x:Key="AppMarkImage" DecodePixelWidth="64" UriSource="ms-appx:///Assets/Brand/HushMark.png" />
             <Color x:Key="AppBackgroundColor">#0B0B0C</Color>
@@ -271,6 +275,8 @@
         <ResourceDictionary x:Key="Light">
             <!-- The window surface behind the shell (the Windows design makes it transparent for Mica). -->
             <StaticResource x:Key="WindowBackgroundBrush" ResourceKey="AppBackgroundBrush" />
+            <!-- The edge of glass surfaces: a hairline here (Hush Liquid draws a specular gradient). -->
+            <StaticResource x:Key="GlassRimBrush" ResourceKey="SeparatorBrush" />
             <!-- App mark in the sidebar: the dark plate stands out on the light chrome. -->
             <BitmapImage x:Key="AppMarkImage" DecodePixelWidth="64" UriSource="ms-appx:///Assets/Brand/HushMarkDark.png" />
             <Color x:Key="AppBackgroundColor">#FFFFFF</Color>
@@ -498,6 +504,8 @@
     <CornerRadius x:Key="RadiusLarge">14</CornerRadius>
     <CornerRadius x:Key="RadiusXL">20</CornerRadius>
     <CornerRadius x:Key="RadiusPill">999</CornerRadius>
+    <!--  Menus open in their own small windows (Hush Liquid draws them inside the app window).  -->
+    <x:Boolean x:Key="MenusInWindow">False</x:Boolean>
 
     <!-- Rounder stock controls and overlays everywhere. -->
     <CornerRadius x:Key="ControlCornerRadius">8</CornerRadius>

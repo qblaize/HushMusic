@@ -22,9 +22,6 @@ public sealed partial class Carousel : UserControl
 
     // Shared across carousels so that a fast wheel spin keeps accumulating while the pointer
     // crosses from one carousel to the next.
-    private static ScrollViewer? s_wheelTarget;
-    private static double s_wheelOffset;
-    private static long s_wheelTick;
 
     private readonly ItemsPanelTemplate _cardsPanel;
     private readonly Thickness _cardsPadding;
@@ -141,32 +138,23 @@ public sealed partial class Carousel : UserControl
     }
 
     /// <summary>
-    /// A horizontal-only ScrollViewer turns the vertical mouse wheel into horizontal scrolling, which would
-    /// trap the page scroll on every carousel. Vertical wheel input is handled here, on the root inside the inner
-    /// ScrollViewer (so the whole row counts, including the space under the cards), and forwarded to the page's
-    /// ScrollViewer. Shift+wheel and tilt wheels still scroll the row.
+    /// A horizontal-only ScrollViewer turns the vertical mouse wheel into horizontal scrolling, which would trap the page
+    /// scroll on every carousel. This runs first, on the root inside the row's ScrollViewer (so the whole row counts,
+    /// including the space under the cards): for a vertical wheel the row stops scrolling sideways for that one event,
+    /// so the event carries on to the page's ScrollViewer and scrolls it the system's own smooth way. Scrolling the page
+    /// from here by code moved it one jump per notch. Shift+wheel and tilt wheels still scroll the row.
     /// </summary>
     private void OnWheelChanged(object sender, PointerRoutedEventArgs e)
     {
         var point = e.GetCurrentPoint(this);
-        if (point.Properties.IsHorizontalMouseWheel || e.KeyModifiers.HasFlag(VirtualKeyModifiers.Shift))
+        if (point.Properties.IsHorizontalMouseWheel || e.KeyModifiers.HasFlag(VirtualKeyModifiers.Shift) || _scroller is not { } scroller
+            || scroller.HorizontalScrollMode == ScrollMode.Disabled)
         {
             return;
         }
 
-        var outer = VisualTreeSearch.FindAncestor<ScrollViewer>(this);
-        if (outer is null)
-        {
-            return;
-        }
-
-        e.Handled = true;
-        var now = Environment.TickCount64;
-        var from = ReferenceEquals(s_wheelTarget, outer) && now - s_wheelTick < 300 ? s_wheelOffset : outer.VerticalOffset;
-        s_wheelOffset = Math.Clamp(from - point.Properties.MouseWheelDelta, 0, outer.ScrollableHeight);
-        s_wheelTarget = outer;
-        s_wheelTick = now;
-        outer.ChangeView(null, s_wheelOffset, null);
+        scroller.HorizontalScrollMode = ScrollMode.Disabled;
+        DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () => scroller.HorizontalScrollMode = ScrollMode.Enabled);
     }
 
     private void OnPreviousClick(object sender, RoutedEventArgs e) => ScrollBy(-1);

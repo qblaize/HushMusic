@@ -196,8 +196,10 @@ public sealed partial class ShellPage : Page
         RailTipShortcut.Visibility = string.IsNullOrEmpty(button.Shortcut) ? Visibility.Collapsed : Visibility.Visible;
         RailTip.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
 
+        // Hush Liquid's rail is a floating panel wider than its items: the label clears the panel's edge.
+        var gap = DesignSystems.IsLiquidActive ? 24 : 10;
         var anchor = button.TransformToVisual(TipLayer).TransformPoint(new Point(button.ActualWidth, button.ActualHeight / 2));
-        Canvas.SetLeft(RailTip, Math.Round(anchor.X + 10));
+        Canvas.SetLeft(RailTip, Math.Round(anchor.X + gap));
         Canvas.SetTop(RailTip, Math.Round(anchor.Y - (RailTip.DesiredSize.Height / 2)));
         RailTip.Opacity = 1;
     }

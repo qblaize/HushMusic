@@ -62,6 +62,7 @@
 
             <!-- The window behind the shell: Mica. -->
             <SolidColorBrush x:Key="WindowBackgroundBrush" Color="Transparent" />
+            <StaticResource x:Key="GlassRimBrush" ResourceKey="SeparatorBrush" />
             <!-- Floating surfaces (player bar, panels) and overlays (search, toasts): in-app and flyout acrylic. -->
             <StaticResource x:Key="GlassBrush" ResourceKey="AcrylicInAppFillColorDefaultBrush" />
             <StaticResource x:Key="GlassStrongBrush" ResourceKey="AcrylicBackgroundFillColorDefaultBrush" />
@@ -107,6 +108,7 @@
             </LinearGradientBrush>
 
             <SolidColorBrush x:Key="WindowBackgroundBrush" Color="Transparent" />
+            <StaticResource x:Key="GlassRimBrush" ResourceKey="SeparatorBrush" />
             <StaticResource x:Key="GlassBrush" ResourceKey="AcrylicInAppFillColorDefaultBrush" />
             <StaticResource x:Key="GlassStrongBrush" ResourceKey="AcrylicBackgroundFillColorDefaultBrush" />
             <StaticResource x:Key="BackdropBlurBrush" ResourceKey="SmokeFillColorDefaultBrush" />
@@ -153,6 +155,7 @@
             </LinearGradientBrush>
 
             <SolidColorBrush x:Key="WindowBackgroundBrush" Color="Transparent" />
+            <StaticResource x:Key="GlassRimBrush" ResourceKey="SeparatorBrush" />
             <StaticResource x:Key="GlassBrush" ResourceKey="AcrylicInAppFillColorDefaultBrush" />
             <StaticResource x:Key="GlassStrongBrush" ResourceKey="AcrylicBackgroundFillColorDefaultBrush" />
             <StaticResource x:Key="BackdropBlurBrush" ResourceKey="SmokeFillColorDefaultBrush" />

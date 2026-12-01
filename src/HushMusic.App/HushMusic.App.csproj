@@ -9,6 +9,8 @@
     <OutputType>WinExe</OutputType>
     <RootNamespace>HushMusic.App</RootNamespace>
     <AssemblyName>HushMusic</AssemblyName>
+    <!-- The app is never trimmed or compiled ahead of time, so CsWinRT's AOT-only advice on collection expressions doesn't apply. -->
+    <NoWarn>$(NoWarn);CsWinRT1032</NoWarn>
 
     <!-- WinUI 3, unpackaged. Development runs from bin (F5 / dotnet run); releases are Velopack installers made by
          build/release.ps1. MSIX sideload via publish is still possible, see README. -->
@@ -69,6 +71,7 @@
     <PackageReference Include="Serilog.Extensions.Hosting" />
     <PackageReference Include="Serilog.Sinks.File" />
     <PackageReference Include="Velopack" />
+    <PackageReference Include="WinUI.Composition.Hlsl" />
   </ItemGroup>
 
   <ItemGroup>

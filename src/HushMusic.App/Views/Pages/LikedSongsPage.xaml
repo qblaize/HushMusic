@@ -66,7 +66,7 @@
                             Visibility="{x:Bind ViewModel.HasContent, Mode=OneWay}">
                             <FontIcon Glyph="&#xE712;" />
                             <Button.Flyout>
-                                <MenuFlyout MenuFlyoutPresenterStyle="{StaticResource AppMenuFlyoutPresenterStyle}" Placement="BottomEdgeAlignedLeft">
+                                <MenuFlyout ShouldConstrainToRootBounds="{StaticResource MenusInWindow}" MenuFlyoutPresenterStyle="{StaticResource AppMenuFlyoutPresenterStyle}" Placement="BottomEdgeAlignedLeft">
                                     <MenuFlyoutItem
                                         AutomationProperties.AutomationId="ExportLikedSongs"
                                         Command="{x:Bind ViewModel.ExportCommand}"

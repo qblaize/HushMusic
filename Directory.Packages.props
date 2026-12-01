@@ -6,6 +6,8 @@
     <!-- WinUI / Windows -->
     <PackageVersion Include="Microsoft.WindowsAppSDK" Version="2.5.1" />
     <PackageVersion Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.28000.2705" />
+    <!-- Hush Liquid: refracting glass through custom Composition shaders (MIT). -->
+    <PackageVersion Include="WinUI.Composition.Hlsl" Version="1.3.1" />
     <!-- MVVM -->
     <PackageVersion Include="CommunityToolkit.Mvvm" Version="8.4.2" />
     <!-- Microsoft.Extensions -->

@@ -1,6 +1,8 @@
+using System.Numerics;
 using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml.Input;
 using HushMusic.App.Helpers;
+using HushMusic.App.Services.Shell;
 using HushMusic.App.ViewModels.Shell;
 
 namespace HushMusic.App.Controls.Shell;
@@ -29,6 +31,12 @@ public sealed partial class NavigationRail : UserControl
         // the keyboard (scrolled into view) gets its label back once the scrolling ends.
         PinScroller.ViewChanged += OnPinsScrolled;
         SizeChanged += (_, _) => LabelRequested?.Invoke(this, false);
+
+        // Hush Liquid floats the rail as a glass panel (RailSurfaceStyle): lifted, it casts the shell shadow.
+        if (DesignSystems.IsLiquidActive)
+        {
+            Surface.Translation = new Vector3(0, 0, 16);
+        }
     }
 
     private void OnPinsScrolled(object? sender, ScrollViewerViewChangedEventArgs e)

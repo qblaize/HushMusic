@@ -30,6 +30,9 @@
     <ThemeShadow x:Key="ShellShadow" />
 
     <!-- ===== Sidebar rail ===== -->
+    <!-- The rail's own surface: none here, it sits on the window background (Hush Liquid floats it as glass). -->
+    <Style x:Key="RailSurfaceStyle" TargetType="Grid" />
+
     <Style x:Key="RailButtonStyle" TargetType="shell:RailButton">
         <Setter Property="Width" Value="44" />
         <Setter Property="Height" Value="44" />
@@ -141,6 +144,16 @@
     </Style>
 
     <!-- ===== Player bar ===== -->
+
+    <!-- The floating bar's glass surface; PlayerBar lifts it (Translation) so it casts the shell shadow. -->
+    <Style x:Key="PlayerBarSurfaceStyle" TargetType="Border">
+        <Setter Property="Padding" Value="14,0,14,0" />
+        <Setter Property="Background" Value="{ThemeResource GlassBrush}" />
+        <Setter Property="BorderBrush" Value="{ThemeResource SeparatorBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="{StaticResource RadiusLarge}" />
+        <Setter Property="Shadow" Value="{StaticResource ShellShadow}" />
+    </Style>
 
     <!-- Round play/pause: light fill, dark glyph. -->
     <Style x:Key="PlayButtonStyle" TargetType="Button">

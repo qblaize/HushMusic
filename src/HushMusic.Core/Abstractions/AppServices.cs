@@ -109,8 +109,23 @@ public sealed class AppSettings
     /// <summary>Light up line-synced lyrics word by word, spreading each line's time over its words.</summary>
     public bool EstimateWordTiming { get; set; } = true;
 
-    /// <summary>"Hush" (the app's own design) or "Windows" (stock Windows 11 / Fluent look with Mica). Applied at startup.</summary>
+    /// <summary>
+    /// "Hush" (the app's own design), "Windows" (stock Windows 11 / Fluent look with Mica) or "Liquid" (Hush Liquid: Hush with
+    /// translucent floating glass). Applied at startup; see <see cref="Services.DesignSystemSetting"/>.
+    /// </summary>
     public string DesignSystem { get; set; } = "Hush";
+
+    /// <summary>Hush Liquid's glass, from clear (0: content behind stays sharp and bends at the edges) to frosted (1).</summary>
+    public double LiquidGlassFrost { get; set; }
+
+    /// <summary>
+    /// Hush Liquid glass settings the user tuned for the dark theme, by the refracting material's property name (see
+    /// Settings → Customize the glass). Settings never tuned keep the design's values.
+    /// </summary>
+    public Dictionary<string, double> LiquidGlassDark { get; set; } = [];
+
+    /// <summary>The same as <see cref="LiquidGlassDark"/>, for the light theme.</summary>
+    public Dictionary<string, double> LiquidGlassLight { get; set; } = [];
 
     /// <summary>"Standard" or "Minimal" (a calmer, docked player bar and a plain Now Playing view).</summary>
     public string PlayerLayout { get; set; } = "Standard";

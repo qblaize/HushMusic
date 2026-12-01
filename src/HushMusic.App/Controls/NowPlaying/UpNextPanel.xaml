@@ -49,7 +49,7 @@
                 ToolTipService.ToolTip="More"
                 Visibility="{x:Bind ViewModel.CanSaveAsPlaylist, Mode=OneWay}">
                 <Button.Flyout>
-                    <MenuFlyout MenuFlyoutPresenterStyle="{StaticResource AppMenuFlyoutPresenterStyle}" Placement="BottomEdgeAlignedRight">
+                    <MenuFlyout ShouldConstrainToRootBounds="{StaticResource MenusInWindow}" MenuFlyoutPresenterStyle="{StaticResource AppMenuFlyoutPresenterStyle}" Placement="BottomEdgeAlignedRight">
                         <MenuFlyoutItem
                             AutomationProperties.AutomationId="UpNextSaveAsPlaylist"
                             Click="OnSaveAsPlaylistClick"
@@ -132,7 +132,7 @@
                                 </Grid.ColumnDefinitions>
                                 <Grid.ContextFlyout>
                                     <!--  "Dislike" and "Don't play this artist" are added when it opens (OnRowMenuOpening).  -->
-                                    <MenuFlyout MenuFlyoutPresenterStyle="{StaticResource AppMenuFlyoutPresenterStyle}" Opening="OnRowMenuOpening">
+                                    <MenuFlyout ShouldConstrainToRootBounds="{StaticResource MenusInWindow}" MenuFlyoutPresenterStyle="{StaticResource AppMenuFlyoutPresenterStyle}" Opening="OnRowMenuOpening">
                                         <MenuFlyoutItem
                                             Command="{x:Bind PlayCommand}"
                                             Style="{StaticResource AppMenuFlyoutItemStyle}"

@@ -43,6 +43,7 @@
         <!--  Close: sits in the window's title band, which lets it through (ShellPage.TitleBarInteractiveElements).  -->
         <Button
             x:Name="CloseButton"
+            helpers:LiquidGlass.Surface="GlassCircle32Brush"
             Width="32"
             Height="32"
             Margin="12,8,0,0"
@@ -66,6 +67,7 @@
             <!--  Video mode (Standard layout): the music video in place of the cover.  -->
             <ToggleButton
                 x:Name="VideoToggleButton"
+                helpers:LiquidGlass.Surface="GlassCircle32Brush"
                 Width="32"
                 Height="32"
                 AutomationProperties.AutomationId="NowPlayingVideoToggle"
@@ -80,6 +82,7 @@
             <!--  Cover Flow and the Minimal layout: hide / show the side panel.  -->
             <Button
                 x:Name="PanelToggleButton"
+                helpers:LiquidGlass.Surface="GlassCircle32Brush"
                 Width="32"
                 Height="32"
                 AutomationProperties.AutomationId="NowPlayingPanelToggle"
@@ -188,6 +191,7 @@
                             HorizontalAlignment="Center"
                             VerticalAlignment="Bottom"
                             AutomationProperties.AutomationId="NowPlayingWatchVideo"
+                            helpers:LiquidGlass.Surface="GlassCircle32Brush"
                             AutomationProperties.Name="Watch video"
                             Background="{StaticResource NowPlayingPanelBrush}"
                             Command="{x:Bind ViewModel.WatchVideoCommand}"
@@ -247,6 +251,7 @@
                                 Grid.Column="1"
                                 VerticalAlignment="Center"
                                 AutomationProperties.AutomationId="NowPlayingLike"
+                                helpers:LiquidGlass.Surface="GlassCircle36Brush"
                                 AutomationProperties.Name="Like"
                                 Command="{x:Bind ViewModel.Player.ToggleLikeCommand}"
                                 Content="{x:Bind ViewModel.Player.LikeGlyph, Mode=OneWay}"
@@ -257,6 +262,7 @@
                                 Visibility="{x:Bind helpers:Format.VisibleIf(ViewModel.Player.CanRate), Mode=OneWay}" />
                             <Button
                                 x:Name="MoreButton"
+                                helpers:LiquidGlass.Surface="GlassCircle36Brush"
                                 Grid.Column="2"
                                 VerticalAlignment="Center"
                                 AutomationProperties.AutomationId="NowPlayingMore"
@@ -322,6 +328,7 @@
                                 VerticalAlignment="Center"
                                 AutomationProperties.AutomationId="NowPlayingShuffle"
                                 AutomationProperties.Name="Shuffle"
+                                helpers:LiquidGlass.Surface="GlassCircle40Brush"
                                 Command="{x:Bind ViewModel.Player.ToggleShuffleCommand}"
                                 Content="&#xE8B1;"
                                 FontSize="16"
@@ -334,6 +341,7 @@
                                 VerticalAlignment="Center"
                                 AutomationProperties.AutomationId="NowPlayingPrevious"
                                 AutomationProperties.Name="Previous"
+                                helpers:LiquidGlass.Surface="GlassCircle48Brush"
                                 Command="{x:Bind ViewModel.Player.PreviousCommand}"
                                 Content="&#xF8AC;"
                                 CornerRadius="24"
@@ -375,6 +383,7 @@
                                 VerticalAlignment="Center"
                                 AutomationProperties.AutomationId="NowPlayingNext"
                                 AutomationProperties.Name="Next"
+                                helpers:LiquidGlass.Surface="GlassCircle48Brush"
                                 Command="{x:Bind ViewModel.Player.NextCommand}"
                                 Content="&#xF8AD;"
                                 CornerRadius="24"
@@ -389,6 +398,7 @@
                                 VerticalAlignment="Center"
                                 AutomationProperties.AutomationId="NowPlayingRepeat"
                                 AutomationProperties.Name="Repeat"
+                                helpers:LiquidGlass.Surface="GlassCircle40Brush"
                                 Command="{x:Bind ViewModel.Player.CycleRepeatCommand}"
                                 Content="{x:Bind ViewModel.Player.RepeatGlyph, Mode=OneWay}"
                                 FontSize="16"
@@ -408,6 +418,7 @@
                                 VerticalAlignment="Center"
                                 AutomationProperties.AutomationId="NowPlayingMute"
                                 AutomationProperties.Name="{x:Bind ViewModel.Player.MuteLabel, Mode=OneWay}"
+                                helpers:LiquidGlass.Surface="GlassCircle36Brush"
                                 Command="{x:Bind ViewModel.Player.ToggleMuteCommand}"
                                 Content="{x:Bind ViewModel.Player.VolumeGlyph, Mode=OneWay}"
                                 FontSize="15"
@@ -435,6 +446,7 @@
                                     VerticalAlignment="Center"
                                     AutomationProperties.AutomationId="NowPlayingSleepTimer"
                                     AutomationProperties.Name="Sleep timer"
+                                    helpers:LiquidGlass.Surface="GlassCircle36Brush"
                                     AutomationProperties.HelpText="{x:Bind ViewModel.SleepTimer.Label, Mode=OneWay}"
                                     Style="{StaticResource IconButtonStyle}"
                                     ToolTipService.ToolTip="{x:Bind ViewModel.SleepTimer.Label, Mode=OneWay}">
@@ -457,6 +469,7 @@
                                     VerticalAlignment="Center"
                                     AutomationProperties.AutomationId="NowPlayingMiniPlayer"
                                     AutomationProperties.Name="Mini player"
+                                    helpers:LiquidGlass.Surface="GlassCircle36Brush"
                                     Command="{x:Bind ViewModel.EnterMiniPlayerCommand}"
                                     Content="&#xE92C;"
                                     FontSize="15"
@@ -490,6 +503,7 @@
                         Padding="2"
                         Background="{ThemeResource HoverFillBrush}"
                         CornerRadius="16"
+                        helpers:LiquidGlass.Surface="NowPlayingTabsGlassBrush"
                         Visibility="{x:Bind ViewModel.HasSongTabs, Mode=OneWay}">
                         <Grid ColumnSpacing="2">
                             <Grid.ColumnDefinitions>
@@ -529,6 +543,7 @@
                         Padding="2"
                         Background="{ThemeResource HoverFillBrush}"
                         CornerRadius="16"
+                        helpers:LiquidGlass.Surface="NowPlayingTabsGlassBrush"
                         Visibility="{x:Bind ViewModel.HasRadioTabs, Mode=OneWay}">
                         <Grid ColumnSpacing="2">
                             <Grid.ColumnDefinitions>

@@ -121,8 +121,11 @@ Windows taskbar.
 **Windows**
 
 - Three designs (Settings → Appearance → Design): Hush's own; the standard Windows 11 look (Mica, Segoe UI, stock
-  controls); or **Hush Liquid**, Apple-style liquid glass that bends what is behind it at its curved edges: the
-  floating sidebar and player bar, buttons, segmented controls, search, menus, dialogs, notifications and Now Playing.
+  controls); or **Hush Liquid**, laid out like Apple Music on a Mac, with liquid glass that bends what is behind it at
+  its curved edges. A labelled glass sidebar (search field, Library and Pinned sections; an icon rail in narrow
+  windows) and a slim floating player bar (shuffle, repeat, sleep timer and mini player in its ⋯ menu) sit over plain
+  pages with Apple's type, grey capsule buttons and soft artwork shadows. Search, menus, dialogs, notifications, the
+  segmented controls and Now Playing are glass too.
   Settings → Appearance → **Glass** goes from clear to frosted, and **Customize the glass** tunes every optical setting
   (refraction, edge width, thickness, highlights, tint and more) live, separately for light and dark. Glass turns
   solid while Windows transparency effects are off or energy saver is on.

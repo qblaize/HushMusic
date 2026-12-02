@@ -16,6 +16,19 @@
     <x:Double x:Key="PlayerArtSize">44</x:Double>
 
     <!-- ===== Sidebar rail: a floating glass panel (NavigationRail lifts it so it casts the shell shadow) ===== -->
+    <!-- Labelled sidebar rows: icon column, label after it, row corners. -->
+    <x:Double x:Key="SidebarRowIconWidth">30</x:Double>
+    <Thickness x:Key="SidebarRowIconMargin">6,0,0,0</Thickness>
+    <Thickness x:Key="SidebarRowLabelMargin">44,0,10,1</Thickness>
+    <CornerRadius x:Key="SidebarRowCornerRadius">10</CornerRadius>
+    <Style x:Key="SidebarRowTextStyle" BasedOn="{StaticResource AppTextBlockBaseStyle}" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="CharacterSpacing" Value="-6" />
+        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+        <Setter Property="TextWrapping" Value="NoWrap" />
+        <Setter Property="MaxLines" Value="1" />
+    </Style>
+
     <Style x:Key="RailSurfaceStyle" TargetType="Grid">
         <Setter Property="Margin" Value="10,10,0,10" />
         <Setter Property="Background" Value="{ThemeResource RailGlassBrush}" />
@@ -25,7 +38,11 @@
         <Setter Property="Shadow" Value="{StaticResource ShellShadow}" />
     </Style>
 
-    <!-- Rail item: a rounded fill when selected (the glyph takes the accent), a dip when pressed. -->
+    <!--
+        Rail item: a rounded fill when selected (the glyph takes the accent), a dip when pressed. In the labelled sidebar
+        ("Inline", set by NavigationRail on wide windows) it is a full-width row, as in a Mac sidebar: accent icon, label
+        in the primary colour, a grey fill when selected.
+    -->
     <Style x:Key="RailButtonStyle" TargetType="shell:RailButton">
         <Setter Property="Width" Value="44" />
         <Setter Property="Height" Value="44" />
@@ -69,6 +86,16 @@
                                 Foreground="{ThemeResource AccentTextBrush}"
                                 Opacity="0"
                                 Text="{TemplateBinding Glyph}" />
+                            <TextBlock
+                                x:Name="RowIcon"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                AutomationProperties.AccessibilityView="Raw"
+                                FontFamily="{StaticResource SymbolThemeFontFamily}"
+                                FontSize="16"
+                                Foreground="{ThemeResource AccentTextBrush}"
+                                Text="{TemplateBinding Glyph}"
+                                Visibility="Collapsed" />
                             <ContentPresenter
                                 x:Name="ContentPresenter"
                                 HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
@@ -77,7 +104,31 @@
                                 Content="{TemplateBinding Content}"
                                 ContentTemplate="{TemplateBinding ContentTemplate}" />
                         </Grid>
+                        <TextBlock
+                            x:Name="LabelText"
+                            Margin="{StaticResource SidebarRowLabelMargin}"
+                            VerticalAlignment="Center"
+                            AutomationProperties.AccessibilityView="Raw"
+                            Style="{StaticResource SidebarRowTextStyle}"
+                            Text="{TemplateBinding Label}"
+                            Visibility="Collapsed" />
                         <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="LabelStates">
+                                <VisualState x:Name="IconOnly" />
+                                <VisualState x:Name="Inline">
+                                    <VisualState.Setters>
+                                        <Setter Target="IconHost.Width" Value="{StaticResource SidebarRowIconWidth}" />
+                                        <Setter Target="IconHost.Margin" Value="{StaticResource SidebarRowIconMargin}" />
+                                        <Setter Target="IconHost.HorizontalAlignment" Value="Left" />
+                                        <Setter Target="Icon.Visibility" Value="Collapsed" />
+                                        <Setter Target="AccentIcon.Visibility" Value="Collapsed" />
+                                        <Setter Target="RowIcon.Visibility" Value="Visible" />
+                                        <Setter Target="LabelText.Visibility" Value="Visible" />
+                                        <Setter Target="Root.CornerRadius" Value="{StaticResource SidebarRowCornerRadius}" />
+                                        <Setter Target="SelectionFill.Background" Value="{ThemeResource SidebarSelectionFillBrush}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
                             <VisualStateGroup x:Name="CommonStates">
                                 <VisualState x:Name="Normal" />
                                 <VisualState x:Name="PointerOver">
@@ -113,6 +164,136 @@
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
+    </Style>
+
+    <!--
+        Search, first in the sidebar: an icon on the rail; in the labelled sidebar, a search field (a capsule of the control
+        fill with the magnifier, "Search" and Ctrl+F) that opens the search modal.
+    -->
+    <Style x:Key="RailSearchButtonStyle" BasedOn="{StaticResource RailButtonStyle}" TargetType="shell:RailButton">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="shell:RailButton">
+                    <Grid
+                        x:Name="Root"
+                        Background="{TemplateBinding Background}"
+                        CornerRadius="{TemplateBinding CornerRadius}">
+                        <Border x:Name="FieldFill" Background="{ThemeResource ControlGlassFillBrush}" Opacity="0" />
+                        <Border x:Name="SelectionFill" Background="{ThemeResource ControlGlassFillBrush}" Opacity="0" />
+                        <Border x:Name="HoverFill" Background="{ThemeResource HoverFillBrush}" Opacity="0" />
+                        <Grid x:Name="IconHost">
+                            <TextBlock
+                                x:Name="Icon"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                AutomationProperties.AccessibilityView="Raw"
+                                FontFamily="{StaticResource SymbolThemeFontFamily}"
+                                FontSize="18"
+                                Foreground="{TemplateBinding Foreground}"
+                                Text="{TemplateBinding Glyph}" />
+                            <TextBlock
+                                x:Name="AccentIcon"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                AutomationProperties.AccessibilityView="Raw"
+                                FontFamily="{StaticResource SymbolThemeFontFamily}"
+                                FontSize="18"
+                                Foreground="{ThemeResource AccentTextBrush}"
+                                Opacity="0"
+                                Text="{TemplateBinding Glyph}" />
+                            <TextBlock
+                                x:Name="RowIcon"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                AutomationProperties.AccessibilityView="Raw"
+                                FontFamily="{StaticResource SymbolThemeFontFamily}"
+                                FontSize="14"
+                                Foreground="{ThemeResource TextSecondaryBrush}"
+                                Text="{TemplateBinding Glyph}"
+                                Visibility="Collapsed" />
+                        </Grid>
+                        <TextBlock
+                            x:Name="LabelText"
+                            Margin="{StaticResource SidebarRowLabelMargin}"
+                            VerticalAlignment="Center"
+                            AutomationProperties.AccessibilityView="Raw"
+                            Foreground="{ThemeResource TextSecondaryBrush}"
+                            Style="{StaticResource SidebarRowTextStyle}"
+                            Text="{TemplateBinding Label}"
+                            Visibility="Collapsed" />
+                        <TextBlock
+                            x:Name="ShortcutText"
+                            Margin="0,0,12,0"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Center"
+                            AutomationProperties.AccessibilityView="Raw"
+                            Foreground="{ThemeResource TextTertiaryBrush}"
+                            Style="{StaticResource FootnoteStyle}"
+                            Text="{TemplateBinding Shortcut}"
+                            Visibility="Collapsed" />
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="LabelStates">
+                                <VisualState x:Name="IconOnly" />
+                                <VisualState x:Name="Inline">
+                                    <VisualState.Setters>
+                                        <Setter Target="IconHost.Width" Value="{StaticResource SidebarRowIconWidth}" />
+                                        <Setter Target="IconHost.Margin" Value="{StaticResource SidebarRowIconMargin}" />
+                                        <Setter Target="IconHost.HorizontalAlignment" Value="Left" />
+                                        <Setter Target="Icon.Visibility" Value="Collapsed" />
+                                        <Setter Target="AccentIcon.Visibility" Value="Collapsed" />
+                                        <Setter Target="RowIcon.Visibility" Value="Visible" />
+                                        <Setter Target="LabelText.Visibility" Value="Visible" />
+                                        <Setter Target="ShortcutText.Visibility" Value="Visible" />
+                                        <Setter Target="FieldFill.Visibility" Value="Visible" />
+                                        <Setter Target="FieldFill.Opacity" Value="1" />
+                                        <Setter Target="SelectionFill.Visibility" Value="Collapsed" />
+                                        <Setter Target="Root.CornerRadius" Value="{StaticResource SidebarRowCornerRadius}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                            <VisualStateGroup x:Name="CommonStates">
+                                <VisualState x:Name="Normal" />
+                                <VisualState x:Name="PointerOver">
+                                    <VisualState.Setters>
+                                        <Setter Target="HoverFill.Opacity" Value="1" />
+                                        <Setter Target="Icon.Foreground" Value="{ThemeResource TextPrimaryBrush}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="Pressed">
+                                    <VisualState.Setters>
+                                        <Setter Target="HoverFill.Opacity" Value="1" />
+                                        <Setter Target="Icon.Foreground" Value="{ThemeResource TextPrimaryBrush}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="Disabled">
+                                    <VisualState.Setters>
+                                        <Setter Target="IconHost.Opacity" Value="0.35" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                            <VisualStateGroup x:Name="SelectionStates">
+                                <VisualState x:Name="Unselected" />
+                                <VisualState x:Name="Selected">
+                                    <VisualState.Setters>
+                                        <Setter Target="SelectionFill.Opacity" Value="1" />
+                                        <Setter Target="AccentIcon.Opacity" Value="1" />
+                                        <Setter Target="Icon.Opacity" Value="0" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Sidebar section title ("Library", "Pinned"), as on a Mac: small, semibold, secondary. -->
+    <Style x:Key="RailSectionHeaderStyle" BasedOn="{StaticResource AppTextBlockBaseStyle}" TargetType="TextBlock">
+        <Setter Property="Margin" Value="10,16,0,4" />
+        <Setter Property="FontSize" Value="11" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="{ThemeResource TextSecondaryBrush}" />
     </Style>
 
     <!-- Instant rail label: a touch heavier, for legibility next to glass. -->

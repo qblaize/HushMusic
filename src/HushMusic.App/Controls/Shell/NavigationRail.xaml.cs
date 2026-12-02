@@ -32,12 +32,70 @@ public sealed partial class NavigationRail : UserControl
         PinScroller.ViewChanged += OnPinsScrolled;
         SizeChanged += (_, _) => LabelRequested?.Invoke(this, false);
 
-        // Hush Liquid floats the rail as a glass panel (RailSurfaceStyle): lifted, it casts the shell shadow.
+        // Hush Liquid floats the rail as a glass panel (RailSurfaceStyle): lifted, it casts the shell shadow. Its search
+        // item looks like a search field, so it goes first, as in a Mac sidebar.
         if (DesignSystems.IsLiquidActive)
         {
             Surface.Translation = new Vector3(0, 0, 16);
+            MainItems.Children.Move((uint)MainItems.Children.IndexOf(SearchItem), 0);
+            Loaded += (_, _) =>
+            {
+                XamlRoot.Changed -= OnXamlRootChanged;
+                XamlRoot.Changed += OnXamlRootChanged;
+                ApplySidebarLayout();
+            };
+            Unloaded += (_, _) =>
+            {
+                if (XamlRoot is { } root)
+                {
+                    root.Changed -= OnXamlRootChanged;
+                }
+            };
         }
     }
+
+    // Hush Liquid: the window is wide enough for the labelled sidebar (else the icon rail with floating labels).
+    private const double LabelledMinWindowWidth = 980;
+
+    private bool _labelled;
+
+    private void OnXamlRootChanged(XamlRoot sender, XamlRootChangedEventArgs args) => ApplySidebarLayout();
+
+    private void ApplySidebarLayout()
+    {
+        var labelled = XamlRoot is { } root && root.Size.Width >= LabelledMinWindowWidth;
+        if (labelled == _labelled)
+        {
+            return;
+        }
+
+        _labelled = labelled;
+        Width = labelled ? (double)Application.Current.Resources["SidebarLabelledWidth"] : (double)Application.Current.Resources["SidebarWidth"];
+        Surface.Padding = labelled ? new Thickness(10, 0, 10, 0) : new Thickness(0);
+        AppMark.HorizontalAlignment = labelled ? HorizontalAlignment.Left : HorizontalAlignment.Center;
+        AppMark.Margin = labelled ? new Thickness(10, 0, 0, 0) : new Thickness(0);
+        MainItems.Spacing = labelled ? 2 : 6;
+        FooterItems.Spacing = labelled ? 2 : 6;
+        if (PinList.ItemsPanelRoot is StackPanel pins)
+        {
+            pins.Spacing = labelled ? 2 : 6;
+        }
+
+        var headers = labelled ? Visibility.Visible : Visibility.Collapsed;
+        LibraryHeader.Visibility = headers;
+        PinsHeader.Visibility = headers;
+        PinDivider.Opacity = labelled ? 0 : 1;
+        Account.HorizontalAlignment = labelled ? HorizontalAlignment.Stretch : HorizontalAlignment.Center;
+        foreach (var item in Items.Concat(_pins))
+        {
+            item.SetLabelInline(labelled);
+        }
+
+        LabelRequested?.Invoke(this, false);
+    }
+
+    // The pins on the rail right now (they come and go with the pinned items).
+    private readonly HashSet<RailButton> _pins = [];
 
     private void OnPinsScrolled(object? sender, ScrollViewerViewChangedEventArgs e)
     {
@@ -78,6 +136,12 @@ public sealed partial class NavigationRail : UserControl
         {
             button.LabelRequested -= OnItemLabelRequested;
             button.LabelRequested += OnItemLabelRequested;
+            _pins.Add(button);
+            button.SetLabelInline(_labelled);
+            if (_labelled && PinList.ItemsPanelRoot is StackPanel pins)
+            {
+                pins.Spacing = 2;
+            }
             if (button.IsSelected)
             {
                 // Just pinned while its page is open (it was added at the end, maybe out of sight).
@@ -98,6 +162,7 @@ public sealed partial class NavigationRail : UserControl
         {
             button.LabelRequested -= OnItemLabelRequested;
             button.Click -= OnTestPinClick;
+            _pins.Remove(button);
             LabelRequested?.Invoke(button, false);
         }
     }

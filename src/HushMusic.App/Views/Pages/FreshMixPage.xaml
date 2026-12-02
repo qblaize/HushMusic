@@ -63,7 +63,7 @@
                             <TextBlock
                                 Foreground="{ThemeResource TextSecondaryBrush}"
                                 Style="{StaticResource EyebrowStyle}"
-                                Text="WEEKLY MIX" />
+                                Text="{x:Bind items:ItemFormat.Upper('Weekly mix')}" />
                             <TextBlock
                                 Margin="0,8,0,0"
                                 AutomationProperties.HeadingLevel="Level1"

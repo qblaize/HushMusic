@@ -42,6 +42,42 @@
         <Setter Property="Foreground" Value="{ThemeResource TextTertiaryBrush}" />
     </Style>
 
+    <!-- Text under card artwork (album, playlist, station): title, then artist or details. -->
+    <Style x:Key="CardTitleTextStyle" BasedOn="{StaticResource HeadlineStyle}" TargetType="TextBlock" />
+    <Style x:Key="CardSubtitleTextStyle" BasedOn="{StaticResource SubheadStyle}" TargetType="TextBlock" />
+
+    <!-- A section title that opens the section (Hush Liquid's SectionHeader): the title, nothing around it. -->
+    <Style x:Key="SectionTitleButtonStyle" TargetType="Button">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="UseSystemFocusVisuals" Value="True" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <ContentPresenter
+                        x:Name="ContentPresenter"
+                        Padding="{TemplateBinding Padding}"
+                        AutomationProperties.AccessibilityView="Raw"
+                        Background="{TemplateBinding Background}"
+                        Content="{TemplateBinding Content}"
+                        ContentTemplate="{TemplateBinding ContentTemplate}" />
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- A soft resting shadow under card artwork (Hush Liquid; none here). -->
+    <Style x:Key="CardArtShadowStyle" TargetType="Image">
+        <Setter Property="Visibility" Value="Collapsed" />
+    </Style>
+
+    <!-- A hairline around card artwork (Hush Liquid; none here). -->
+    <Style x:Key="CardArtEdgeStyle" TargetType="Border">
+        <Setter Property="Visibility" Value="Collapsed" />
+        <Setter Property="IsHitTestVisible" Value="False" />
+    </Style>
+
     <!-- ===== Progress ===== -->
 
     <!-- First load: a small grey spinner, centred. -->

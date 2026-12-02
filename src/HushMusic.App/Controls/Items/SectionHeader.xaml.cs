@@ -1,8 +1,12 @@
 using System.Windows.Input;
+using HushMusic.App.Services.Shell;
 
 namespace HushMusic.App.Controls.Items;
 
-/// <summary>Shelf / section title: optional uppercase eyebrow above a Title3 heading, optional "See all" text action on the right.</summary>
+/// <summary>
+/// Shelf / section title: optional uppercase eyebrow above a Title3 heading, optional "See all" text action on the right.
+/// In Hush Liquid the title itself is the action, with a chevron after it (as in Apple Music).
+/// </summary>
 public sealed partial class SectionHeader : UserControl
 {
     public static readonly DependencyProperty EyebrowProperty = DependencyProperty.Register(
@@ -12,10 +16,13 @@ public sealed partial class SectionHeader : UserControl
         nameof(Title), typeof(string), typeof(SectionHeader), new PropertyMetadata(string.Empty));
 
     public static readonly DependencyProperty ActionTextProperty = DependencyProperty.Register(
-        nameof(ActionText), typeof(string), typeof(SectionHeader), new PropertyMetadata(null));
+        nameof(ActionText), typeof(string), typeof(SectionHeader), new PropertyMetadata(null, OnActionChanged));
 
     public static readonly DependencyProperty CommandProperty = DependencyProperty.Register(
-        nameof(Command), typeof(ICommand), typeof(SectionHeader), new PropertyMetadata(null));
+        nameof(Command), typeof(ICommand), typeof(SectionHeader), new PropertyMetadata(null, OnActionChanged));
+
+    public static readonly DependencyProperty TitleLinksProperty = DependencyProperty.Register(
+        nameof(TitleLinks), typeof(bool), typeof(SectionHeader), new PropertyMetadata(false));
 
     public SectionHeader()
     {
@@ -45,5 +52,21 @@ public sealed partial class SectionHeader : UserControl
     {
         get => (ICommand?)GetValue(CommandProperty);
         set => SetValue(CommandProperty, value);
+    }
+
+    /// <summary>The title is the action (Hush Liquid, when there is one).</summary>
+    public bool TitleLinks
+    {
+        get => (bool)GetValue(TitleLinksProperty);
+        private set => SetValue(TitleLinksProperty, value);
+    }
+
+    public static Visibility ActionVisibility(string? text, bool titleLinks) =>
+        string.IsNullOrEmpty(text) || titleLinks ? Visibility.Collapsed : Visibility.Visible;
+
+    private static void OnActionChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+    {
+        var header = (SectionHeader)d;
+        header.TitleLinks = DesignSystems.IsLiquidActive && header.Command is not null && !string.IsNullOrEmpty(header.ActionText);
     }
 }

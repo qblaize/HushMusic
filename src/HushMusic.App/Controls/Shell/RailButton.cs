@@ -4,12 +4,16 @@ using Microsoft.UI.Xaml.Input;
 namespace HushMusic.App.Controls.Shell;
 
 /// <summary>
-/// Sidebar rail item: an icon (or custom content) with a selected state. It never shows text itself; it asks its host
-/// to show <see cref="Label"/> next to it right away on hover or keyboard focus (<see cref="LabelRequested"/>),
-/// because the stock tooltip has a delay. Style: <c>RailButtonStyle</c>.
+/// Sidebar rail item: an icon (or custom content) with a selected state. On the icon rail it shows no text itself; it
+/// asks its host to show <see cref="Label"/> next to it right away on hover or keyboard focus (<see cref="LabelRequested"/>),
+/// because the stock tooltip has a delay. In Hush Liquid's wide sidebar the label sits next to the icon instead
+/// (<see cref="SetLabelInline"/>). Style: <c>RailButtonStyle</c>.
 /// </summary>
 public sealed partial class RailButton : Button
 {
+    // Row height of the wide sidebar (Hush Liquid).
+    private const double InlineHeight = 34;
+
     public static readonly DependencyProperty GlyphProperty = DependencyProperty.Register(
         nameof(Glyph), typeof(string), typeof(RailButton), new PropertyMetadata(string.Empty));
 
@@ -52,11 +56,46 @@ public sealed partial class RailButton : Button
         set => SetValue(IsSelectedProperty, value);
     }
 
+    /// <summary>True while the label is drawn next to the icon (the wide sidebar): no floating label then.</summary>
+    public bool IsLabelInline { get; private set; }
+
+    /// <summary>
+    /// Wide sidebar row (true: full width, icon and label side by side) or icon rail item (false: the style's square
+    /// button). Templates without the "Inline" / "IconOnly" states ignore it.
+    /// </summary>
+    public void SetLabelInline(bool inline)
+    {
+        if (inline == IsLabelInline)
+        {
+            return;
+        }
+
+        IsLabelInline = inline;
+        if (inline)
+        {
+            ShowLabel(false);
+            Width = double.NaN;
+            Height = InlineHeight;
+            HorizontalAlignment = HorizontalAlignment.Stretch;
+        }
+        else
+        {
+            ClearValue(WidthProperty);
+            ClearValue(HeightProperty);
+            ClearValue(HorizontalAlignmentProperty);
+        }
+
+        UpdateLabelState();
+    }
+
     protected override void OnApplyTemplate()
     {
         base.OnApplyTemplate();
         UpdateSelectionState(useTransitions: false);
+        UpdateLabelState();
     }
+
+    private void UpdateLabelState() => VisualStateManager.GoToState(this, IsLabelInline ? "Inline" : "IconOnly", false);
 
     protected override void OnPointerEntered(PointerRoutedEventArgs e)
     {
@@ -131,6 +170,7 @@ public sealed partial class RailButton : Button
 
     private void ShowLabel(bool show)
     {
+        show &= !IsLabelInline;
         if (show == _labelShown && !show)
         {
             return;

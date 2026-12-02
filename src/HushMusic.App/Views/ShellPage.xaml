@@ -7,6 +7,7 @@
     xmlns:helpers="using:HushMusic.App.Helpers"
     xmlns:np="using:HushMusic.App.Controls.NowPlaying"
     xmlns:shell="using:HushMusic.App.Controls.Shell"
+    xmlns:shellservices="using:HushMusic.App.Services.Shell"
     xmlns:vm="using:HushMusic.App.ViewModels"
     xmlns:yir="using:HushMusic.App.Controls.YearInReview"
     Background="{ThemeResource WindowBackgroundBrush}"
@@ -73,6 +74,19 @@
             </Grid.RowDefinitions>
 
             <Frame x:Name="ContentFrame" Margin="{StaticResource ContentFrameMargin}" />
+
+            <!--
+                Hush Liquid: a soft scroll edge under the floating bar (Apple's scroll edge effect). Pages fade into the
+                window background where the bar floats over them, so the bar's text stays readable on clear glass.
+            -->
+            <Border
+                x:Name="ScrollEdge"
+                Height="150"
+                VerticalAlignment="Bottom"
+                x:Load="{x:Bind shellservices:DesignSystems.IsLiquidActive}"
+                Background="{ThemeResource ScrollEdgeBrush}"
+                IsHitTestVisible="False"
+                Visibility="{x:Bind ViewModel.Player.IsStandardLayout, Mode=OneWay}" />
 
             <!--  Standard layout: the floating glass bar, over the pages (they scroll under it).  -->
             <controls:PlayerBar

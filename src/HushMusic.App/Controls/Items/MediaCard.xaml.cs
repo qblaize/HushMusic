@@ -115,6 +115,17 @@ public sealed partial class MediaCard : UserControl, IHoverReset
         card.Root.Width = width;
         card.ArtHost.Width = width;
         card.ArtHost.CornerRadius = card.IsCircular ? new CornerRadius(size / 2) : card._defaultCorner;
+        card.ArtEdge.CornerRadius = card.ArtHost.CornerRadius;
+
+        // The baked shadow is a rounded square: round artist pictures go without.
+        if (card.IsCircular)
+        {
+            card.ArtShadow.Visibility = Visibility.Collapsed;
+        }
+        else
+        {
+            card.ArtShadow.ClearValue(VisibilityProperty);
+        }
         var alignment = card.IsCircular ? TextAlignment.Center : TextAlignment.Left;
         card.TitleText.TextAlignment = alignment;
         card.SubtitleText.TextAlignment = alignment;

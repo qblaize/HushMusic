@@ -120,7 +120,7 @@
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
                 <StackPanel Spacing="2">
-                    <TextBlock Style="{StaticResource EyebrowStyle}" Text="LIVE STATIONS" />
+                    <TextBlock Style="{StaticResource EyebrowStyle}" Text="{x:Bind items:ItemFormat.Upper('Live stations')}" />
                     <TextBlock
                         AutomationProperties.HeadingLevel="Level1"
                         Style="{StaticResource PageTitleStyle}"
@@ -253,7 +253,7 @@
                         Grid.Column="1"
                         VerticalAlignment="Center"
                         Spacing="2">
-                        <TextBlock Style="{StaticResource EyebrowStyle}" Text="STATION OF THE DAY" />
+                        <TextBlock Style="{StaticResource EyebrowStyle}" Text="{x:Bind items:ItemFormat.Upper('Station of the day')}" />
                         <TextBlock
                             AutomationProperties.HeadingLevel="Level2"
                             Style="{StaticResource Title2Style}"

@@ -1,5 +1,6 @@
 using System.Globalization;
 using HushMusic.App.Helpers;
+using HushMusic.App.Services.Shell;
 using HushMusic.Core.Models;
 
 namespace HushMusic.App.Controls.Items;
@@ -75,8 +76,26 @@ public static class ItemFormat
 
     public static string Number(int number) => number > 0 ? number.ToString(CultureInfo.CurrentCulture) : string.Empty;
 
-    /// <summary>Eyebrow text ("ALBUM · 2013"): TextBlock has no text-transform, so the casing is done here.</summary>
-    public static string Upper(string? text) => text?.ToUpper(CultureInfo.CurrentCulture) ?? string.Empty;
+    /// <summary>
+    /// Eyebrow text ("ALBUM · 2013"): TextBlock has no text-transform, so the casing is done here. Hush Liquid uses
+    /// sentence case instead, as Apple's small labels do (YouTube sends some shelf labels in capitals).
+    /// </summary>
+    public static string Upper(string? text) =>
+        DesignSystems.IsLiquidActive ? SentenceCase(text) : text?.ToUpper(CultureInfo.CurrentCulture) ?? string.Empty;
+
+    /// <summary>"'TIS THE SEASON" → "'Tis the season"; text that has any lowercase letter is left as it is.</summary>
+    public static string SentenceCase(string? text)
+    {
+        if (string.IsNullOrEmpty(text) || text.Any(char.IsLower) || !text.Any(char.IsLetter))
+        {
+            return text ?? string.Empty;
+        }
+
+        var lower = text.ToLower(CultureInfo.CurrentCulture).ToCharArray();
+        var first = Array.FindIndex(lower, char.IsLetter);
+        lower[first] = char.ToUpper(lower[first], CultureInfo.CurrentCulture);
+        return new string(lower);
+    }
 
     /// <summary>"TOP RESULT · ARTIST".</summary>
     public static string TopResultEyebrow(MediaItem? item) => Upper(Join("Top result", Kind(item)));

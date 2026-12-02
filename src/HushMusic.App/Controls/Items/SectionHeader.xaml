@@ -21,7 +21,28 @@
                 x:Name="TitleText"
                 AutomationProperties.HeadingLevel="Level2"
                 Style="{StaticResource Title3Style}"
-                Text="{x:Bind Title, Mode=OneWay}" />
+                Text="{x:Bind Title, Mode=OneWay}"
+                Visibility="{x:Bind helpers:Format.CollapsedIf(TitleLinks), Mode=OneWay}" />
+            <!--  Hush Liquid: the title itself opens the section, with a chevron after it (no "See all").  -->
+            <Button
+                x:Name="TitleButton"
+                AutomationProperties.HeadingLevel="Level2"
+                AutomationProperties.HelpText="{x:Bind ActionText, Mode=OneWay}"
+                AutomationProperties.Name="{x:Bind Title, Mode=OneWay}"
+                Command="{x:Bind Command, Mode=OneWay}"
+                Style="{StaticResource SectionTitleButtonStyle}"
+                Visibility="{x:Bind helpers:Format.VisibleIf(TitleLinks), Mode=OneWay}">
+                <StackPanel Orientation="Horizontal" Spacing="6">
+                    <TextBlock Style="{StaticResource Title3Style}" Text="{x:Bind Title, Mode=OneWay}" />
+                    <FontIcon
+                        Margin="0,2,0,0"
+                        VerticalAlignment="Center"
+                        FontSize="13"
+                        FontWeight="Bold"
+                        Foreground="{ThemeResource TextTertiaryBrush}"
+                        Glyph="&#xE76C;" />
+                </StackPanel>
+            </Button>
         </StackPanel>
 
         <Button
@@ -31,6 +52,6 @@
             Command="{x:Bind Command, Mode=OneWay}"
             Content="{x:Bind ActionText, Mode=OneWay}"
             Style="{StaticResource TextActionButtonStyle}"
-            Visibility="{x:Bind helpers:Format.VisibleIfNotEmpty(ActionText), Mode=OneWay}" />
+            Visibility="{x:Bind items:SectionHeader.ActionVisibility(ActionText, TitleLinks), Mode=OneWay}" />
     </Grid>
 </UserControl>

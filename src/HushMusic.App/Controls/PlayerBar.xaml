@@ -3,6 +3,7 @@
     x:Class="HushMusic.App.Controls.PlayerBar"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:HushMusic.App.Controls"
     xmlns:helpers="using:HushMusic.App.Helpers"
     xmlns:np="using:HushMusic.App.Controls.NowPlaying"
     xmlns:radio="using:HushMusic.App.Controls.Radio">
@@ -153,6 +154,7 @@
                         Orientation="Horizontal"
                         Spacing="14">
                         <ToggleButton
+                            x:Name="ShuffleButton"
                             VerticalAlignment="Center"
                             AutomationProperties.Name="Shuffle"
                             Command="{x:Bind ViewModel.ToggleShuffleCommand}"
@@ -203,6 +205,7 @@
                             Style="{StaticResource IconButtonStyle}"
                             ToolTipService.ToolTip="Next (Ctrl+Right)" />
                         <ToggleButton
+                            x:Name="RepeatButton"
                             VerticalAlignment="Center"
                             AutomationProperties.Name="Repeat"
                             Command="{x:Bind ViewModel.CycleRepeatCommand}"
@@ -294,13 +297,16 @@
                         IsEnabled="{x:Bind ViewModel.HasTrack, Mode=OneWay}"
                         Style="{StaticResource IconToggleButtonStyle}"
                         ToolTipService.ToolTip="Up next" />
+                    <!--  Hush Liquid keeps the bar short: the sleep timer shows here only while it runs (see More).  -->
                     <Button
+                        x:Name="SleepButton"
                         VerticalAlignment="Center"
                         AutomationProperties.AutomationId="PlayerBarSleepTimer"
                         AutomationProperties.HelpText="{x:Bind NowPlaying.SleepTimer.Label, Mode=OneWay}"
                         AutomationProperties.Name="Sleep timer"
                         Style="{StaticResource IconButtonStyle}"
-                        ToolTipService.ToolTip="{x:Bind NowPlaying.SleepTimer.Label, Mode=OneWay}">
+                        ToolTipService.ToolTip="{x:Bind NowPlaying.SleepTimer.Label, Mode=OneWay}"
+                        Visibility="{x:Bind controls:PlayerBar.SleepTimerVisibility(NowPlaying.SleepTimer.IsActive), Mode=OneWay}">
                         <Grid>
                             <FontIcon
                                 FontSize="15"
@@ -317,6 +323,7 @@
                         </Button.Flyout>
                     </Button>
                     <Button
+                        x:Name="MiniPlayerButton"
                         VerticalAlignment="Center"
                         AutomationProperties.AutomationId="PlayerBarMiniPlayer"
                         AutomationProperties.Name="Mini player"
@@ -325,6 +332,58 @@
                         FontSize="15"
                         Style="{StaticResource IconButtonStyle}"
                         ToolTipService.ToolTip="Mini player" />
+                    <!--  Hush Liquid: shuffle, repeat, sleep timer and mini player live in this menu instead.  -->
+                    <Button
+                        x:Name="MoreButton"
+                        VerticalAlignment="Center"
+                        AutomationProperties.AutomationId="PlayerBarMore"
+                        AutomationProperties.Name="More"
+                        Content="&#xE712;"
+                        FontSize="15"
+                        Style="{StaticResource IconButtonStyle}"
+                        ToolTipService.ToolTip="More"
+                        Visibility="Collapsed">
+                        <Button.Flyout>
+                            <MenuFlyout
+                                MenuFlyoutPresenterStyle="{StaticResource AppMenuFlyoutPresenterStyle}"
+                                Placement="TopEdgeAlignedRight"
+                                ShouldConstrainToRootBounds="{StaticResource MenusInWindow}">
+                                <ToggleMenuFlyoutItem
+                                    Command="{x:Bind ViewModel.ToggleShuffleCommand}"
+                                    IsChecked="{x:Bind ViewModel.IsShuffleEnabled, Mode=OneWay}"
+                                    Text="Shuffle">
+                                    <ToggleMenuFlyoutItem.Icon>
+                                        <FontIcon Glyph="&#xE8B1;" />
+                                    </ToggleMenuFlyoutItem.Icon>
+                                </ToggleMenuFlyoutItem>
+                                <MenuFlyoutItem
+                                    Command="{x:Bind ViewModel.CycleRepeatCommand}"
+                                    Style="{StaticResource AppMenuFlyoutItemStyle}"
+                                    Text="{x:Bind ViewModel.RepeatLabel, Mode=OneWay}">
+                                    <MenuFlyoutItem.Icon>
+                                        <FontIcon Glyph="{x:Bind ViewModel.RepeatGlyph, Mode=OneWay}" />
+                                    </MenuFlyoutItem.Icon>
+                                </MenuFlyoutItem>
+                                <MenuFlyoutSeparator />
+                                <MenuFlyoutItem
+                                    Click="OnSleepTimerMenuClick"
+                                    Style="{StaticResource AppMenuFlyoutItemStyle}"
+                                    Text="Sleep timer">
+                                    <MenuFlyoutItem.Icon>
+                                        <FontIcon Glyph="&#xE708;" />
+                                    </MenuFlyoutItem.Icon>
+                                </MenuFlyoutItem>
+                                <MenuFlyoutItem
+                                    Command="{x:Bind NowPlaying.EnterMiniPlayerCommand}"
+                                    Style="{StaticResource AppMenuFlyoutItemStyle}"
+                                    Text="Mini player">
+                                    <MenuFlyoutItem.Icon>
+                                        <FontIcon Glyph="&#xE92C;" />
+                                    </MenuFlyoutItem.Icon>
+                                </MenuFlyoutItem>
+                            </MenuFlyout>
+                        </Button.Flyout>
+                    </Button>
                     <Button
                         Margin="8,0,0,0"
                         VerticalAlignment="Center"

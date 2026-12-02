@@ -42,7 +42,7 @@
                 <!-- Greeting: today's date over "Good evening, <first name>". -->
                 <Grid>
                     <StackPanel Spacing="2">
-                        <TextBlock Style="{StaticResource EyebrowStyle}" Text="{x:Bind ViewModel.DateText, Mode=OneWay}" />
+                        <TextBlock Style="{StaticResource EyebrowStyle}" Text="{x:Bind items:ItemFormat.Upper(ViewModel.DateText), Mode=OneWay}" />
                         <TextBlock
                             AutomationProperties.HeadingLevel="Level1"
                             Style="{StaticResource PageTitleStyle}"
@@ -93,7 +93,7 @@
                             Covers="{x:Bind ViewModel.FreshMix.Covers, Mode=OneWay}" />
                     </Button>
                     <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                        <TextBlock Style="{StaticResource EyebrowStyle}" Text="WEEKLY MIX" />
+                        <TextBlock Style="{StaticResource EyebrowStyle}" Text="{x:Bind items:ItemFormat.Upper('Weekly mix')}" />
                         <TextBlock
                             Margin="0,4,0,0"
                             AutomationProperties.HeadingLevel="Level2"

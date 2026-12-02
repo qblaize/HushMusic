@@ -108,7 +108,7 @@ public sealed partial class HomeViewModel : PageViewModelBase
     {
         var now = DateTime.Now;
         Greeting = GreetingFor(now.Hour, FirstName());
-        DateText = now.ToString("dddd, d MMMM", CultureInfo.CurrentCulture).ToUpper(CultureInfo.CurrentCulture);
+        DateText = now.ToString("dddd, d MMMM", CultureInfo.CurrentCulture);
     }
 
     private string? FirstName() => _account.IsSignedIn ? _account.FirstName : null;

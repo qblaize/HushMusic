@@ -7,7 +7,10 @@
     xmlns:vmshell="using:HushMusic.App.ViewModels.Shell"
     Width="{StaticResource SidebarWidth}">
 
-    <!--  Fixed-width icon rail. It never expands; labels appear next to the icons on hover (see ShellPage).  -->
+    <!--
+        Icon rail; labels appear next to the icons on hover (see ShellPage). Hush Liquid widens it into a labelled
+        sidebar when the window has room (see the code-behind): search field on top, Library and Pinned sections.
+    -->
     <Grid x:Name="Surface" Style="{StaticResource RailSurfaceStyle}">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
@@ -20,6 +23,7 @@
         <!--  App mark: sits in the draggable title band.  -->
         <Grid Height="{StaticResource TitleBarHeight}">
             <Image
+                x:Name="AppMark"
                 Width="28"
                 Height="28"
                 HorizontalAlignment="Center"
@@ -45,12 +49,13 @@
                 Label="Home"
                 Style="{StaticResource RailButtonStyle}" />
             <shell:RailButton
+                x:Name="SearchItem"
                 Command="{x:Bind ViewModel.OpenSearchCommand}"
                 Glyph="&#xE721;"
                 IsSelected="{x:Bind shell:ShellBindings.IsPage(ViewModel.CurrentPage, 'Search'), Mode=OneWay}"
                 Label="Search"
                 Shortcut="Ctrl+F"
-                Style="{StaticResource RailButtonStyle}" />
+                Style="{StaticResource RailSearchButtonStyle}" />
             <shell:RailButton
                 Command="{x:Bind ViewModel.NavigateToCommand}"
                 CommandParameter="Explore"
@@ -65,6 +70,12 @@
                 IsSelected="{x:Bind shell:ShellBindings.IsPage(ViewModel.CurrentPage, 'Radio'), Mode=OneWay}"
                 Label="Radio"
                 Style="{StaticResource RailButtonStyle}" />
+            <TextBlock
+                x:Name="LibraryHeader"
+                AutomationProperties.HeadingLevel="Level2"
+                Style="{StaticResource RailSectionHeaderStyle}"
+                Text="Library"
+                Visibility="Collapsed" />
             <!-- Library opens when songs are dragged over it (its playlist cards take drops). -->
             <shell:RailButton
                 AllowDrop="True"
@@ -109,6 +120,12 @@
                 x:Name="PinDivider"
                 AutomationProperties.AccessibilityView="Raw"
                 Style="{StaticResource RailDividerStyle}" />
+            <TextBlock
+                x:Name="PinsHeader"
+                AutomationProperties.HeadingLevel="Level2"
+                Style="{StaticResource RailSectionHeaderStyle}"
+                Text="Pinned"
+                Visibility="Collapsed" />
             <ScrollViewer
                 x:Name="PinScroller"
                 Grid.Row="1"
@@ -124,6 +141,7 @@
                     reader walked the window.
                 -->
                 <ItemsControl
+                    x:Name="PinList"
                     Margin="0,2"
                     IsTabStop="False"
                     ItemsSource="{x:Bind Pins.Items}"

@@ -3,6 +3,7 @@ using Microsoft.UI.Xaml.Input;
 using Windows.ApplicationModel.DataTransfer;
 using HushMusic.App.Controls.RadioMatch;
 using HushMusic.App.Helpers;
+using HushMusic.App.Services.Shell;
 using HushMusic.App.ViewModels.NowPlaying;
 using HushMusic.App.ViewModels.Shell;
 
@@ -23,7 +24,25 @@ public sealed partial class PlayerBar : UserControl
         SeekSlider.AddHandler(PointerPressedEvent, new PointerEventHandler(OnSeekPointerPressed), handledEventsToo: true);
         SeekSlider.AddHandler(PointerReleasedEvent, new PointerEventHandler(OnSeekPointerReleased), handledEventsToo: true);
         SeekSlider.AddHandler(PointerCaptureLostEvent, new PointerEventHandler(OnSeekPointerReleased), handledEventsToo: true);
+
+        // Hush Liquid keeps the bar as short as Apple's: shuffle, repeat, the sleep timer and the mini player move into
+        // the More menu.
+        if (DesignSystems.IsLiquidActive)
+        {
+            ShuffleButton.Visibility = Visibility.Collapsed;
+            RepeatButton.Visibility = Visibility.Collapsed;
+            MiniPlayerButton.Visibility = Visibility.Collapsed;
+            MoreButton.Visibility = Visibility.Visible;
+        }
     }
+
+    /// <summary>The sleep timer button: always in Hush and Windows; in Hush Liquid only while a timer runs.</summary>
+    public static Visibility SleepTimerVisibility(bool isActive) =>
+        !DesignSystems.IsLiquidActive || isActive ? Visibility.Visible : Visibility.Collapsed;
+
+    // More > Sleep timer: the sleep timer menu, opened from More once the More menu has closed.
+    private void OnSleepTimerMenuClick(object sender, RoutedEventArgs e) =>
+        DispatcherQueue.TryEnqueue(() => SleepButton.Flyout?.ShowAt(MoreButton));
 
     public PlayerViewModel ViewModel { get; } = App.GetService<PlayerViewModel>();
 

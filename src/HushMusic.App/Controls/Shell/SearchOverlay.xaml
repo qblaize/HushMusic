@@ -142,7 +142,7 @@
                             VerticalAlignment="Center"
                             AutomationProperties.HeadingLevel="Level2"
                             Style="{StaticResource EyebrowStyle}"
-                            Text="RECENT SEARCHES" />
+                            Text="{x:Bind items:ItemFormat.Upper('Recent searches')}" />
                         <Button
                             HorizontalAlignment="Right"
                             AutomationProperties.Name="Clear recent searches"

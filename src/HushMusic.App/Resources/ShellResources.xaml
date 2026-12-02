@@ -122,6 +122,12 @@
         </Setter>
     </Style>
 
+    <!-- The search item (Hush Liquid draws it as a search field in its labelled sidebar). -->
+    <Style x:Key="RailSearchButtonStyle" BasedOn="{StaticResource RailButtonStyle}" TargetType="shell:RailButton" />
+
+    <!-- Sidebar section titles: only Hush Liquid's labelled sidebar shows them. -->
+    <Style x:Key="RailSectionHeaderStyle" BasedOn="{StaticResource AppTextBlockBaseStyle}" TargetType="TextBlock" />
+
     <!-- Instant label shown to the right of a rail item. -->
     <Style x:Key="RailTipTextStyle" BasedOn="{StaticResource AppTextBlockBaseStyle}" TargetType="TextBlock">
         <Setter Property="FontSize" Value="13" />

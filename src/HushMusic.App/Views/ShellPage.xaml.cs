@@ -24,6 +24,13 @@ public sealed partial class ShellPage : Page
     public ShellPage()
     {
         InitializeComponent();
+
+        // Hush Liquid keeps the window background plain, as Apple's apps do: no accent glow behind the pages.
+        if (DesignSystems.IsLiquidActive)
+        {
+            RootGrid.Children.Remove(Glow);
+        }
+
         App.GetService<INavigationService>().Initialize(ContentFrame);
         Rail.LabelRequested += OnRailLabelRequested;
         Toasts.HeldChanged += (_, held) => ViewModel.Toasts.SetHeld(held);

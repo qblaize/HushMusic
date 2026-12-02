@@ -9,6 +9,76 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:helpers="using:HushMusic.App.Helpers">
 
+    <!-- ===== Text ===== -->
+    <!-- Under card artwork, as in Apple Music: the title in regular weight, the artist in the secondary colour. -->
+    <Style x:Key="CardTitleTextStyle" BasedOn="{StaticResource AppTextBlockBaseStyle}" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="CharacterSpacing" Value="-2" />
+    </Style>
+    <Style x:Key="CardSubtitleTextStyle" BasedOn="{StaticResource AppTextBlockBaseStyle}" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="CharacterSpacing" Value="-2" />
+        <Setter Property="Foreground" Value="{ThemeResource TextSecondaryBrush}" />
+    </Style>
+
+    <!-- A section title that opens the section: dims while hovered, dips when pressed. -->
+    <Style x:Key="SectionTitleButtonStyle" TargetType="Button">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="UseSystemFocusVisuals" Value="True" />
+        <Setter Property="FocusVisualMargin" Value="-4,-2" />
+        <Setter Property="helpers:LiquidMotion.PressScale" Value="0.97" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <ContentPresenter
+                        x:Name="ContentPresenter"
+                        Padding="{TemplateBinding Padding}"
+                        AutomationProperties.AccessibilityView="Raw"
+                        Background="{TemplateBinding Background}"
+                        Content="{TemplateBinding Content}"
+                        ContentTemplate="{TemplateBinding ContentTemplate}">
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="CommonStates">
+                                <VisualState x:Name="Normal" />
+                                <VisualState x:Name="PointerOver">
+                                    <VisualState.Setters>
+                                        <Setter Target="ContentPresenter.Opacity" Value="0.7" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="Pressed">
+                                    <VisualState.Setters>
+                                        <Setter Target="ContentPresenter.Opacity" Value="0.55" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="Disabled" />
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+                    </ContentPresenter>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!--
+        A soft resting shadow under card artwork, as in Apple Music: a baked nine-grid image stretched 14 px past the
+        artwork (Assets/Liquid/ArtShadow.png, made for the 10 px ArtCornerRadius), so scrolling costs no blur.
+    -->
+    <Style x:Key="CardArtShadowStyle" TargetType="Image">
+        <Setter Property="Source" Value="ms-appx:///Assets/Liquid/ArtShadow.png" />
+        <Setter Property="NineGrid" Value="24" />
+        <Setter Property="Stretch" Value="Fill" />
+    </Style>
+
+    <!-- A hairline around card artwork, so light covers keep their edge on a white page (and dark ones on black). -->
+    <Style x:Key="CardArtEdgeStyle" TargetType="Border">
+        <Setter Property="BorderBrush" Value="{ThemeResource ArtEdgeBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="{StaticResource ArtCornerRadius}" />
+        <Setter Property="IsHitTestVisible" Value="False" />
+    </Style>
+
     <!-- ===== Buttons ===== -->
 
     <!-- Round accent play button on card artwork: dips on press. -->

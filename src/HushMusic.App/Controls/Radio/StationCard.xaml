@@ -247,10 +247,10 @@
                         CornerRadius="{StaticResource ArtCornerRadius}"
                         IsHitTestVisible="False" />
                 </Grid>
-                <TextBlock Style="{StaticResource HeadlineStyle}" Text="{x:Bind Item.Name, Mode=OneWay}" />
+                <TextBlock Style="{StaticResource CardTitleTextStyle}" Text="{x:Bind Item.Name, Mode=OneWay}" />
                 <TextBlock
                     Margin="0,2,0,0"
-                    Style="{StaticResource SubheadStyle}"
+                    Style="{StaticResource CardSubtitleTextStyle}"
                     Text="{x:Bind Item.Tags, Mode=OneWay}"
                     Visibility="{x:Bind helpers:Format.VisibleIfNotEmpty(Item.Tags), Mode=OneWay}" />
                 <!--  "● LIVE  Germany · 192 kbps MP3"  -->

@@ -9,33 +9,19 @@
 
     <StackPanel MinWidth="380" Spacing="10">
         <!--
-            Borderless field on Surface2, like the other playlist dialogs. Aliases to theme tokens live in theme
-            dictionaries: a plain StaticResource alias would keep one theme's value.
+            Borderless field on Surface2, like the other playlist dialogs. Colours that follow the theme are set on the field
+            as {ThemeResource} values (an alias in these resources would keep the app theme's dark value).
         -->
         <StackPanel.Resources>
             <ResourceDictionary>
-                <ResourceDictionary.ThemeDictionaries>
-                    <ResourceDictionary x:Key="Default">
-                        <StaticResource x:Key="TextControlBackground" ResourceKey="Surface2Brush" />
-                        <StaticResource x:Key="TextControlBackgroundPointerOver" ResourceKey="Surface3Brush" />
-                        <StaticResource x:Key="TextControlBackgroundFocused" ResourceKey="Surface2Brush" />
-                        <StaticResource x:Key="TextControlForegroundFocused" ResourceKey="TextPrimaryBrush" />
-                        <StaticResource x:Key="TextControlHeaderForeground" ResourceKey="TextSecondaryBrush" />
-                        <StaticResource x:Key="TextControlPlaceholderForeground" ResourceKey="TextTertiaryBrush" />
-                        <StaticResource x:Key="TextControlPlaceholderForegroundFocused" ResourceKey="TextTertiaryBrush" />
-                        <SolidColorBrush x:Key="TextControlBorderBrushFocused" Color="#33FFFFFF" />
-                    </ResourceDictionary>
-                    <ResourceDictionary x:Key="Light">
-                        <StaticResource x:Key="TextControlBackground" ResourceKey="Surface2Brush" />
-                        <StaticResource x:Key="TextControlBackgroundPointerOver" ResourceKey="Surface3Brush" />
-                        <StaticResource x:Key="TextControlBackgroundFocused" ResourceKey="Surface2Brush" />
-                        <StaticResource x:Key="TextControlForegroundFocused" ResourceKey="TextPrimaryBrush" />
-                        <StaticResource x:Key="TextControlHeaderForeground" ResourceKey="TextSecondaryBrush" />
-                        <StaticResource x:Key="TextControlPlaceholderForeground" ResourceKey="TextTertiaryBrush" />
-                        <StaticResource x:Key="TextControlPlaceholderForegroundFocused" ResourceKey="TextTertiaryBrush" />
-                        <SolidColorBrush x:Key="TextControlBorderBrushFocused" Color="#29000000" />
-                    </ResourceDictionary>
-                </ResourceDictionary.ThemeDictionaries>
+                <!--
+                    One neutral translucent fill (Apple's fill colours: grey at an alpha) that reads on light and dark
+                    dialogs alike. An alias to a theme colour here would resolve against the app's theme (always Dark).
+                -->
+                <SolidColorBrush x:Key="TextControlBackground" Color="#29787880" />
+                <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="#38787880" />
+                <SolidColorBrush x:Key="TextControlBackgroundFocused" Color="#29787880" />
+                <SolidColorBrush x:Key="TextControlBackgroundDisabled" Color="#1A787880" />
                 <SolidColorBrush x:Key="TextControlBorderBrush" Color="Transparent" />
                 <SolidColorBrush x:Key="TextControlBorderBrushPointerOver" Color="Transparent" />
             </ResourceDictionary>
@@ -43,6 +29,8 @@
 
         <TextBox
             x:Name="NameBox"
+            Foreground="{ThemeResource TextPrimaryBrush}"
+            PlaceholderForeground="{ThemeResource TextTertiaryBrush}"
             Padding="12,9"
             AutomationProperties.AutomationId="SaveQueueName"
             CornerRadius="{StaticResource RadiusMedium}"

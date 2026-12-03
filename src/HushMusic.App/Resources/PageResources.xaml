@@ -72,6 +72,9 @@
         <Setter Property="Visibility" Value="Collapsed" />
     </Style>
 
+    <!-- A round icon action next to pill buttons (like, more): the icon button (Hush Liquid gives it the pill fill). -->
+    <Style x:Key="PillIconButtonStyle" BasedOn="{StaticResource IconButtonStyle}" TargetType="Button" />
+
     <!-- A hairline around card artwork (Hush Liquid; none here). -->
     <Style x:Key="CardArtEdgeStyle" TargetType="Border">
         <Setter Property="Visibility" Value="Collapsed" />
@@ -376,7 +379,7 @@
     -->
 
     <!-- Search filters: quiet pills; the selected one turns light with dark text. -->
-    <Style x:Key="ChipToggleButtonStyle" TargetType="ToggleButton">
+    <Style x:Key="ChipToggleButtonBaseStyle" TargetType="ToggleButton">
         <Setter Property="Background" Value="{ThemeResource Surface2Brush}" />
         <Setter Property="Foreground" Value="{ThemeResource TextPrimaryBrush}" />
         <Setter Property="BorderThickness" Value="0" />
@@ -461,6 +464,7 @@
             </Setter.Value>
         </Setter>
     </Style>
+    <Style x:Key="ChipToggleButtonStyle" BasedOn="{StaticResource ChipToggleButtonBaseStyle}" TargetType="ToggleButton" />
 
     <!-- Segmented control: a Surface1 track (SegmentedTrackStyle) with the selected segment raised on Surface3. -->
     <Style x:Key="SegmentedTrackStyle" TargetType="Border">
@@ -741,6 +745,8 @@
         x:Key="AppDialogStyle"
         BasedOn="{StaticResource DefaultContentDialogStyle}"
         TargetType="ContentDialog">
+        <!-- The title and text: set here per theme (the stock value resolves against the dark app theme). -->
+        <Setter Property="Foreground" Value="{ThemeResource TextPrimaryBrush}" />
         <Setter Property="Background" Value="{ThemeResource Surface1Brush}" />
         <Setter Property="BorderBrush" Value="{ThemeResource SeparatorBrush}" />
         <Setter Property="BorderThickness" Value="1" />

@@ -69,7 +69,7 @@
                                 AutomationProperties.AutomationId="ArtistMore"
                                 AutomationProperties.Name="More options"
                                 CornerRadius="18"
-                                Style="{StaticResource IconButtonStyle}"
+                                Style="{StaticResource PillIconButtonStyle}"
                                 ToolTipService.ToolTip="More options"
                                 Visibility="{x:Bind ViewModel.Pin.CanPin, Mode=OneWay}">
                                 <FontIcon Glyph="&#xE712;" />

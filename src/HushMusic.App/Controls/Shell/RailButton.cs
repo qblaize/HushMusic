@@ -12,7 +12,7 @@ namespace HushMusic.App.Controls.Shell;
 public sealed partial class RailButton : Button
 {
     // Row height of the wide sidebar (Hush Liquid).
-    private const double InlineHeight = 34;
+    private const double InlineHeight = 30;
 
     public static readonly DependencyProperty GlyphProperty = DependencyProperty.Register(
         nameof(Glyph), typeof(string), typeof(RailButton), new PropertyMetadata(string.Empty));

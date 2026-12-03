@@ -22,7 +22,14 @@ public sealed class DialogService(IThemeService theme) : IDialogService
             dialog.Style ??= (Style)Application.Current.Resources["DefaultContentDialogStyle"];
 
             // The dialog lives in the popup layer, outside the themed window content: give it the shown theme explicitly.
-            void FollowTheme(object? sender, EventArgs e) => dialog.RequestedTheme = theme.ActualTheme;
+            // Its controls' templates still look their text colours up against the app's theme (always Dark), which
+            // left typed text white in a light dialog: the dialog carries those colours for the shown theme too.
+            void FollowTheme(object? sender, EventArgs e)
+            {
+                dialog.RequestedTheme = theme.ActualTheme;
+                UseTextColors(dialog, theme.ActualTheme);
+            }
+
             FollowTheme(null, EventArgs.Empty);
             theme.ThemeChanged += FollowTheme;
             try
@@ -37,6 +44,38 @@ public sealed class DialogService(IThemeService theme) : IDialogService
         finally
         {
             _gate.Release();
+        }
+    }
+
+    // Stock text-control keys and the palette brush each takes.
+    private static readonly (string Key, string Brush)[] TextColors =
+    [
+        ("ContentDialogForeground", "TextPrimaryBrush"),
+        ("TextControlForeground", "TextPrimaryBrush"),
+        ("TextControlForegroundPointerOver", "TextPrimaryBrush"),
+        ("TextControlForegroundFocused", "TextPrimaryBrush"),
+        ("TextControlPlaceholderForeground", "TextTertiaryBrush"),
+        ("TextControlPlaceholderForegroundPointerOver", "TextTertiaryBrush"),
+        ("TextControlPlaceholderForegroundFocused", "TextTertiaryBrush"),
+        ("TextControlHeaderForeground", "TextSecondaryBrush"),
+        ("TextControlButtonForeground", "TextSecondaryBrush"),
+        ("TextControlButtonForegroundPointerOver", "TextPrimaryBrush"),
+        ("TextControlButtonForegroundPressed", "TextPrimaryBrush"),
+        ("ComboBoxForeground", "TextPrimaryBrush"),
+        ("ComboBoxForegroundPointerOver", "TextPrimaryBrush"),
+        ("ComboBoxForegroundPressed", "TextPrimaryBrush"),
+        ("ComboBoxForegroundFocused", "TextPrimaryBrush"),
+        ("ComboBoxHeaderForeground", "TextSecondaryBrush"),
+    ];
+
+    private static void UseTextColors(ContentDialog dialog, ElementTheme theme)
+    {
+        foreach (var (key, brush) in TextColors)
+        {
+            if (ThemeResources.Get<Microsoft.UI.Xaml.Media.Brush>(brush, theme) is { } value)
+            {
+                dialog.Resources[key] = value;
+            }
         }
     }
 }

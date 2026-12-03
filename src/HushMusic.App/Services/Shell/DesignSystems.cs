@@ -55,6 +55,9 @@ public static class DesignSystems
     /// <summary>Hush Liquid is running. The one switch for code that must differ in that design.</summary>
     public static bool IsLiquidActive => DesignSystemSetting.IsLiquid(Active);
 
+    /// <summary>Hush or Windows is running (for XAML that loads an element only outside Hush Liquid).</summary>
+    public static bool IsNotLiquidActive => !IsLiquidActive;
+
     public static bool IsWindows(string? value) => DesignSystemSetting.IsWindows(value);
 
     public static bool IsLiquid(string? value) => DesignSystemSetting.IsLiquid(value);

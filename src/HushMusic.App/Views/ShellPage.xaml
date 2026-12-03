@@ -81,17 +81,28 @@
             -->
             <Border
                 x:Name="ScrollEdge"
-                Height="150"
+                Height="120"
                 VerticalAlignment="Bottom"
                 x:Load="{x:Bind shellservices:DesignSystems.IsLiquidActive}"
                 Background="{ThemeResource ScrollEdgeBrush}"
                 IsHitTestVisible="False"
                 Visibility="{x:Bind ViewModel.Player.IsStandardLayout, Mode=OneWay}" />
 
-            <!--  Standard layout: the floating glass bar, over the pages (they scroll under it).  -->
+            <!--
+                Standard layout: the floating glass bar, over the pages (they scroll under it). Hush Liquid has its own,
+                a compact pill centred over the pages.
+            -->
             <controls:PlayerBar
+                x:Name="StandardBar"
                 Margin="{StaticResource PlayerBarMargin}"
                 VerticalAlignment="Bottom"
+                x:Load="{x:Bind shellservices:DesignSystems.IsNotLiquidActive}"
+                Visibility="{x:Bind ViewModel.Player.IsStandardLayout, Mode=OneWay}" />
+            <controls:LiquidPlayerBar
+                x:Name="LiquidBar"
+                Margin="{StaticResource PlayerBarMargin}"
+                VerticalAlignment="Bottom"
+                x:Load="{x:Bind shellservices:DesignSystems.IsLiquidActive}"
                 Visibility="{x:Bind ViewModel.Player.IsStandardLayout, Mode=OneWay}" />
 
             <!--  Minimal layout: docked in a row of its own, so the pages end above it. Created the first time it's needed.  -->

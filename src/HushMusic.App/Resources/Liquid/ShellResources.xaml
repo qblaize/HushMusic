@@ -11,19 +11,19 @@
     xmlns:shell="using:HushMusic.App.Controls.Shell">
 
     <!-- ===== Shell layout tokens ===== -->
-    <!-- The capsule floats 14 px above the bottom edge, clear of the rail. -->
-    <Thickness x:Key="PlayerBarMargin">12,0,14,14</Thickness>
+    <!-- The player pill (LiquidPlayerBar) floats 14 px above the bottom edge, centred over the pages. -->
+    <Thickness x:Key="PlayerBarMargin">24,0,24,14</Thickness>
     <x:Double x:Key="PlayerArtSize">44</x:Double>
 
     <!-- ===== Sidebar rail: a floating glass panel (NavigationRail lifts it so it casts the shell shadow) ===== -->
     <!-- Labelled sidebar rows: icon column, label after it, row corners. -->
-    <x:Double x:Key="SidebarRowIconWidth">30</x:Double>
-    <Thickness x:Key="SidebarRowIconMargin">6,0,0,0</Thickness>
-    <Thickness x:Key="SidebarRowLabelMargin">44,0,10,1</Thickness>
-    <CornerRadius x:Key="SidebarRowCornerRadius">10</CornerRadius>
+    <x:Double x:Key="SidebarRowIconWidth">28</x:Double>
+    <Thickness x:Key="SidebarRowIconMargin">5,0,0,0</Thickness>
+    <Thickness x:Key="SidebarRowLabelMargin">39,0,10,1</Thickness>
+    <CornerRadius x:Key="SidebarRowCornerRadius">8</CornerRadius>
     <Style x:Key="SidebarRowTextStyle" BasedOn="{StaticResource AppTextBlockBaseStyle}" TargetType="TextBlock">
-        <Setter Property="FontSize" Value="14" />
-        <Setter Property="CharacterSpacing" Value="-6" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="CharacterSpacing" Value="-2" />
         <Setter Property="TextTrimming" Value="CharacterEllipsis" />
         <Setter Property="TextWrapping" Value="NoWrap" />
         <Setter Property="MaxLines" Value="1" />
@@ -40,8 +40,8 @@
 
     <!--
         Rail item: a rounded fill when selected (the glyph takes the accent), a dip when pressed. In the labelled sidebar
-        ("Inline", set by NavigationRail on wide windows) it is a full-width row, as in a Mac sidebar: accent icon, label
-        in the primary colour, a grey fill when selected.
+        ("Inline", set by NavigationRail on wide windows) it is a full-width row, as in a Mac sidebar: icon and label in the
+        label colour; the selected row takes the accent on both, over a grey fill.
     -->
     <Style x:Key="RailButtonStyle" TargetType="shell:RailButton">
         <Setter Property="Width" Value="44" />
@@ -92,8 +92,8 @@
                                 VerticalAlignment="Center"
                                 AutomationProperties.AccessibilityView="Raw"
                                 FontFamily="{StaticResource SymbolThemeFontFamily}"
-                                FontSize="16"
-                                Foreground="{ThemeResource AccentTextBrush}"
+                                FontSize="15"
+                                Foreground="{ThemeResource TextPrimaryBrush}"
                                 Text="{TemplateBinding Glyph}"
                                 Visibility="Collapsed" />
                             <ContentPresenter
@@ -156,6 +156,8 @@
                                         <Setter Target="SelectionFill.Opacity" Value="1" />
                                         <Setter Target="AccentIcon.Opacity" Value="1" />
                                         <Setter Target="Icon.Opacity" Value="0" />
+                                        <Setter Target="RowIcon.Foreground" Value="{ThemeResource AccentTextBrush}" />
+                                        <Setter Target="LabelText.Foreground" Value="{ThemeResource AccentTextBrush}" />
                                     </VisualState.Setters>
                                 </VisualState>
                             </VisualStateGroup>
@@ -207,7 +209,7 @@
                                 VerticalAlignment="Center"
                                 AutomationProperties.AccessibilityView="Raw"
                                 FontFamily="{StaticResource SymbolThemeFontFamily}"
-                                FontSize="14"
+                                FontSize="13"
                                 Foreground="{ThemeResource TextSecondaryBrush}"
                                 Text="{TemplateBinding Glyph}"
                                 Visibility="Collapsed" />
@@ -304,17 +306,6 @@
     </Style>
 
     <!-- ===== Player bar ===== -->
-
-    <!-- The floating bar: a glass capsule, centred and no wider than a comfortable reach. -->
-    <Style x:Key="PlayerBarSurfaceStyle" TargetType="Border">
-        <Setter Property="MaxWidth" Value="1120" />
-        <Setter Property="Padding" Value="12,0,22,0" />
-        <Setter Property="Background" Value="{ThemeResource PlayerBarGlassBrush}" />
-        <Setter Property="BorderThickness" Value="0" />
-        <Setter Property="CornerRadius" Value="38" />
-        <Setter Property="helpers:LiquidGlass.IsShaped" Value="True" />
-        <Setter Property="Shadow" Value="{StaticResource ShellShadow}" />
-    </Style>
 
     <!-- Round play/pause: light fill, dark glyph; dips on press. -->
     <Style x:Key="PlayButtonStyle" TargetType="Button">

@@ -1513,58 +1513,58 @@
     </ResourceDictionary.ThemeDictionaries>
 
     <!-- ===== Typography: Inter on an Apple-like hierarchy (bold, tight large titles; body near zero tracking) ===== -->
-    <!-- 30 Bold: page titles (a Mac large title, a size up for Windows' larger UI text) -->
+    <!-- 26 Bold: page titles (the Mac large title) -->
     <Style x:Key="LargeTitleStyle" BasedOn="{StaticResource AppTextBlockBaseStyle}" TargetType="TextBlock">
-        <Setter Property="FontSize" Value="30" />
-        <Setter Property="FontWeight" Value="Bold" />
-        <Setter Property="CharacterSpacing" Value="-22" />
-    </Style>
-    <!-- 28 Bold: detail-page titles (album, artist, playlist) -->
-    <Style x:Key="Title1Style" BasedOn="{StaticResource AppTextBlockBaseStyle}" TargetType="TextBlock">
-        <Setter Property="FontSize" Value="28" />
-        <Setter Property="FontWeight" Value="Bold" />
-        <Setter Property="CharacterSpacing" Value="-22" />
-    </Style>
-    <!-- 22 Bold: section titles -->
-    <Style x:Key="Title2Style" BasedOn="{StaticResource AppTextBlockBaseStyle}" TargetType="TextBlock">
-        <Setter Property="FontSize" Value="22" />
-        <Setter Property="FontWeight" Value="Bold" />
-        <Setter Property="CharacterSpacing" Value="-18" />
-    </Style>
-    <!-- 20 Bold: shelf titles (followed by a chevron when they open the shelf) -->
-    <Style x:Key="Title3Style" BasedOn="{StaticResource AppTextBlockBaseStyle}" TargetType="TextBlock">
-        <Setter Property="FontSize" Value="20" />
+        <Setter Property="FontSize" Value="26" />
         <Setter Property="FontWeight" Value="Bold" />
         <Setter Property="CharacterSpacing" Value="-16" />
     </Style>
-    <!-- 14 Medium: item titles, emphasized body (Apple's lists keep titles light) -->
-    <Style x:Key="HeadlineStyle" BasedOn="{StaticResource AppTextBlockBaseStyle}" TargetType="TextBlock">
-        <Setter Property="FontSize" Value="14" />
-        <Setter Property="FontWeight" Value="Medium" />
-        <Setter Property="CharacterSpacing" Value="-4" />
+    <!-- 24 Bold: detail-page titles (album, artist, playlist) -->
+    <Style x:Key="Title1Style" BasedOn="{StaticResource AppTextBlockBaseStyle}" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="24" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="CharacterSpacing" Value="-16" />
     </Style>
-    <!-- 14 Regular: body -->
-    <Style x:Key="BodyStyle" BasedOn="{StaticResource AppTextBlockBaseStyle}" TargetType="TextBlock">
-        <Setter Property="FontSize" Value="14" />
+    <!-- 20 Bold: section titles -->
+    <Style x:Key="Title2Style" BasedOn="{StaticResource AppTextBlockBaseStyle}" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="20" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="CharacterSpacing" Value="-14" />
+    </Style>
+    <!-- 17 Bold: shelf titles (followed by a chevron when they open the shelf) -->
+    <Style x:Key="Title3Style" BasedOn="{StaticResource AppTextBlockBaseStyle}" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="17" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="CharacterSpacing" Value="-10" />
+    </Style>
+    <!-- 13 Medium: item titles, emphasized body (Apple's lists keep titles light) -->
+    <Style x:Key="HeadlineStyle" BasedOn="{StaticResource AppTextBlockBaseStyle}" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="FontWeight" Value="Medium" />
         <Setter Property="CharacterSpacing" Value="-2" />
     </Style>
-    <!-- 13 Regular secondary: subtitles, artists -->
-    <Style x:Key="SubheadStyle" BasedOn="{StaticResource AppTextBlockBaseStyle}" TargetType="TextBlock">
+    <!-- 13 Regular: body (the Mac body size) -->
+    <Style x:Key="BodyStyle" BasedOn="{StaticResource AppTextBlockBaseStyle}" TargetType="TextBlock">
         <Setter Property="FontSize" Value="13" />
-        <Setter Property="Foreground" Value="{ThemeResource TextSecondaryBrush}" />
         <Setter Property="CharacterSpacing" Value="-1" />
     </Style>
-    <!-- 12 Regular secondary: metadata, durations, footnotes -->
-    <Style x:Key="FootnoteStyle" BasedOn="{StaticResource AppTextBlockBaseStyle}" TargetType="TextBlock">
+    <!-- 12 Regular secondary: subtitles, artists -->
+    <Style x:Key="SubheadStyle" BasedOn="{StaticResource AppTextBlockBaseStyle}" TargetType="TextBlock">
         <Setter Property="FontSize" Value="12" />
         <Setter Property="Foreground" Value="{ThemeResource TextSecondaryBrush}" />
+        <Setter Property="CharacterSpacing" Value="0" />
     </Style>
-    <!-- 13 Medium secondary, sentence case: small labels above titles ("Album · 2013"; ItemFormat.Upper leaves the case). -->
+    <!-- 11 Regular secondary: metadata, durations, footnotes -->
+    <Style x:Key="FootnoteStyle" BasedOn="{StaticResource AppTextBlockBaseStyle}" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="11" />
+        <Setter Property="Foreground" Value="{ThemeResource TextSecondaryBrush}" />
+    </Style>
+    <!-- 12 Medium secondary, sentence case: small labels above titles ("Album · 2013"; ItemFormat.Upper leaves the case). -->
     <Style x:Key="EyebrowStyle" BasedOn="{StaticResource AppTextBlockBaseStyle}" TargetType="TextBlock">
-        <Setter Property="FontSize" Value="13" />
+        <Setter Property="FontSize" Value="12" />
         <Setter Property="FontWeight" Value="Medium" />
         <Setter Property="Foreground" Value="{ThemeResource TextSecondaryBrush}" />
-        <Setter Property="CharacterSpacing" Value="-2" />
+        <Setter Property="CharacterSpacing" Value="0" />
     </Style>
 
     <!-- Stock ramp keys on the Liquid styles (Theme.xaml's point at the Hush ones). -->

@@ -7,44 +7,24 @@
 
     <StackPanel MinWidth="380" Spacing="16">
         <!--
-            Borderless fields on Surface2 (lightweight styling of the stock TextBox / ComboBox). Aliases to theme tokens
-            live in theme dictionaries: a plain StaticResource alias would keep one theme's value.
+            Borderless fields on Surface2 (lightweight styling of the stock TextBox / ComboBox). Colours that follow the
+            theme are set on the fields as {ThemeResource} values: an alias in these resources would resolve against the
+            app's theme (always Dark) and keep the dark value on a light page.
         -->
         <StackPanel.Resources>
             <ResourceDictionary>
-                <ResourceDictionary.ThemeDictionaries>
-                    <ResourceDictionary x:Key="Default">
-                        <StaticResource x:Key="TextControlBackground" ResourceKey="Surface2Brush" />
-                        <StaticResource x:Key="TextControlBackgroundPointerOver" ResourceKey="Surface3Brush" />
-                        <StaticResource x:Key="TextControlBackgroundFocused" ResourceKey="Surface2Brush" />
-                        <StaticResource x:Key="TextControlForegroundFocused" ResourceKey="TextPrimaryBrush" />
-                        <StaticResource x:Key="TextControlHeaderForeground" ResourceKey="TextSecondaryBrush" />
-                        <StaticResource x:Key="TextControlPlaceholderForeground" ResourceKey="TextTertiaryBrush" />
-                        <StaticResource x:Key="TextControlPlaceholderForegroundFocused" ResourceKey="TextTertiaryBrush" />
-                        <StaticResource x:Key="ComboBoxBackground" ResourceKey="Surface2Brush" />
-                        <StaticResource x:Key="ComboBoxBackgroundPointerOver" ResourceKey="Surface3Brush" />
-                        <StaticResource x:Key="ComboBoxBackgroundPressed" ResourceKey="Surface3Brush" />
-                        <StaticResource x:Key="ComboBoxBackgroundFocused" ResourceKey="Surface2Brush" />
-                        <StaticResource x:Key="ComboBoxHeaderForeground" ResourceKey="TextSecondaryBrush" />
-                        <!-- Focused field: a faint hairline. -->
-                        <SolidColorBrush x:Key="TextControlBorderBrushFocused" Color="#33FFFFFF" />
-                    </ResourceDictionary>
-                    <ResourceDictionary x:Key="Light">
-                        <StaticResource x:Key="TextControlBackground" ResourceKey="Surface2Brush" />
-                        <StaticResource x:Key="TextControlBackgroundPointerOver" ResourceKey="Surface3Brush" />
-                        <StaticResource x:Key="TextControlBackgroundFocused" ResourceKey="Surface2Brush" />
-                        <StaticResource x:Key="TextControlForegroundFocused" ResourceKey="TextPrimaryBrush" />
-                        <StaticResource x:Key="TextControlHeaderForeground" ResourceKey="TextSecondaryBrush" />
-                        <StaticResource x:Key="TextControlPlaceholderForeground" ResourceKey="TextTertiaryBrush" />
-                        <StaticResource x:Key="TextControlPlaceholderForegroundFocused" ResourceKey="TextTertiaryBrush" />
-                        <StaticResource x:Key="ComboBoxBackground" ResourceKey="Surface2Brush" />
-                        <StaticResource x:Key="ComboBoxBackgroundPointerOver" ResourceKey="Surface3Brush" />
-                        <StaticResource x:Key="ComboBoxBackgroundPressed" ResourceKey="Surface3Brush" />
-                        <StaticResource x:Key="ComboBoxBackgroundFocused" ResourceKey="Surface2Brush" />
-                        <StaticResource x:Key="ComboBoxHeaderForeground" ResourceKey="TextSecondaryBrush" />
-                        <SolidColorBrush x:Key="TextControlBorderBrushFocused" Color="#29000000" />
-                    </ResourceDictionary>
-                </ResourceDictionary.ThemeDictionaries>
+                <!--
+                    One neutral translucent fill (Apple's fill colours: grey at an alpha) that reads on light and dark
+                    dialogs alike. An alias to a theme colour here would resolve against the app's theme (always Dark).
+                -->
+                <SolidColorBrush x:Key="TextControlBackground" Color="#29787880" />
+                <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="#38787880" />
+                <SolidColorBrush x:Key="TextControlBackgroundFocused" Color="#29787880" />
+                <SolidColorBrush x:Key="TextControlBackgroundDisabled" Color="#1A787880" />
+                <SolidColorBrush x:Key="ComboBoxBackground" Color="#29787880" />
+                <SolidColorBrush x:Key="ComboBoxBackgroundPointerOver" Color="#38787880" />
+                <SolidColorBrush x:Key="ComboBoxBackgroundPressed" Color="#38787880" />
+                <SolidColorBrush x:Key="ComboBoxBackgroundFocused" Color="#29787880" />
                 <SolidColorBrush x:Key="TextControlBorderBrush" Color="Transparent" />
                 <SolidColorBrush x:Key="TextControlBorderBrushPointerOver" Color="Transparent" />
                 <SolidColorBrush x:Key="ComboBoxBorderBrush" Color="Transparent" />
@@ -56,6 +36,8 @@
 
         <TextBox
             x:Name="TitleBox"
+            Foreground="{ThemeResource TextPrimaryBrush}"
+            PlaceholderForeground="{ThemeResource TextTertiaryBrush}"
             Padding="12,9"
             CornerRadius="{StaticResource RadiusMedium}"
             Header="Title"
@@ -64,6 +46,8 @@
             PlaceholderText="My playlist"
             Text="{x:Bind ViewModel.Title, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
         <TextBox
+            Foreground="{ThemeResource TextPrimaryBrush}"
+            PlaceholderForeground="{ThemeResource TextTertiaryBrush}"
             Height="104"
             Padding="12,9"
             AcceptsReturn="True"

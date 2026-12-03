@@ -159,6 +159,8 @@
                         Glyph="&#xE721;" />
                     <TextBox
                         x:Name="SearchBox"
+                        Foreground="{ThemeResource TextPrimaryBrush}"
+                        PlaceholderForeground="{ThemeResource TextTertiaryBrush}"
                         Grid.Column="1"
                         Margin="0,0,4,0"
                         Padding="0,7,0,7"
@@ -173,35 +175,7 @@
                         Text="{x:Bind ViewModel.Query, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
                         <TextBox.Resources>
                             <ResourceDictionary>
-                                <!--  Palette aliases resolve per theme only from theme dictionaries.  -->
-                                <ResourceDictionary.ThemeDictionaries>
-                                    <ResourceDictionary x:Key="Default">
-                                        <StaticResource x:Key="TextControlForeground" ResourceKey="TextPrimaryBrush" />
-                                        <StaticResource x:Key="TextControlForegroundPointerOver" ResourceKey="TextPrimaryBrush" />
-                                        <StaticResource x:Key="TextControlForegroundFocused" ResourceKey="TextPrimaryBrush" />
-                                        <StaticResource x:Key="TextControlPlaceholderForeground" ResourceKey="TextTertiaryBrush" />
-                                        <StaticResource x:Key="TextControlPlaceholderForegroundPointerOver" ResourceKey="TextTertiaryBrush" />
-                                        <StaticResource x:Key="TextControlPlaceholderForegroundFocused" ResourceKey="TextTertiaryBrush" />
-                                        <StaticResource x:Key="TextControlButtonBackgroundPointerOver" ResourceKey="HoverFillBrush" />
-                                        <StaticResource x:Key="TextControlButtonBackgroundPressed" ResourceKey="PressedFillBrush" />
-                                        <StaticResource x:Key="TextControlButtonForeground" ResourceKey="TextSecondaryBrush" />
-                                        <StaticResource x:Key="TextControlButtonForegroundPointerOver" ResourceKey="TextPrimaryBrush" />
-                                        <StaticResource x:Key="TextControlButtonForegroundPressed" ResourceKey="TextPrimaryBrush" />
-                                    </ResourceDictionary>
-                                    <ResourceDictionary x:Key="Light">
-                                        <StaticResource x:Key="TextControlForeground" ResourceKey="TextPrimaryBrush" />
-                                        <StaticResource x:Key="TextControlForegroundPointerOver" ResourceKey="TextPrimaryBrush" />
-                                        <StaticResource x:Key="TextControlForegroundFocused" ResourceKey="TextPrimaryBrush" />
-                                        <StaticResource x:Key="TextControlPlaceholderForeground" ResourceKey="TextTertiaryBrush" />
-                                        <StaticResource x:Key="TextControlPlaceholderForegroundPointerOver" ResourceKey="TextTertiaryBrush" />
-                                        <StaticResource x:Key="TextControlPlaceholderForegroundFocused" ResourceKey="TextTertiaryBrush" />
-                                        <StaticResource x:Key="TextControlButtonBackgroundPointerOver" ResourceKey="HoverFillBrush" />
-                                        <StaticResource x:Key="TextControlButtonBackgroundPressed" ResourceKey="PressedFillBrush" />
-                                        <StaticResource x:Key="TextControlButtonForeground" ResourceKey="TextSecondaryBrush" />
-                                        <StaticResource x:Key="TextControlButtonForegroundPointerOver" ResourceKey="TextPrimaryBrush" />
-                                        <StaticResource x:Key="TextControlButtonForegroundPressed" ResourceKey="TextPrimaryBrush" />
-                                    </ResourceDictionary>
-                                </ResourceDictionary.ThemeDictionaries>
+                                <!-- A field with no fill or border of its own (its pill draws them); its text colours are set on it, per theme. -->
                                 <SolidColorBrush x:Key="TextControlBackground" Color="Transparent" />
                                 <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="Transparent" />
                                 <SolidColorBrush x:Key="TextControlBackgroundFocused" Color="Transparent" />
@@ -286,7 +260,7 @@
                                 AutomationProperties.Name="{x:Bind ViewModel.TodayStation.FavoriteLabel, Mode=OneWay}"
                                 Command="{x:Bind ViewModel.TodayStation.ToggleFavoriteCommand, Mode=OneWay}"
                                 CornerRadius="18"
-                                Style="{StaticResource IconButtonStyle}"
+                                Style="{StaticResource PillIconButtonStyle}"
                                 ToolTipService.ToolTip="{x:Bind ViewModel.TodayStation.FavoriteLabel, Mode=OneWay}">
                                 <FontIcon Glyph="{x:Bind ViewModel.TodayStation.FavoriteGlyph, Mode=OneWay}" />
                             </Button>
@@ -306,7 +280,7 @@
                                 AutomationProperties.AutomationId="StationOfTheDayMore"
                                 AutomationProperties.Name="More options"
                                 CornerRadius="18"
-                                Style="{StaticResource IconButtonStyle}"
+                                Style="{StaticResource PillIconButtonStyle}"
                                 ToolTipService.ToolTip="More options">
                                 <FontIcon Glyph="&#xE712;" />
                                 <Button.Flyout>

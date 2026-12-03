@@ -61,7 +61,7 @@
                             AutomationProperties.AutomationId="LikedSongsMore"
                             AutomationProperties.Name="More options"
                             CornerRadius="18"
-                            Style="{StaticResource IconButtonStyle}"
+                            Style="{StaticResource PillIconButtonStyle}"
                             ToolTipService.ToolTip="More options"
                             Visibility="{x:Bind ViewModel.HasContent, Mode=OneWay}">
                             <FontIcon Glyph="&#xE712;" />

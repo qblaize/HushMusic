@@ -88,7 +88,7 @@
                                 <Button
                                     AutomationProperties.Name="More options"
                                     CornerRadius="18"
-                                    Style="{StaticResource IconButtonStyle}"
+                                    Style="{StaticResource PillIconButtonStyle}"
                                     ToolTipService.ToolTip="More options">
                                     <FontIcon Glyph="&#xE712;" />
                                     <Button.Flyout>

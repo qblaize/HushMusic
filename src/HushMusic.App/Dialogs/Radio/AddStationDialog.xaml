@@ -13,30 +13,14 @@
         <!--  Borderless fields on Surface2, as in the playlist dialogs.  -->
         <StackPanel.Resources>
             <ResourceDictionary>
-                <ResourceDictionary.ThemeDictionaries>
-                    <ResourceDictionary x:Key="Default">
-                        <StaticResource x:Key="TextControlBackground" ResourceKey="Surface2Brush" />
-                        <StaticResource x:Key="TextControlBackgroundPointerOver" ResourceKey="Surface3Brush" />
-                        <StaticResource x:Key="TextControlBackgroundFocused" ResourceKey="Surface2Brush" />
-                        <StaticResource x:Key="TextControlBackgroundDisabled" ResourceKey="Surface2Brush" />
-                        <StaticResource x:Key="TextControlForegroundFocused" ResourceKey="TextPrimaryBrush" />
-                        <StaticResource x:Key="TextControlHeaderForeground" ResourceKey="TextSecondaryBrush" />
-                        <StaticResource x:Key="TextControlPlaceholderForeground" ResourceKey="TextTertiaryBrush" />
-                        <StaticResource x:Key="TextControlPlaceholderForegroundFocused" ResourceKey="TextTertiaryBrush" />
-                        <SolidColorBrush x:Key="TextControlBorderBrushFocused" Color="#33FFFFFF" />
-                    </ResourceDictionary>
-                    <ResourceDictionary x:Key="Light">
-                        <StaticResource x:Key="TextControlBackground" ResourceKey="Surface2Brush" />
-                        <StaticResource x:Key="TextControlBackgroundPointerOver" ResourceKey="Surface3Brush" />
-                        <StaticResource x:Key="TextControlBackgroundFocused" ResourceKey="Surface2Brush" />
-                        <StaticResource x:Key="TextControlBackgroundDisabled" ResourceKey="Surface2Brush" />
-                        <StaticResource x:Key="TextControlForegroundFocused" ResourceKey="TextPrimaryBrush" />
-                        <StaticResource x:Key="TextControlHeaderForeground" ResourceKey="TextSecondaryBrush" />
-                        <StaticResource x:Key="TextControlPlaceholderForeground" ResourceKey="TextTertiaryBrush" />
-                        <StaticResource x:Key="TextControlPlaceholderForegroundFocused" ResourceKey="TextTertiaryBrush" />
-                        <SolidColorBrush x:Key="TextControlBorderBrushFocused" Color="#29000000" />
-                    </ResourceDictionary>
-                </ResourceDictionary.ThemeDictionaries>
+                <!--
+                    One neutral translucent fill (Apple's fill colours: grey at an alpha) that reads on light and dark
+                    dialogs alike. An alias to a theme colour here would resolve against the app's theme (always Dark).
+                -->
+                <SolidColorBrush x:Key="TextControlBackground" Color="#29787880" />
+                <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="#38787880" />
+                <SolidColorBrush x:Key="TextControlBackgroundFocused" Color="#29787880" />
+                <SolidColorBrush x:Key="TextControlBackgroundDisabled" Color="#1A787880" />
                 <SolidColorBrush x:Key="TextControlBorderBrush" Color="Transparent" />
                 <SolidColorBrush x:Key="TextControlBorderBrushPointerOver" Color="Transparent" />
                 <SolidColorBrush x:Key="TextControlBorderBrushDisabled" Color="Transparent" />
@@ -46,6 +30,8 @@
         <StackPanel Spacing="6">
             <TextBox
                 x:Name="LinkBox"
+                    Foreground="{ThemeResource TextPrimaryBrush}"
+                PlaceholderForeground="{ThemeResource TextTertiaryBrush}"
                 Padding="12,9"
                 CornerRadius="{StaticResource RadiusMedium}"
                 Header="Stream link"
@@ -63,6 +49,8 @@
                 TextWrapping="Wrap" />
         </StackPanel>
         <TextBox
+            Foreground="{ThemeResource TextPrimaryBrush}"
+            PlaceholderForeground="{ThemeResource TextTertiaryBrush}"
             Padding="12,9"
             CornerRadius="{StaticResource RadiusMedium}"
             Header="Name"

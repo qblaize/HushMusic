@@ -44,12 +44,14 @@ public sealed partial class NowPlayingView : UserControl
     public NowPlayingView()
     {
         InitializeComponent();
+        // Hush Liquid follows Apple Music's Now Playing: plain white transport symbols, play / pause the largest and
+        // without its disc (NowPlayingPlayButtonStyle).
         if (Services.Shell.DesignSystems.IsLiquidActive)
         {
-            TabsPanel.Margin = new Thickness(0, 16, 16, 16);
-            TabsPanel.CornerRadius = new CornerRadius(24);
-            LiquidGlass.SetSurface(TabsPanel, "NowPlayingPanelGlassBrush");
-            PanelScrim.Visibility = Visibility.Collapsed;
+            PlayPauseGlyph.FontSize = 38;
+            PlayPauseRing.Foreground = PlayPauseButton.Foreground;
+            PreviousButton.FontSize = 28;
+            NextButton.FontSize = 28;
         }
 
         _pulse = new NowPlayingPulse(Root, Backdrop, Glow, ViewModel.Pulse);
@@ -453,7 +455,7 @@ public sealed partial class NowPlayingView : UserControl
         TabsPanel.Visibility = _panelProgress > 0.001 ? Visibility.Visible : Visibility.Collapsed;
         PanelScrim.Width = _panelWidth + ScrimReach;
         PanelScrim.Opacity = _panelProgress;
-        PanelScrim.Visibility = Services.Shell.DesignSystems.IsLiquidActive ? Visibility.Collapsed : TabsPanel.Visibility;
+        PanelScrim.Visibility = TabsPanel.Visibility;
     }
 
     private void OnPlayerAreaSizeChanged(object sender, SizeChangedEventArgs e)

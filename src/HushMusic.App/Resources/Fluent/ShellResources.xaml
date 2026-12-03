@@ -172,6 +172,8 @@
         </Setter>
     </Style>
 
+    <Style x:Key="NowPlayingPlayButtonStyle" BasedOn="{StaticResource PlayButtonStyle}" TargetType="Button" />
+
     <!-- Elapsed / remaining time: Caption, tabular figures so the digits don't jitter. -->
     <Style x:Key="PlayerTimeTextStyle" BasedOn="{StaticResource FootnoteStyle}" TargetType="TextBlock">
         <Setter Property="VerticalAlignment" Value="Center" />

@@ -271,6 +271,14 @@
         <Setter Property="Foreground" Value="{ThemeResource TextPrimaryBrush}" />
     </Style>
 
+    <!--
+        Now Playing's like and more buttons (Hush Liquid puts them on a soft disc) and its play / pause (Hush Liquid: a
+        plain white symbol).
+    -->
+    <Style x:Key="NowPlayingCircleButtonStyle" BasedOn="{StaticResource IconButtonStyle}" TargetType="Button" />
+    <Style x:Key="NowPlayingCircleToggleButtonStyle" BasedOn="{StaticResource IconToggleButtonStyle}" TargetType="ToggleButton" />
+    <Style x:Key="NowPlayingPlayButtonStyle" BasedOn="{StaticResource PlayButtonStyle}" TargetType="Button" />
+
     <!-- Elapsed / remaining time: tabular figures so the digits don't jitter. -->
     <Style x:Key="PlayerTimeTextStyle" BasedOn="{StaticResource FootnoteStyle}" TargetType="TextBlock">
         <Setter Property="FontSize" Value="11" />

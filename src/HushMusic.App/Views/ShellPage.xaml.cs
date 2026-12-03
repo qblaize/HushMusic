@@ -25,10 +25,13 @@ public sealed partial class ShellPage : Page
     {
         InitializeComponent();
 
-        // Hush Liquid keeps the window background plain, as Apple's apps do: no accent glow behind the pages.
+        // Hush Liquid keeps the window background plain, as Apple's apps do: no accent glow behind the pages. Its Now
+        // Playing covers the whole window, sidebar included, as Apple Music's does.
         if (DesignSystems.IsLiquidActive)
         {
             RootGrid.Children.Remove(Glow);
+            Grid.SetColumn(NowPlaying, 0);
+            Grid.SetColumnSpan(NowPlaying, 2);
         }
 
         App.GetService<INavigationService>().Initialize(ContentFrame);
@@ -132,6 +135,11 @@ public sealed partial class ShellPage : Page
         var visibility = covered ? Visibility.Collapsed : Visibility.Visible;
         BackButton.Visibility = visibility;
         ContentArea.Visibility = visibility;
+        if (DesignSystems.IsLiquidActive)
+        {
+            // Under Hush Liquid's full-window Now Playing the sidebar is hidden too.
+            Rail.Visibility = covered || ViewModel.YearInReview.CoversShell ? Visibility.Collapsed : Visibility.Visible;
+        }
         if (covered)
         {
             RailTip.Opacity = 0;
@@ -151,7 +159,8 @@ public sealed partial class ShellPage : Page
 
         var covered = ViewModel.YearInReview.CoversShell;
         var pages = covered || ViewModel.NowPlaying.IsOpen ? Visibility.Collapsed : Visibility.Visible;
-        Rail.Visibility = covered ? Visibility.Collapsed : Visibility.Visible;
+        var railCovered = covered || (DesignSystems.IsLiquidActive && ViewModel.NowPlaying.IsOpen);
+        Rail.Visibility = railCovered ? Visibility.Collapsed : Visibility.Visible;
         BackButton.Visibility = pages;
         ContentArea.Visibility = pages;
         if (covered)

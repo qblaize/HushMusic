@@ -64,6 +64,8 @@
             <SolidColorBrush x:Key="SidebarSelectionFillBrush" Color="#1FFFFFFF" />
             <!-- Hairline around card artwork. -->
             <SolidColorBrush x:Key="ArtEdgeBrush" Color="#1AFFFFFF" />
+            <!-- Now Playing's like and more buttons: a soft translucent disc. -->
+            <SolidColorBrush x:Key="NowPlayingCircleFillBrush" Color="#26FFFFFF" />
             <!-- Scroll edge under the floating player bar: the pages fade into the window background. -->
             <LinearGradientBrush x:Key="ScrollEdgeBrush" StartPoint="0,0" EndPoint="0,1">
                 <GradientStop Offset="0" Color="#001E1E1E" />
@@ -570,6 +572,8 @@
             <SolidColorBrush x:Key="SidebarSelectionFillBrush" Color="#1FFFFFFF" />
             <!-- Hairline around card artwork. -->
             <SolidColorBrush x:Key="ArtEdgeBrush" Color="#1AFFFFFF" />
+            <!-- Now Playing's like and more buttons: a soft translucent disc. -->
+            <SolidColorBrush x:Key="NowPlayingCircleFillBrush" Color="#26FFFFFF" />
             <!-- Scroll edge under the floating player bar: the pages fade into the window background. -->
             <LinearGradientBrush x:Key="ScrollEdgeBrush" StartPoint="0,0" EndPoint="0,1">
                 <GradientStop Offset="0" Color="#001E1E1E" />
@@ -1070,6 +1074,8 @@
             <SolidColorBrush x:Key="SidebarSelectionFillBrush" Color="#14000000" />
             <!-- Hairline around card artwork. -->
             <SolidColorBrush x:Key="ArtEdgeBrush" Color="#14000000" />
+            <!-- Now Playing's like and more buttons: a soft translucent disc. -->
+            <SolidColorBrush x:Key="NowPlayingCircleFillBrush" Color="#14000000" />
             <!-- Scroll edge under the floating player bar: the pages fade into the window background. -->
             <LinearGradientBrush x:Key="ScrollEdgeBrush" StartPoint="0,0" EndPoint="0,1">
                 <GradientStop Offset="0" Color="#00FFFFFF" />

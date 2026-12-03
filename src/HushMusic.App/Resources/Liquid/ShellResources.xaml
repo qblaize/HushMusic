@@ -374,6 +374,22 @@
         </Setter>
     </Style>
 
+    <!--
+        Now Playing, as in Apple Music: like and more on a soft translucent disc (no refracting glass: at this size it
+        only draws rings), play / pause a large plain white symbol.
+    -->
+    <Style x:Key="NowPlayingCircleButtonStyle" BasedOn="{StaticResource IconButtonStyle}" TargetType="Button">
+        <Setter Property="Background" Value="{ThemeResource NowPlayingCircleFillBrush}" />
+        <Setter Property="Foreground" Value="{ThemeResource TextPrimaryBrush}" />
+    </Style>
+    <Style x:Key="NowPlayingCircleToggleButtonStyle" BasedOn="{StaticResource IconToggleButtonStyle}" TargetType="ToggleButton">
+        <Setter Property="Background" Value="{ThemeResource NowPlayingCircleFillBrush}" />
+        <Setter Property="Foreground" Value="{ThemeResource TextPrimaryBrush}" />
+    </Style>
+    <Style x:Key="NowPlayingPlayButtonStyle" BasedOn="{StaticResource IconButtonStyle}" TargetType="Button">
+        <Setter Property="Foreground" Value="{ThemeResource TextPrimaryBrush}" />
+    </Style>
+
     <!-- Elapsed / remaining time: secondary label, tabular figures. -->
     <Style x:Key="PlayerTimeTextStyle" BasedOn="{StaticResource FootnoteStyle}" TargetType="TextBlock">
         <Setter Property="FontSize" Value="11" />

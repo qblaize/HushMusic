@@ -113,6 +113,9 @@ public sealed partial class NavigationRail : UserControl
 
     public ShellViewModel ViewModel { get; } = App.GetService<ShellViewModel>();
 
+    /// <summary>The rail's own surface (Hush Liquid: the floating panel).</summary>
+    internal Grid Panel => Surface;
+
     /// <summary>The pinned items under the main ones.</summary>
     public SidebarPinsViewModel Pins { get; } = App.GetService<SidebarPinsViewModel>();
 

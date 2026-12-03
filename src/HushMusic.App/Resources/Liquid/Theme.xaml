@@ -1076,7 +1076,7 @@
             <SolidColorBrush x:Key="SwitchOnFillBrush" Color="#34C759" />
             <!-- The selected row of the labelled sidebar: a quiet grey, the icon keeps the accent. -->
             <!-- The sidebar panel over the see-through window: a light veil over the blurred desktop. -->
-            <SolidColorBrush x:Key="SidebarMaterialBrush" Color="#8CFFFFFF" />
+            <SolidColorBrush x:Key="SidebarMaterialBrush" Color="#BFFFFFFF" />
             <SolidColorBrush x:Key="SidebarSelectionFillBrush" Color="#14000000" />
             <!-- Hairline around card artwork. -->
             <SolidColorBrush x:Key="ArtEdgeBrush" Color="#14000000" />

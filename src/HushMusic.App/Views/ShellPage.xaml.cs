@@ -1,5 +1,6 @@
 using System.ComponentModel;
 using Microsoft.UI.Xaml.Input;
+using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Media.Animation;
 using Windows.Foundation;
 using Windows.System;
@@ -33,10 +34,12 @@ public sealed partial class ShellPage : Page
             Grid.SetColumn(NowPlaying, 0);
             Grid.SetColumnSpan(NowPlaying, 2);
 
-            // The window's acrylic backdrop (MainWindow) shows through the sidebar's column; the pages keep theirs.
+            // The window's acrylic backdrop (MainWindow) shows through the sidebar panel only: the pages keep their
+            // background and SidebarFrame paints the window colour around the panel.
             Background = null;
             Grid.SetColumn(BackgroundLayer, 1);
             Grid.SetColumnSpan(BackgroundLayer, 1);
+            Rail.SizeChanged += (_, _) => ShapeSidebarFrame();
         }
 
         App.GetService<INavigationService>().Initialize(ContentFrame);
@@ -200,6 +203,42 @@ public sealed partial class ShellPage : Page
         {
             MinimalBar.Visibility = minimal ? Visibility.Visible : Visibility.Collapsed;
         }
+    }
+
+    // ===== Hush Liquid: the window colour around the see-through sidebar panel =====
+
+    private void ShapeSidebarFrame()
+    {
+        if (SidebarFrame is null || Rail.ActualWidth <= 0 || Rail.Panel.ActualWidth <= 0)
+        {
+            return;
+        }
+
+        var panel = Rail.Panel;
+        var origin = panel.TransformToVisual(Rail).TransformPoint(default);
+        var frame = new GeometryGroup { FillRule = FillRule.EvenOdd };
+        frame.Children.Add(new RectangleGeometry { Rect = new Rect(0, 0, Rail.ActualWidth, Rail.ActualHeight) });
+        frame.Children.Add(RoundedRectangle(new Rect(origin.X, origin.Y, panel.ActualWidth, panel.ActualHeight), panel.CornerRadius.TopLeft));
+        SidebarFrame.Width = Rail.ActualWidth;
+        SidebarFrame.HorizontalAlignment = HorizontalAlignment.Left;
+        SidebarFrame.Data = frame;
+    }
+
+    private static PathGeometry RoundedRectangle(Rect r, double radius)
+    {
+        var size = new Size(radius, radius);
+        var figure = new PathFigure { StartPoint = new Point(r.Left + radius, r.Top), IsClosed = true, IsFilled = true };
+        figure.Segments.Add(new LineSegment { Point = new Point(r.Right - radius, r.Top) });
+        figure.Segments.Add(new ArcSegment { Point = new Point(r.Right, r.Top + radius), Size = size, SweepDirection = SweepDirection.Clockwise });
+        figure.Segments.Add(new LineSegment { Point = new Point(r.Right, r.Bottom - radius) });
+        figure.Segments.Add(new ArcSegment { Point = new Point(r.Right - radius, r.Bottom), Size = size, SweepDirection = SweepDirection.Clockwise });
+        figure.Segments.Add(new LineSegment { Point = new Point(r.Left + radius, r.Bottom) });
+        figure.Segments.Add(new ArcSegment { Point = new Point(r.Left, r.Bottom - radius), Size = size, SweepDirection = SweepDirection.Clockwise });
+        figure.Segments.Add(new LineSegment { Point = new Point(r.Left, r.Top + radius) });
+        figure.Segments.Add(new ArcSegment { Point = new Point(r.Left + radius, r.Top), Size = size, SweepDirection = SweepDirection.Clockwise });
+        var geometry = new PathGeometry();
+        geometry.Figures.Add(figure);
+        return geometry;
     }
 
     // ===== Rail labels: shown at once, to the right of the item, vertically centred =====

@@ -32,6 +32,17 @@
             Grid.ColumnSpan="2"
             Background="{ThemeResource WindowBackgroundBrush}" />
 
+        <!--
+            Hush Liquid: the window colour around the sidebar panel, so only the panel shows the desktop through
+            (SeeThroughBackdrop) and the strip around it matches the pages. Shaped to the panel in code.
+        -->
+        <Path
+            x:Name="SidebarFrame"
+            Grid.RowSpan="2"
+            x:Load="{x:Bind shellservices:DesignSystems.IsLiquidActive}"
+            Fill="{ThemeResource WindowBackgroundBrush}"
+            IsHitTestVisible="False" />
+
         <!--  Ambient glow in the accent colour (see AmbientGlow); off in the Minimal player layout.  -->
         <shell:AmbientGlow
             x:Name="Glow"

@@ -296,6 +296,15 @@
         </Setter>
     </Style>
 
+    <!--
+        Every FontIcon draws from Hush Liquid's symbol font (rounded Phosphor icons, Segoe Fluent Icons as fallback): the
+        stock FontIcon style names Segoe Fluent Icons itself, so without this the icons in menus, buttons and placeholders
+        stayed thin Segoe ones next to the rounded ones.
+    -->
+    <Style TargetType="FontIcon">
+        <Setter Property="FontFamily" Value="{StaticResource SymbolThemeFontFamily}" />
+    </Style>
+
     <!-- ===== Tooltip: a small rounded label with a hairline (tooltips can open in a window of their own: no glass) ===== -->
     <Style TargetType="ToolTip">
         <Setter Property="Background" Value="{ThemeResource ToolTipSurfaceBrush}" />

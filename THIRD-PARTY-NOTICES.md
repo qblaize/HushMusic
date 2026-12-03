@@ -25,6 +25,10 @@ The Apache License 2.0 text is at <https://www.apache.org/licenses/LICENSE-2.0>.
 Icons in the interface come from **Segoe Fluent Icons** and **Segoe MDL2 Assets**, fonts that are part of Windows. Hush
 uses them from the system and does not ship them.
 
+The Hush Liquid design draws its icons from [Phosphor Icons](https://github.com/phosphor-icons/core) (MIT): a small font
+made from Phosphor Bold and Fill, `HushLiquidSymbols.ttf` in `Assets/Fonts`, with Phosphor's licence in
+`Assets/Fonts/Phosphor-LICENSE.txt`.
+
 ## Downloaded at run time (not bundled)
 
 Hush downloads these from their official GitHub releases on first run, checks each download's SHA-256 against the

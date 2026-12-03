@@ -32,6 +32,11 @@ public sealed partial class ShellPage : Page
             RootGrid.Children.Remove(Glow);
             Grid.SetColumn(NowPlaying, 0);
             Grid.SetColumnSpan(NowPlaying, 2);
+
+            // The window's acrylic backdrop (MainWindow) shows through the sidebar's column; the pages keep theirs.
+            Background = null;
+            Grid.SetColumn(BackgroundLayer, 1);
+            Grid.SetColumnSpan(BackgroundLayer, 1);
         }
 
         App.GetService<INavigationService>().Initialize(ContentFrame);

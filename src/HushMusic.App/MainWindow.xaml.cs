@@ -27,6 +27,13 @@ public sealed partial class MainWindow : Window
             SystemBackdrop = new MicaBackdrop();
             RootGrid.Background = null;
         }
+        else if (DesignSystems.IsLiquidActive)
+        {
+            // Hush Liquid: the desktop shows through behind the sidebar, blurred, as on a Mac (the shell leaves the
+            // sidebar's column transparent; the pages keep their plain background).
+            SystemBackdrop = new Helpers.SeeThroughBackdrop();
+            RootGrid.Background = null;
+        }
 
         ExtendsContentIntoTitleBar = true;
         AppWindow.Resize(new SizeInt32(1280, 840));

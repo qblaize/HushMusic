@@ -63,6 +63,21 @@ public partial class App : Application
         AppHost.ApplyLogLevel(Services, settings.Current.LogLevel);
         ApplyDesignSystem(settings.Current.DesignSystem);
         LiquidGlassTuning.Apply(settings.Current.LiquidGlassFrost, settings.Current.LiquidGlassDark, settings.Current.LiquidGlassLight);
+
+        // Hush Liquid's accent is one fixed red, as Apple Music's: set once in place of the album-art colour, so a colour
+        // picked later stays.
+        if (DesignSystems.IsLiquidActive && !settings.Current.LiquidAccentSet)
+        {
+            await settings.UpdateAsync(s =>
+            {
+                if (AccentPresets.Normalize(s.AccentStyle) == AccentPresets.Artwork)
+                {
+                    s.AccentStyle = AccentPresets.LiquidDefault;
+                }
+
+                s.LiquidAccentSet = true;
+            });
+        }
         startup.Mark("settings");
 
         // The player sets up Media Foundation (two MediaPlayers and the system media controls), which takes a while:

@@ -124,8 +124,8 @@ Windows taskbar.
   controls); or **Hush Liquid**, laid out like Apple Music on a Mac, with liquid glass that bends what is behind it at
   its curved edges. A labelled glass sidebar (search field, Library and Pinned sections; an icon rail in narrow
   windows) and a compact player pill, as in Music on macOS Tahoe, float over plain pages with the Mac's denser type,
-  grey capsule buttons and soft artwork shadows. Search, menus, dialogs, notifications, the segmented controls and Now
-  Playing are glass too.
+  rounded icons (Phosphor), grey capsule buttons, soft artwork shadows and a red accent. The desktop shows through behind
+  the sidebar, blurred. Search, menus, dialogs, notifications, the segmented controls and Now Playing are glass too.
   Settings → Appearance → **Glass** goes from clear to frosted, and **Customize the glass** tunes every optical setting
   (refraction, edge width, thickness, highlights, tint and more) live, separately for light and dark. Glass turns
   solid while Windows transparency effects are off or energy saver is on.

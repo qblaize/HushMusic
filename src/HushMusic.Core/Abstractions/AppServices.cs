@@ -73,8 +73,14 @@ public sealed class AppSettings
     /// <summary>"Dark", "Light" or "System" (follow the Windows app mode).</summary>
     public string Theme { get; set; } = "Dark";
 
-    /// <summary>"Artwork" (taken from the current album art) or a preset name: Crimson, Forest, Frost, Ember, Iris.</summary>
+    /// <summary>"Artwork" (taken from the current album art) or a preset name: Crimson, Rose, Forest, Frost, Ember, Iris.</summary>
     public string AccentStyle { get; set; } = "Artwork";
+
+    /// <summary>
+    /// Hush Liquid has given the accent its own default once (Rose, a red like Apple Music's, in place of the album-art
+    /// colour); a colour picked after that stays.
+    /// </summary>
+    public bool LiquidAccentSet { get; set; }
 
     /// <summary>
     /// Now Playing artwork: "CoverFlow" (the songs before and after the current one stacked beside it) or "Single"

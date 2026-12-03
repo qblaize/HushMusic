@@ -61,6 +61,8 @@
             <!-- systemGreen: a switch that is on. -->
             <SolidColorBrush x:Key="SwitchOnFillBrush" Color="#30D158" />
             <!-- The selected row of the labelled sidebar: a quiet grey, the icon keeps the accent. -->
+            <!-- The sidebar panel over the see-through window: a little lighter than the pages. -->
+            <SolidColorBrush x:Key="SidebarMaterialBrush" Color="#24FFFFFF" />
             <SolidColorBrush x:Key="SidebarSelectionFillBrush" Color="#1FFFFFFF" />
             <!-- Hairline around card artwork. -->
             <SolidColorBrush x:Key="ArtEdgeBrush" Color="#1AFFFFFF" />
@@ -569,6 +571,8 @@
             <SolidColorBrush x:Key="ControlGlassFillPressedBrush" Color="#47787880" />
             <SolidColorBrush x:Key="SwitchOnFillBrush" Color="#30D158" />
             <!-- The selected row of the labelled sidebar: a quiet grey, the icon keeps the accent. -->
+            <!-- The sidebar panel over the see-through window: a little lighter than the pages. -->
+            <SolidColorBrush x:Key="SidebarMaterialBrush" Color="#24FFFFFF" />
             <SolidColorBrush x:Key="SidebarSelectionFillBrush" Color="#1FFFFFFF" />
             <!-- Hairline around card artwork. -->
             <SolidColorBrush x:Key="ArtEdgeBrush" Color="#1AFFFFFF" />
@@ -1071,6 +1075,8 @@
             <SolidColorBrush x:Key="ControlGlassFillPressedBrush" Color="#29787880" />
             <SolidColorBrush x:Key="SwitchOnFillBrush" Color="#34C759" />
             <!-- The selected row of the labelled sidebar: a quiet grey, the icon keeps the accent. -->
+            <!-- The sidebar panel over the see-through window: a light veil over the blurred desktop. -->
+            <SolidColorBrush x:Key="SidebarMaterialBrush" Color="#8CFFFFFF" />
             <SolidColorBrush x:Key="SidebarSelectionFillBrush" Color="#14000000" />
             <!-- Hairline around card artwork. -->
             <SolidColorBrush x:Key="ArtEdgeBrush" Color="#14000000" />
@@ -1511,6 +1517,14 @@
             <SolidColorBrush x:Key="SliderThumbBackgroundDisabled" Color="Transparent" />
         </ResourceDictionary>
     </ResourceDictionary.ThemeDictionaries>
+
+    <!--
+        ===== Icons: rounded, SF Symbols-like (Phosphor, MIT) =====
+        HushLiquidSymbols.ttf draws Phosphor icons at the Segoe Fluent Icons code points the app uses (built from Phosphor
+        Bold and Fill, sized like the Segoe icons they replace), so every glyph string stays as it is. Anything not in it
+        (the stock controls' own glyphs) falls back to Segoe Fluent Icons.
+    -->
+    <FontFamily x:Key="SymbolThemeFontFamily">ms-appx:///Assets/Fonts/HushLiquidSymbols.ttf#Hush Liquid Symbols, Segoe Fluent Icons</FontFamily>
 
     <!-- ===== Typography: Inter on an Apple-like hierarchy (bold, tight large titles; body near zero tracking) ===== -->
     <!-- 26 Bold: page titles (the Mac large title) -->

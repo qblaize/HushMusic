@@ -29,12 +29,17 @@
         <Setter Property="MaxLines" Value="1" />
     </Style>
 
+    <!--
+        The window behind the sidebar is see-through (the desktop, blurred: SeeThroughBackdrop), so the panel is a light
+        tint over it with a lit rim, as a Mac sidebar. The refracting glass can't be used here: it only sees the app's
+        own content, and there is none behind the sidebar.
+    -->
     <Style x:Key="RailSurfaceStyle" TargetType="Grid">
         <Setter Property="Margin" Value="10,10,0,10" />
-        <Setter Property="Background" Value="{ThemeResource RailGlassBrush}" />
-        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Background" Value="{ThemeResource SidebarMaterialBrush}" />
+        <Setter Property="BorderBrush" Value="{ThemeResource GlassRimBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
         <Setter Property="CornerRadius" Value="24" />
-        <Setter Property="helpers:LiquidGlass.IsShaped" Value="True" />
         <Setter Property="Shadow" Value="{StaticResource ShellShadow}" />
     </Style>
 

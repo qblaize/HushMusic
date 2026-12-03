@@ -17,10 +17,14 @@ public static class AccentPresets
     /// <summary><see cref="Core.Abstractions.AppSettings.AccentStyle"/> value for "the Windows accent colour".</summary>
     public const string System = "System";
 
+    /// <summary>Hush Liquid's own accent: one fixed red, as Apple Music has.</summary>
+    public const string LiquidDefault = "Rose";
+
     // Contrast as accent text: dark variants >= 5:1 on #0B0B0C, light variants >= 4.3:1 on #FFFFFF (and white text on them).
     public static IReadOnlyList<AccentPreset> All { get; } =
     [
         new("Crimson", "Warm red", Rgb(0xE5, 0x48, 0x4D), Rgb(0xD1, 0x2F, 0x37)),
+        new("Rose", "Pink red", Rgb(0xFA, 0x2D, 0x48), Rgb(0xE0, 0x1A, 0x3C)),
         new("Forest", "Deep green", Rgb(0x30, 0xA4, 0x6C), Rgb(0x1F, 0x8A, 0x55)),
         new("Frost", "Icy blue", Rgb(0x4C, 0xC3, 0xFF), Rgb(0x00, 0x7F, 0xC4)),
         new("Ember", "Burnt orange", Rgb(0xFF, 0x7A, 0x1A), Rgb(0xC7, 0x54, 0x00)),

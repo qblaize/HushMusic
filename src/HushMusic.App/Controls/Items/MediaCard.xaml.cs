@@ -15,6 +15,9 @@ public sealed partial class MediaCard : UserControl, IHoverReset
     // 16:9 at the shared card height.
     private const double WideAspect = 16.0 / 9.0;
     private const float HoverScale = 1.03f;
+
+    // How far the resting shadow image reaches past the artwork on each side (its negative margin in the XAML).
+    private const double ShadowReach = 14;
     private static readonly TimeSpan HoverDuration = TimeSpan.FromMilliseconds(150);
 
     // Elevation (Z) is what makes ThemeShadow cast; the small Y lift reads as "picked up".
@@ -41,6 +44,7 @@ public sealed partial class MediaCard : UserControl, IHoverReset
     {
         InitializeComponent();
         _defaultCorner = ArtHost.CornerRadius;
+        SizeShadow();
         if (AnimationsEnabled)
         {
             ArtHost.ScaleTransition = new Vector3Transition { Duration = HoverDuration };
@@ -114,6 +118,7 @@ public sealed partial class MediaCard : UserControl, IHoverReset
         var width = card.IsWide ? Math.Round(size * WideAspect) : size;
         card.Root.Width = width;
         card.ArtHost.Width = width;
+        card.SizeShadow();
         card.ArtHost.CornerRadius = card.IsCircular ? new CornerRadius(size / 2) : card._defaultCorner;
         card.ArtEdge.CornerRadius = card.ArtHost.CornerRadius;
 
@@ -129,6 +134,14 @@ public sealed partial class MediaCard : UserControl, IHoverReset
         var alignment = card.IsCircular ? TextAlignment.Center : TextAlignment.Left;
         card.TitleText.TextAlignment = alignment;
         card.SubtitleText.TextAlignment = alignment;
+    }
+
+    // The shadow image is sized from the artwork. Left to itself it keeps its own square shape, which made 16:9 video
+    // cards as tall as they are wide, with a grey block above and below the picture.
+    private void SizeShadow()
+    {
+        ArtShadow.Width = ArtHost.Width + (2 * ShadowReach);
+        ArtShadow.Height = ArtHost.Height + (2 * ShadowReach);
     }
 
     private static void OnAcceptsTrackDropsChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)

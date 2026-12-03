@@ -31,7 +31,7 @@
                     Style="{StaticResource PillSecondaryButtonStyle}"
                     ToolTipService.ToolTip="What you have listened to, kept only on this PC">
                     <StackPanel Orientation="Horizontal" Spacing="8">
-                        <FontIcon FontSize="13" Glyph="&#xE9D2;" />
+                        <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" FontSize="13" Glyph="&#xE9D2;" />
                         <TextBlock Text="Your stats" />
                     </StackPanel>
                 </Button>
@@ -86,7 +86,7 @@
                     Style="{StaticResource PillSecondaryButtonStyle}"
                     Visibility="{x:Bind ViewModel.CanCreatePlaylist, Mode=OneWay}">
                     <StackPanel Orientation="Horizontal" Spacing="8">
-                        <FontIcon FontSize="12" Glyph="&#xE710;" />
+                        <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" FontSize="12" Glyph="&#xE710;" />
                         <TextBlock Text="New playlist" />
                     </StackPanel>
                 </Button>

@@ -61,7 +61,7 @@
                         <Button.KeyboardAccelerators>
                             <KeyboardAccelerator Key="F5" />
                         </Button.KeyboardAccelerators>
-                        <FontIcon Glyph="&#xE72C;" />
+                        <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" Glyph="&#xE72C;" />
                     </Button>
                 </Grid>
 

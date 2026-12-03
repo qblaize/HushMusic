@@ -59,6 +59,7 @@
                             <ColumnDefinition Width="*" />
                         </Grid.ColumnDefinitions>
                         <FontIcon
+                            FontFamily="{StaticResource SymbolThemeFontFamily}"
                             VerticalAlignment="Center"
                             AutomationProperties.AccessibilityView="Raw"
                             FontSize="18"
@@ -170,6 +171,7 @@
                                         <ColumnDefinition Width="Auto" />
                                     </Grid.ColumnDefinitions>
                                     <FontIcon
+                                        FontFamily="{StaticResource SymbolThemeFontFamily}"
                                         HorizontalAlignment="Center"
                                         FontSize="15"
                                         Foreground="{ThemeResource TextSecondaryBrush}"
@@ -207,7 +209,7 @@
                                         Tag="{x:Bind}"
                                         ToolTipService.ToolTip="Remove"
                                         Visibility="{x:Bind helpers:Format.VisibleIf(IsRecent)}">
-                                        <FontIcon FontSize="11" Glyph="&#xE711;" />
+                                        <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" FontSize="11" Glyph="&#xE711;" />
                                     </Button>
                                 </Grid>
                             </DataTemplate>

@@ -35,6 +35,7 @@
                 <StackPanel Orientation="Horizontal" Spacing="6">
                     <TextBlock Style="{StaticResource Title3Style}" Text="{x:Bind Title, Mode=OneWay}" />
                     <FontIcon
+                        FontFamily="{StaticResource SymbolThemeFontFamily}"
                         Margin="0,2,0,0"
                         VerticalAlignment="Center"
                         FontSize="13"

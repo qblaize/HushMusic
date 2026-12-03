@@ -19,6 +19,7 @@
             <ColumnDefinition Width="*" />
         </Grid.ColumnDefinitions>
         <FontIcon
+            FontFamily="{StaticResource SymbolThemeFontFamily}"
             Grid.RowSpan="2"
             Grid.ColumnSpan="2"
             FontSize="{x:Bind PlaceholderSize, Mode=OneWay}"

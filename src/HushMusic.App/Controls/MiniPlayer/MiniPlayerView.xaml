@@ -110,6 +110,7 @@
 
         <!--  Placeholder, concentric with the play button so the hover controls cover it.  -->
         <FontIcon
+            FontFamily="{StaticResource SymbolThemeFontFamily}"
             Margin="0,0,0,24"
             FontSize="48"
             Foreground="{ThemeResource TextTertiaryBrush}"

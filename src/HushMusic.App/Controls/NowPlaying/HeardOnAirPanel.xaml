@@ -95,6 +95,7 @@
                                         Background="{ThemeResource Surface2Brush}"
                                         CornerRadius="{StaticResource RadiusSmall}">
                                         <FontIcon
+                                            FontFamily="{StaticResource SymbolThemeFontFamily}"
                                             FontSize="14"
                                             Foreground="{ThemeResource TextTertiaryBrush}"
                                             Glyph="&#xEC4F;" />
@@ -120,6 +121,7 @@
                                         Spacing="6">
                                         <!--  Saved to the station's playlist.  -->
                                         <FontIcon
+                                            FontFamily="{StaticResource SymbolThemeFontFamily}"
                                             VerticalAlignment="Center"
                                             FontSize="11"
                                             Foreground="{ThemeResource AccentTextBrush}"
@@ -158,6 +160,7 @@
             Spacing="6"
             Visibility="{x:Bind helpers:Format.VisibleIf(ViewModel.IsEmpty), Mode=OneWay}">
             <FontIcon
+                FontFamily="{StaticResource SymbolThemeFontFamily}"
                 Margin="0,0,0,6"
                 FontSize="28"
                 Foreground="{ThemeResource TextTertiaryBrush}"

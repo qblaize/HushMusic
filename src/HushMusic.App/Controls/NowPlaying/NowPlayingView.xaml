@@ -148,6 +148,7 @@
                             Shadow="{StaticResource ShellShadow}"
                             Translation="0,0,48">
                             <FontIcon
+                                FontFamily="{StaticResource SymbolThemeFontFamily}"
                                 FontSize="64"
                                 Foreground="{ThemeResource TextTertiaryBrush}"
                                 Glyph="&#xEC4F;" />
@@ -197,7 +198,7 @@
                             ToolTipService.ToolTip="Play the music video of this song next"
                             Visibility="{x:Bind ViewModel.HasVideoVersion, Mode=OneWay}">
                             <StackPanel Orientation="Horizontal" Spacing="8">
-                                <FontIcon FontSize="14" Glyph="&#xE714;" />
+                                <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" FontSize="14" Glyph="&#xE714;" />
                                 <TextBlock Text="Watch video" />
                             </StackPanel>
                         </Button>
@@ -233,6 +234,7 @@
                                         </Grid.ColumnDefinitions>
                                         <TextBlock Style="{StaticResource NowPlayingTitleTextStyle}" Text="{x:Bind ViewModel.Player.Title, Mode=OneWay}" />
                                         <FontIcon
+                                            FontFamily="{StaticResource SymbolThemeFontFamily}"
                                             Grid.Column="1"
                                             VerticalAlignment="Center"
                                             FontSize="15"
@@ -444,10 +446,12 @@
                                     ToolTipService.ToolTip="{x:Bind ViewModel.SleepTimer.Label, Mode=OneWay}">
                                     <Grid>
                                         <FontIcon
+                                            FontFamily="{StaticResource SymbolThemeFontFamily}"
                                             FontSize="15"
                                             Glyph="&#xE708;"
                                             Visibility="{x:Bind helpers:Format.CollapsedIf(ViewModel.SleepTimer.IsActive), Mode=OneWay}" />
                                         <FontIcon
+                                            FontFamily="{StaticResource SymbolThemeFontFamily}"
                                             FontSize="15"
                                             Foreground="{StaticResource AccentOnDarkBrush}"
                                             Glyph="&#xE708;"

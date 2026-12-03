@@ -58,7 +58,7 @@
                         <Button.KeyboardAccelerators>
                             <KeyboardAccelerator Key="F5" />
                         </Button.KeyboardAccelerators>
-                        <FontIcon Glyph="&#xE72C;" />
+                        <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" Glyph="&#xE72C;" />
                     </Button>
                 </Grid>
 
@@ -118,7 +118,7 @@
                                 Command="{x:Bind ViewModel.FreshMix.PlayCommand}"
                                 Style="{StaticResource PillButtonStyle}">
                                 <StackPanel Orientation="Horizontal" Spacing="8">
-                                    <FontIcon FontSize="12" Glyph="&#xF5B0;" />
+                                    <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" FontSize="12" Glyph="&#xF5B0;" />
                                     <TextBlock Text="Play" />
                                 </StackPanel>
                             </Button>
@@ -127,7 +127,7 @@
                                 Command="{x:Bind ViewModel.FreshMix.ShuffleCommand}"
                                 Style="{StaticResource PillSecondaryButtonStyle}">
                                 <StackPanel Orientation="Horizontal" Spacing="8">
-                                    <FontIcon FontSize="13" Glyph="&#xE8B1;" />
+                                    <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" FontSize="13" Glyph="&#xE8B1;" />
                                     <TextBlock Text="Shuffle" />
                                 </StackPanel>
                             </Button>

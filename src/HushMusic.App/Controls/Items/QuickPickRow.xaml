@@ -37,6 +37,7 @@
                 Background="{ThemeResource Surface2Brush}"
                 CornerRadius="6">
                 <FontIcon
+                    FontFamily="{StaticResource SymbolThemeFontFamily}"
                     FontSize="16"
                     Foreground="{ThemeResource TextTertiaryBrush}"
                     Glyph="&#xE8D6;" />
@@ -49,6 +50,7 @@
                     Background="{StaticResource NowPlayingScrimBrush}"
                     Visibility="Collapsed" />
                 <FontIcon
+                    FontFamily="{StaticResource SymbolThemeFontFamily}"
                     x:Name="PlayGlyph"
                     FontSize="16"
                     Foreground="{StaticResource OnArtForegroundBrush}"
@@ -99,7 +101,7 @@
                 Opacity="0"
                 Style="{StaticResource RowIconButtonStyle}"
                 ToolTipService.ToolTip="More actions">
-                <FontIcon Glyph="&#xE712;" />
+                <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" Glyph="&#xE712;" />
             </Button>
         </Grid>
 

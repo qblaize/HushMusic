@@ -34,6 +34,7 @@
             Spacing="8"
             Visibility="{x:Bind helpers:Format.VisibleIf(ViewModel.HasError), Mode=OneWay}">
             <FontIcon
+                FontFamily="{StaticResource SymbolThemeFontFamily}"
                 Margin="0,0,0,6"
                 FontSize="28"
                 Foreground="{ThemeResource TextTertiaryBrush}"
@@ -65,6 +66,7 @@
             Spacing="6"
             Visibility="{x:Bind helpers:Format.VisibleIfNotEmpty(ViewModel.Message), Mode=OneWay}">
             <FontIcon
+                FontFamily="{StaticResource SymbolThemeFontFamily}"
                 Margin="0,0,0,6"
                 FontSize="28"
                 Foreground="{ThemeResource TextTertiaryBrush}"
@@ -128,6 +130,7 @@
                                                         Background="{ThemeResource Surface2Brush}"
                                                         CornerRadius="{StaticResource RadiusSmall}">
                                                         <FontIcon
+                                                            FontFamily="{StaticResource SymbolThemeFontFamily}"
                                                             FontSize="14"
                                                             Foreground="{ThemeResource TextTertiaryBrush}"
                                                             Glyph="&#xEC4F;" />
@@ -174,6 +177,7 @@
                                                 <StackPanel Spacing="6">
                                                     <local:SquareGrid Background="{ThemeResource Surface2Brush}" CornerRadius="{x:Bind local:RelatedPanel.ArtCorner(IsRound)}">
                                                         <FontIcon
+                                                            FontFamily="{StaticResource SymbolThemeFontFamily}"
                                                             FontSize="22"
                                                             Foreground="{ThemeResource TextTertiaryBrush}"
                                                             Glyph="{x:Bind PlaceholderGlyph}" />

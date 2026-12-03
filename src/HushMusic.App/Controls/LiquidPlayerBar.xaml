@@ -168,6 +168,7 @@
                             Background="{ThemeResource Surface2Brush}"
                             CornerRadius="6">
                             <FontIcon
+                                FontFamily="{StaticResource SymbolThemeFontFamily}"
                                 FontSize="15"
                                 Foreground="{ThemeResource TextTertiaryBrush}"
                                 Glyph="&#xEC4F;" />
@@ -225,6 +226,7 @@
                                     </Grid.ColumnDefinitions>
                                     <TextBlock Style="{StaticResource HeadlineStyle}" Text="{x:Bind ViewModel.Title, Mode=OneWay}" />
                                     <FontIcon
+                                        FontFamily="{StaticResource SymbolThemeFontFamily}"
                                         Grid.Column="1"
                                         VerticalAlignment="Center"
                                         FontSize="10"
@@ -345,6 +347,7 @@
                         ToolTipService.ToolTip="{x:Bind NowPlaying.SleepTimer.Label, Mode=OneWay}"
                         Visibility="{x:Bind NowPlaying.SleepTimer.IsActive, Mode=OneWay}">
                         <FontIcon
+                            FontFamily="{StaticResource SymbolThemeFontFamily}"
                             FontSize="13"
                             Foreground="{ThemeResource AccentTextBrush}"
                             Glyph="&#xE708;" />
@@ -373,7 +376,7 @@
                                     Style="{StaticResource AppMenuFlyoutItemStyle}"
                                     Text="Sleep timer">
                                     <MenuFlyoutItem.Icon>
-                                        <FontIcon Glyph="&#xE708;" />
+                                        <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" Glyph="&#xE708;" />
                                     </MenuFlyoutItem.Icon>
                                 </MenuFlyoutItem>
                                 <MenuFlyoutItem
@@ -382,7 +385,7 @@
                                     Style="{StaticResource AppMenuFlyoutItemStyle}"
                                     Text="Mini player">
                                     <MenuFlyoutItem.Icon>
-                                        <FontIcon Glyph="&#xE92C;" />
+                                        <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" Glyph="&#xE92C;" />
                                     </MenuFlyoutItem.Icon>
                                 </MenuFlyoutItem>
                             </MenuFlyout>

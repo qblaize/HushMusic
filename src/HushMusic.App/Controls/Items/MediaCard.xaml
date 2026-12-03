@@ -29,6 +29,7 @@
                     <ThemeShadow />
                 </Grid.Shadow>
                 <FontIcon
+                    FontFamily="{StaticResource SymbolThemeFontFamily}"
                     FontSize="32"
                     Foreground="{ThemeResource TextTertiaryBrush}"
                     Glyph="{x:Bind items:ItemFormat.PlaceholderGlyph(Item), Mode=OneWay}" />
@@ -69,7 +70,7 @@
                     <Button.OpacityTransition>
                         <ScalarTransition Duration="0:0:0.15" />
                     </Button.OpacityTransition>
-                    <FontIcon FontSize="14" Glyph="&#xF5B0;" />
+                    <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" FontSize="14" Glyph="&#xF5B0;" />
                 </Button>
             </Grid>
         </Grid>

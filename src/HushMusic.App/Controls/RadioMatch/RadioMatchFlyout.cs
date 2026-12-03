@@ -36,6 +36,9 @@ public static class RadioMatchFlyout
         {
             Content = panel,
             FlyoutPresenterStyle = (Style)panel.Resources["RadioMatchFlyoutPresenterStyle"],
+
+            // Hush Liquid draws it as glass, which needs the app window behind it (as its menus).
+            ShouldConstrainToRootBounds = Services.Shell.DesignSystems.IsLiquidActive,
         };
 
         viewModel.CloseRequested += (_, _) => flyout.Hide();

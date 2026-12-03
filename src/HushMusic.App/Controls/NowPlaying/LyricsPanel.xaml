@@ -33,6 +33,7 @@
             Spacing="8"
             Visibility="{x:Bind helpers:Format.VisibleIf(ViewModel.ShowsError), Mode=OneWay}">
             <FontIcon
+                FontFamily="{StaticResource SymbolThemeFontFamily}"
                 Margin="0,0,0,6"
                 FontSize="28"
                 Foreground="{ThemeResource TextTertiaryBrush}"
@@ -64,6 +65,7 @@
             Spacing="6"
             Visibility="{x:Bind helpers:Format.VisibleIf(ViewModel.ShowsMessage), Mode=OneWay}">
             <FontIcon
+                FontFamily="{StaticResource SymbolThemeFontFamily}"
                 Margin="0,0,0,6"
                 FontSize="28"
                 Foreground="{ThemeResource TextTertiaryBrush}"

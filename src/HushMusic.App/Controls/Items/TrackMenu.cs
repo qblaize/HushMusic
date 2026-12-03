@@ -196,7 +196,7 @@ public static class TrackMenu
         }
         else if (artists.Count > 1)
         {
-            var sub = new MenuFlyoutSubItem { Text = "Go to artist", Icon = new FontIcon { Glyph = "" }, Style = SubItemStyle };
+            var sub = new MenuFlyoutSubItem { Text = "Go to artist", Icon = new FontIcon { FontFamily = HushMusic.App.Helpers.Symbols.Font, Glyph = "" }, Style = SubItemStyle };
             foreach (var artist in artists)
             {
                 sub.Items.Add(Item(artist.Name, null, () => actions.OpenArtist(artist.BrowseId)));
@@ -356,7 +356,7 @@ public static class TrackMenu
         }
         else if (artists.Count > 1)
         {
-            var sub = new MenuFlyoutSubItem { Text = "Don't play artist", Icon = new FontIcon { Glyph = BlockGlyph }, Style = SubItemStyle };
+            var sub = new MenuFlyoutSubItem { Text = "Don't play artist", Icon = new FontIcon { FontFamily = HushMusic.App.Helpers.Symbols.Font, Glyph = BlockGlyph }, Style = SubItemStyle };
             foreach (var artist in artists)
             {
                 sub.Items.Add(actions.IsArtistBlocked(artist)
@@ -377,7 +377,7 @@ public static class TrackMenu
         var item = new MenuFlyoutItem { Text = text, Style = ItemStyle };
         if (glyph is not null)
         {
-            item.Icon = new FontIcon { Glyph = glyph };
+            item.Icon = new FontIcon { FontFamily = HushMusic.App.Helpers.Symbols.Font, Glyph = glyph };
         }
 
         // Every IMediaItemActions / ITrackListHost call reports its own errors, so fire-and-forget is safe.

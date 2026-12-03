@@ -156,6 +156,7 @@
                                     Background="{ThemeResource Surface2Brush}"
                                     CornerRadius="{StaticResource RadiusSmall}">
                                     <FontIcon
+                                        FontFamily="{StaticResource SymbolThemeFontFamily}"
                                         FontSize="14"
                                         Foreground="{ThemeResource TextTertiaryBrush}"
                                         Glyph="&#xEC4F;" />
@@ -195,7 +196,7 @@
                                 Command="{x:Bind PlayNextCommand}"
                                 Style="{StaticResource RadioMatchActionButtonStyle}"
                                 ToolTipService.ToolTip="Play next">
-                                <FontIcon Glyph="&#xE893;" />
+                                <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" Glyph="&#xE893;" />
                             </Button>
                             <Button
                                 AutomationProperties.Name="Add to playlist"
@@ -203,7 +204,7 @@
                                 Style="{StaticResource RadioMatchActionButtonStyle}"
                                 ToolTipService.ToolTip="Add to playlist…"
                                 Visibility="{x:Bind CanRate}">
-                                <FontIcon Glyph="&#xE710;" />
+                                <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" Glyph="&#xE710;" />
                             </Button>
                             <Button
                                 AutomationProperties.Name="{x:Bind LikeLabel, Mode=OneWay}"
@@ -212,8 +213,9 @@
                                 ToolTipService.ToolTip="{x:Bind LikeLabel, Mode=OneWay}"
                                 Visibility="{x:Bind CanRate}">
                                 <Grid>
-                                    <FontIcon Glyph="&#xEB51;" Visibility="{x:Bind helpers:Format.CollapsedIf(IsLiked), Mode=OneWay}" />
+                                    <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" Glyph="&#xEB51;" Visibility="{x:Bind helpers:Format.CollapsedIf(IsLiked), Mode=OneWay}" />
                                     <FontIcon
+                                        FontFamily="{StaticResource SymbolThemeFontFamily}"
                                         Foreground="{ThemeResource AccentTextBrush}"
                                         Glyph="&#xEB52;"
                                         Visibility="{x:Bind helpers:Format.VisibleIf(IsLiked), Mode=OneWay}" />
@@ -231,6 +233,7 @@
             Spacing="4"
             Visibility="{x:Bind helpers:Format.VisibleIf(ViewModel.IsNoMatch), Mode=OneWay}">
             <FontIcon
+                FontFamily="{StaticResource SymbolThemeFontFamily}"
                 Margin="0,0,0,6"
                 FontSize="22"
                 Foreground="{ThemeResource TextTertiaryBrush}"
@@ -255,6 +258,7 @@
             Spacing="4"
             Visibility="{x:Bind helpers:Format.VisibleIf(ViewModel.IsFailed), Mode=OneWay}">
             <FontIcon
+                FontFamily="{StaticResource SymbolThemeFontFamily}"
                 Margin="0,0,0,6"
                 FontSize="22"
                 Foreground="{ThemeResource TextTertiaryBrush}"
@@ -292,7 +296,7 @@
             Style="{StaticResource TextActionButtonStyle}"
             ToolTipService.ToolTip="{x:Bind SearchToolTip}">
             <StackPanel Orientation="Horizontal" Spacing="8">
-                <FontIcon FontSize="13" Glyph="&#xE721;" />
+                <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" FontSize="13" Glyph="&#xE721;" />
                 <TextBlock Text="Search YouTube Music" />
             </StackPanel>
         </Button>

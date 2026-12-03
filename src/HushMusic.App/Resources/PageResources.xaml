@@ -722,6 +722,18 @@
     </ItemsPanelTemplate>
 
     <!-- ===== Menus: rounded, compact ===== -->
+    <!--
+        Content flyouts (account, "On YouTube Music"): the surface set here as {ThemeResource} values, which follow the
+        theme the flyout shows. The stock presenter's own colours resolve against the app's theme (always Dark), so a
+        light page got a dark panel with light-theme text on it.
+    -->
+    <Style x:Key="AppFlyoutPresenterStyle" BasedOn="{StaticResource DefaultFlyoutPresenterStyle}" TargetType="FlyoutPresenter">
+        <Setter Property="Background" Value="{ThemeResource AcrylicBackgroundFillColorDefaultBrush}" />
+        <Setter Property="BorderBrush" Value="{ThemeResource SurfaceStrokeColorFlyoutBrush}" />
+        <Setter Property="Foreground" Value="{ThemeResource TextPrimaryBrush}" />
+        <Setter Property="CornerRadius" Value="12" />
+    </Style>
+
     <Style x:Key="AppMenuFlyoutPresenterStyle" TargetType="MenuFlyoutPresenter">
         <Setter Property="CornerRadius" Value="12" />
         <Setter Property="Padding" Value="0,4" />

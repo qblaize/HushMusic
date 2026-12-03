@@ -34,6 +34,7 @@
                 Background="{ThemeResource Surface2Brush}"
                 CornerRadius="{StaticResource RadiusSmall}">
                 <FontIcon
+                    FontFamily="{StaticResource SymbolThemeFontFamily}"
                     FontSize="14"
                     Foreground="{ThemeResource TextTertiaryBrush}"
                     Glyph="{x:Bind items:ItemFormat.PlaceholderGlyph(Item), Mode=OneWay}" />
@@ -52,6 +53,7 @@
             </StackPanel>
 
             <FontIcon
+                FontFamily="{StaticResource SymbolThemeFontFamily}"
                 x:Name="Chevron"
                 Grid.Column="2"
                 FontSize="12"

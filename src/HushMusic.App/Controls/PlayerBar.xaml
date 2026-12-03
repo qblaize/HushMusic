@@ -70,6 +70,7 @@
                             Background="{ThemeResource Surface2Brush}"
                             CornerRadius="{StaticResource RadiusSmall}">
                             <FontIcon
+                                FontFamily="{StaticResource SymbolThemeFontFamily}"
                                 FontSize="18"
                                 Foreground="{ThemeResource TextTertiaryBrush}"
                                 Glyph="&#xEC4F;" />
@@ -116,6 +117,7 @@
                                 </Grid.ColumnDefinitions>
                                 <TextBlock Style="{StaticResource HeadlineStyle}" Text="{x:Bind ViewModel.Title, Mode=OneWay}" />
                                 <FontIcon
+                                    FontFamily="{StaticResource SymbolThemeFontFamily}"
                                     Grid.Column="1"
                                     VerticalAlignment="Center"
                                     FontSize="11"
@@ -303,10 +305,12 @@
                         ToolTipService.ToolTip="{x:Bind NowPlaying.SleepTimer.Label, Mode=OneWay}">
                         <Grid>
                             <FontIcon
+                                FontFamily="{StaticResource SymbolThemeFontFamily}"
                                 FontSize="15"
                                 Glyph="&#xE708;"
                                 Visibility="{x:Bind helpers:Format.CollapsedIf(NowPlaying.SleepTimer.IsActive), Mode=OneWay}" />
                             <FontIcon
+                                FontFamily="{StaticResource SymbolThemeFontFamily}"
                                 FontSize="15"
                                 Foreground="{ThemeResource AccentTextBrush}"
                                 Glyph="&#xE708;"

@@ -16,6 +16,7 @@
             Style="{StaticResource PillSecondaryButtonStyle}">
             <StackPanel Orientation="Horizontal" Spacing="8">
                 <FontIcon
+                    FontFamily="{StaticResource SymbolThemeFontFamily}"
                     x:Name="Glyph"
                     VerticalAlignment="Center"
                     FontSize="14"

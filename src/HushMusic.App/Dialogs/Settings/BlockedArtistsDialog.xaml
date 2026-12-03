@@ -49,6 +49,7 @@
                             Background="{ThemeResource Surface2Brush}"
                             CornerRadius="{StaticResource RadiusPill}">
                             <FontIcon
+                                FontFamily="{StaticResource SymbolThemeFontFamily}"
                                 FontSize="14"
                                 Foreground="{ThemeResource TextTertiaryBrush}"
                                 Glyph="&#xE77B;" />

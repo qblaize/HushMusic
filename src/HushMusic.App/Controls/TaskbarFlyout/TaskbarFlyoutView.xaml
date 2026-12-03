@@ -152,6 +152,7 @@
                                         Background="{StaticResource AccentBrush}"
                                         CornerRadius="13">
                                         <FontIcon
+                                            FontFamily="{StaticResource SymbolThemeFontFamily}"
                                             Margin="1,0,0,0"
                                             FontSize="10"
                                             Foreground="{StaticResource AccentForegroundBrush}"
@@ -264,6 +265,7 @@
                 Background="{ThemeResource Surface2Brush}"
                 CornerRadius="{StaticResource RadiusSmall}">
                 <FontIcon
+                    FontFamily="{StaticResource SymbolThemeFontFamily}"
                     FontSize="24"
                     Foreground="{ThemeResource TextTertiaryBrush}"
                     Glyph="&#xEC4F;" />
@@ -581,6 +583,7 @@
                                     Background="{ThemeResource Surface2Brush}"
                                     CornerRadius="{StaticResource RadiusMedium}">
                                     <FontIcon
+                                        FontFamily="{StaticResource SymbolThemeFontFamily}"
                                         FontSize="22"
                                         Foreground="{ThemeResource TextTertiaryBrush}"
                                         Glyph="&#xEC4F;" />

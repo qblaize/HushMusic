@@ -57,6 +57,7 @@
                     CornerRadius="{StaticResource RadiusPill}"
                     Visibility="Collapsed">
                     <FontIcon
+                        FontFamily="{StaticResource SymbolThemeFontFamily}"
                         FontSize="11"
                         FontWeight="Bold"
                         Foreground="{StaticResource AccentForegroundBrush}"
@@ -88,6 +89,7 @@
                 Background="{ThemeResource Surface2Brush}"
                 CornerRadius="{StaticResource RadiusSmall}">
                 <FontIcon
+                    FontFamily="{StaticResource SymbolThemeFontFamily}"
                     FontSize="14"
                     Foreground="{ThemeResource TextTertiaryBrush}"
                     Glyph="&#xE8D6;" />
@@ -174,7 +176,7 @@
                 Opacity="0"
                 Style="{StaticResource RowIconButtonStyle}"
                 ToolTipService.ToolTip="Like">
-                <FontIcon x:Name="LikeGlyph" Glyph="&#xEB51;" />
+                <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" x:Name="LikeGlyph" Glyph="&#xEB51;" />
             </Button>
 
             <TextBlock
@@ -193,7 +195,7 @@
                 Opacity="0"
                 Style="{StaticResource RowIconButtonStyle}"
                 ToolTipService.ToolTip="More actions">
-                <FontIcon Glyph="&#xE712;" />
+                <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" Glyph="&#xE712;" />
             </Button>
 
             <!-- Apple-style hairline, inset to the text column; hidden under the hovered row's fill. -->

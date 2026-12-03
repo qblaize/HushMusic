@@ -54,6 +54,7 @@
                         Background="{ThemeResource Surface2Brush}"
                         CornerRadius="{StaticResource RadiusSmall}">
                         <FontIcon
+                            FontFamily="{StaticResource SymbolThemeFontFamily}"
                             FontSize="14"
                             Foreground="{ThemeResource TextTertiaryBrush}"
                             Glyph="&#xE8D6;" />
@@ -140,6 +141,7 @@
                         Background="{ThemeResource Surface2Brush}"
                         CornerRadius="{StaticResource RadiusPill}">
                         <FontIcon
+                            FontFamily="{StaticResource SymbolThemeFontFamily}"
                             FontSize="28"
                             Foreground="{ThemeResource TextTertiaryBrush}"
                             Glyph="&#xE77B;" />
@@ -195,12 +197,14 @@
                     HorizontalAlignment="Left">
                     <Ellipse Fill="{StaticResource AccentBrush}" Visibility="{x:Bind IsUnlocked}" />
                     <FontIcon
+                        FontFamily="{StaticResource SymbolThemeFontFamily}"
                         FontSize="18"
                         Foreground="{StaticResource AccentForegroundBrush}"
                         Glyph="{x:Bind Glyph}"
                         Visibility="{x:Bind IsUnlocked}" />
                     <Ellipse Fill="{ThemeResource Surface2Brush}" Visibility="{x:Bind IsLocked}" />
                     <FontIcon
+                        FontFamily="{StaticResource SymbolThemeFontFamily}"
                         FontSize="18"
                         Foreground="{ThemeResource TextTertiaryBrush}"
                         Glyph="{x:Bind Glyph}"
@@ -249,6 +253,7 @@
                         Background="{ThemeResource Surface2Brush}"
                         CornerRadius="{StaticResource ArtCornerRadius}">
                         <FontIcon
+                            FontFamily="{StaticResource SymbolThemeFontFamily}"
                             FontSize="28"
                             Foreground="{ThemeResource TextTertiaryBrush}"
                             Glyph="&#xE93C;" />
@@ -329,6 +334,7 @@
                         Orientation="Horizontal"
                         Spacing="6">
                         <FontIcon
+                            FontFamily="{StaticResource SymbolThemeFontFamily}"
                             VerticalAlignment="Center"
                             FontSize="12"
                             Foreground="{ThemeResource TextTertiaryBrush}"
@@ -374,6 +380,7 @@
                                 Background="{ThemeResource Surface2Brush}"
                                 CornerRadius="{StaticResource RadiusMedium}">
                                 <FontIcon
+                                    FontFamily="{StaticResource SymbolThemeFontFamily}"
                                     FontSize="32"
                                     Foreground="{ThemeResource TextTertiaryBrush}"
                                     Glyph="&#xE8D6;" />
@@ -414,7 +421,7 @@
                                     Style="{StaticResource PillButtonStyle}"
                                     Visibility="{x:Bind ViewModel.CanOpenReview, Mode=OneWay}">
                                     <StackPanel Orientation="Horizontal" Spacing="8">
-                                        <FontIcon FontSize="12" Glyph="&#xE768;" />
+                                        <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" FontSize="12" Glyph="&#xE768;" />
                                         <TextBlock Text="Watch" />
                                     </StackPanel>
                                 </Button>

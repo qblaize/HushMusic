@@ -39,6 +39,7 @@
                             Background="{ThemeResource Surface2Brush}"
                             CornerRadius="{x:Bind items:ItemFormat.ArtCorner(TopResult), Mode=OneWay}">
                             <FontIcon
+                                FontFamily="{StaticResource SymbolThemeFontFamily}"
                                 FontSize="32"
                                 Foreground="{ThemeResource TextTertiaryBrush}"
                                 Glyph="{x:Bind items:ItemFormat.PlaceholderGlyph(TopResult), Mode=OneWay}" />
@@ -67,7 +68,7 @@
                     Style="{StaticResource PillButtonStyle}"
                     Visibility="{x:Bind CanPlayTopResult, Mode=OneWay}">
                     <StackPanel Orientation="Horizontal" Spacing="8">
-                        <FontIcon FontSize="12" Glyph="&#xF5B0;" />
+                        <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" FontSize="12" Glyph="&#xF5B0;" />
                         <TextBlock Text="Play" />
                     </StackPanel>
                 </Button>

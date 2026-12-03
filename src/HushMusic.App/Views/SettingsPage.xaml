@@ -45,6 +45,7 @@
                                 CornerRadius="28"
                                 Visibility="{x:Bind helpers:Format.CollapsedIf(ViewModel.Account.IsSignedIn), Mode=OneWay}">
                                 <FontIcon
+                                    FontFamily="{StaticResource SymbolThemeFontFamily}"
                                     FontSize="24"
                                     Foreground="{ThemeResource TextSecondaryBrush}"
                                     Glyph="&#xE77B;" />
@@ -429,6 +430,7 @@
                                                 <ColumnDefinition Width="Auto" />
                                             </Grid.ColumnDefinitions>
                                             <FontIcon
+                                                FontFamily="{StaticResource SymbolThemeFontFamily}"
                                                 VerticalAlignment="Center"
                                                 FontSize="14"
                                                 Foreground="{ThemeResource TextTertiaryBrush}"
@@ -779,6 +781,7 @@
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
                             <FontIcon
+                                FontFamily="{StaticResource SymbolThemeFontFamily}"
                                 Margin="0,2,0,0"
                                 VerticalAlignment="Top"
                                 FontSize="14"

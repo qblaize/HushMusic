@@ -29,7 +29,7 @@ public sealed partial class RailPinArt : Grid
     public static readonly DependencyProperty GlyphProperty = DependencyProperty.Register(
         nameof(Glyph), typeof(string), typeof(RailPinArt), new PropertyMetadata(string.Empty, (d, e) => ((RailPinArt)d)._placeholder.Glyph = e.NewValue as string ?? string.Empty));
 
-    private readonly FontIcon _placeholder = new() { IsHitTestVisible = false };
+    private readonly FontIcon _placeholder = new() { FontFamily = Helpers.Symbols.Font, IsHitTestVisible = false };
     // Centred, so art that isn't square is cropped to its middle.
     private readonly Image _image = new() { Stretch = Stretch.UniformToFill, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
     private StationArt? _station;

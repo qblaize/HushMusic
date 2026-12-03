@@ -43,6 +43,7 @@
                     <ThemeShadow />
                 </Grid.Shadow>
                 <FontIcon
+                    FontFamily="{StaticResource SymbolThemeFontFamily}"
                     FontSize="56"
                     Foreground="{ThemeResource TextTertiaryBrush}"
                     Glyph="{x:Bind PlaceholderGlyph, Mode=OneWay}" />

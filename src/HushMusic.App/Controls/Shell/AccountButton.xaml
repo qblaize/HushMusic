@@ -32,6 +32,7 @@
                 IsActive="{x:Bind ViewModel.IsSigningIn, Mode=OneWay}"
                 Visibility="{x:Bind helpers:Format.VisibleIf(ViewModel.IsSigningIn), Mode=OneWay}" />
             <FontIcon
+                FontFamily="{StaticResource SymbolThemeFontFamily}"
                 FontSize="18"
                 Foreground="{ThemeResource TextSecondaryBrush}"
                 Glyph="&#xE77B;"
@@ -47,7 +48,11 @@
                 Visibility="{x:Bind helpers:Format.VisibleIf(ViewModel.IsExpired), Mode=OneWay}" />
         </Grid>
         <FlyoutBase.AttachedFlyout>
-            <Flyout x:Name="AccountFlyout" Placement="RightEdgeAlignedBottom">
+            <Flyout
+                x:Name="AccountFlyout"
+                FlyoutPresenterStyle="{StaticResource AppFlyoutPresenterStyle}"
+                Placement="RightEdgeAlignedBottom"
+                ShouldConstrainToRootBounds="{StaticResource MenusInWindow}">
                 <StackPanel MinWidth="248" Spacing="16">
                     <StackPanel Orientation="Horizontal" Spacing="12">
                         <PersonPicture
@@ -78,7 +83,7 @@
                             Command="{x:Bind ViewModel.OpenStatsCommand}"
                             Style="{StaticResource PillSecondaryButtonStyle}">
                             <StackPanel Orientation="Horizontal" Spacing="8">
-                                <FontIcon FontSize="14" Glyph="&#xE9D2;" />
+                                <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" FontSize="14" Glyph="&#xE9D2;" />
                                 <TextBlock Text="Your stats" />
                             </StackPanel>
                         </Button>

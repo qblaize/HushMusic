@@ -160,6 +160,7 @@
                         Shadow="{StaticResource ShellShadow}"
                         Translation="0,0,40">
                         <FontIcon
+                            FontFamily="{StaticResource SymbolThemeFontFamily}"
                             FontSize="56"
                             Foreground="{ThemeResource TextTertiaryBrush}"
                             Glyph="{x:Bind Glyph}" />
@@ -221,6 +222,7 @@
                     CornerRadius="134">
                     <Grid Background="{ThemeResource Surface2Brush}" CornerRadius="128">
                         <FontIcon
+                            FontFamily="{StaticResource SymbolThemeFontFamily}"
                             FontSize="56"
                             Foreground="{ThemeResource TextTertiaryBrush}"
                             Glyph="&#xE77B;" />
@@ -444,6 +446,7 @@
                     Spacing="12">
                     <StackPanel Orientation="Horizontal" Spacing="10">
                         <FontIcon
+                            FontFamily="{StaticResource SymbolThemeFontFamily}"
                             FontSize="16"
                             Foreground="{StaticResource RecapAccentBrush}"
                             Glyph="&#xE787;" />
@@ -457,6 +460,7 @@
                         Spacing="10"
                         Visibility="{x:Bind helpers:Format.VisibleIfNotEmpty(BiggestDayText)}">
                         <FontIcon
+                            FontFamily="{StaticResource SymbolThemeFontFamily}"
                             FontSize="16"
                             Foreground="{StaticResource RecapAccentBrush}"
                             Glyph="&#xE7C1;" />
@@ -535,6 +539,7 @@
                         Background="{ThemeResource Surface2Brush}"
                         CornerRadius="12">
                         <FontIcon
+                            FontFamily="{StaticResource SymbolThemeFontFamily}"
                             FontSize="32"
                             Foreground="{ThemeResource TextTertiaryBrush}"
                             Glyph="&#xE8D6;" />
@@ -716,7 +721,7 @@
                             Style="{StaticResource PillSecondaryButtonStyle}"
                             ToolTipService.ToolTip="Save this slide as a picture">
                             <StackPanel Orientation="Horizontal" Spacing="8">
-                                <FontIcon FontSize="14" Glyph="&#xE74E;" />
+                                <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" FontSize="14" Glyph="&#xE74E;" />
                                 <TextBlock Text="Save image" />
                             </StackPanel>
                         </Button>

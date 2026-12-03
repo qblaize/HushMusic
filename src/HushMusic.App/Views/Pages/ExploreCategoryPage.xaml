@@ -45,6 +45,7 @@
                     Style="{StaticResource HeadlineStyle}"
                     Text="{x:Bind RankText}" />
                 <FontIcon
+                    FontFamily="{StaticResource SymbolThemeFontFamily}"
                     Grid.Column="1"
                     VerticalAlignment="Center"
                     AutomationProperties.Name="{x:Bind TrendName}"

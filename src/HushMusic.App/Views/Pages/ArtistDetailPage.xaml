@@ -41,7 +41,7 @@
                                 Style="{StaticResource PillButtonStyle}"
                                 Visibility="{x:Bind ViewModel.HasTopSongs, Mode=OneWay}">
                                 <StackPanel Orientation="Horizontal" Spacing="8">
-                                    <FontIcon FontSize="12" Glyph="&#xF5B0;" />
+                                    <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" FontSize="12" Glyph="&#xF5B0;" />
                                     <TextBlock Text="Play" />
                                 </StackPanel>
                             </Button>
@@ -51,7 +51,7 @@
                                 Style="{StaticResource PillSecondaryButtonStyle}"
                                 Visibility="{x:Bind ViewModel.HasShuffle, Mode=OneWay}">
                                 <StackPanel Orientation="Horizontal" Spacing="8">
-                                    <FontIcon FontSize="13" Glyph="&#xE8B1;" />
+                                    <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" FontSize="13" Glyph="&#xE8B1;" />
                                     <TextBlock Text="Shuffle" />
                                 </StackPanel>
                             </Button>
@@ -61,7 +61,7 @@
                                 Style="{StaticResource PillSecondaryButtonStyle}"
                                 Visibility="{x:Bind ViewModel.HasRadio, Mode=OneWay}">
                                 <StackPanel Orientation="Horizontal" Spacing="8">
-                                    <FontIcon FontSize="13" Glyph="&#xE93E;" />
+                                    <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" FontSize="13" Glyph="&#xE93E;" />
                                     <TextBlock Text="Radio" />
                                 </StackPanel>
                             </Button>
@@ -72,7 +72,7 @@
                                 Style="{StaticResource PillIconButtonStyle}"
                                 ToolTipService.ToolTip="More options"
                                 Visibility="{x:Bind ViewModel.Pin.CanPin, Mode=OneWay}">
-                                <FontIcon Glyph="&#xE712;" />
+                                <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" Glyph="&#xE712;" />
                                 <Button.Flyout>
                                     <MenuFlyout ShouldConstrainToRootBounds="{StaticResource MenusInWindow}" MenuFlyoutPresenterStyle="{StaticResource AppMenuFlyoutPresenterStyle}" Placement="BottomEdgeAlignedLeft">
                                         <MenuFlyoutItem
@@ -81,7 +81,7 @@
                                             Style="{StaticResource AppMenuFlyoutItemStyle}"
                                             Text="{x:Bind ViewModel.Pin.Label, Mode=OneWay}">
                                             <MenuFlyoutItem.Icon>
-                                                <FontIcon Glyph="{x:Bind ViewModel.Pin.Glyph, Mode=OneWay}" />
+                                                <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" Glyph="{x:Bind ViewModel.Pin.Glyph, Mode=OneWay}" />
                                             </MenuFlyoutItem.Icon>
                                         </MenuFlyoutItem>
                                         <MenuFlyoutSeparator />
@@ -91,7 +91,7 @@
                                             Style="{StaticResource AppMenuFlyoutItemStyle}"
                                             Text="{x:Bind ViewModel.BlockLabel, Mode=OneWay}">
                                             <MenuFlyoutItem.Icon>
-                                                <FontIcon Glyph="&#xE8F8;" />
+                                                <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" Glyph="&#xE8F8;" />
                                             </MenuFlyoutItem.Icon>
                                         </MenuFlyoutItem>
                                     </MenuFlyout>

@@ -90,7 +90,7 @@
                                     Command="{x:Bind ViewModel.PlayCommand}"
                                     Style="{StaticResource PillButtonStyle}">
                                     <StackPanel Orientation="Horizontal" Spacing="8">
-                                        <FontIcon FontSize="12" Glyph="&#xF5B0;" />
+                                        <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" FontSize="12" Glyph="&#xF5B0;" />
                                         <TextBlock Text="Play" />
                                     </StackPanel>
                                 </Button>
@@ -99,7 +99,7 @@
                                     Command="{x:Bind ViewModel.ShuffleCommand}"
                                     Style="{StaticResource PillSecondaryButtonStyle}">
                                     <StackPanel Orientation="Horizontal" Spacing="8">
-                                        <FontIcon FontSize="13" Glyph="&#xE8B1;" />
+                                        <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" FontSize="13" Glyph="&#xE8B1;" />
                                         <TextBlock Text="Shuffle" />
                                     </StackPanel>
                                 </Button>
@@ -110,7 +110,7 @@
                                     ToolTipService.ToolTip="Keep this week's mix as a private playlist on your account"
                                     Visibility="{x:Bind ViewModel.IsSignedIn, Mode=OneWay}">
                                     <StackPanel Orientation="Horizontal" Spacing="8">
-                                        <FontIcon FontSize="13" Glyph="&#xE710;" />
+                                        <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" FontSize="13" Glyph="&#xE710;" />
                                         <TextBlock Text="Save as playlist" />
                                     </StackPanel>
                                 </Button>
@@ -120,7 +120,7 @@
                                     Style="{StaticResource PillSecondaryButtonStyle}"
                                     ToolTipService.ToolTip="Select several songs (or Ctrl-click them)">
                                     <StackPanel Orientation="Horizontal" Spacing="8">
-                                        <FontIcon FontSize="13" Glyph="&#xE762;" />
+                                        <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" FontSize="13" Glyph="&#xE762;" />
                                         <TextBlock Text="{x:Bind ViewModel.Selection.ModeButtonText, Mode=OneWay}" />
                                     </StackPanel>
                                 </Button>

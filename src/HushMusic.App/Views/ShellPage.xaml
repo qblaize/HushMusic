@@ -203,6 +203,7 @@
                                     <ColumnDefinition Width="Auto" />
                                 </Grid.ColumnDefinitions>
                                 <FontIcon
+                                    FontFamily="{StaticResource SymbolThemeFontFamily}"
                                     Margin="0,1,0,0"
                                     VerticalAlignment="Top"
                                     FontSize="16"

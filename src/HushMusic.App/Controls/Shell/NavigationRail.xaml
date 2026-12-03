@@ -170,7 +170,7 @@
                                             Style="{StaticResource AppMenuFlyoutItemStyle}"
                                             Text="Unpin from sidebar">
                                             <MenuFlyoutItem.Icon>
-                                                <FontIcon Glyph="&#xE77A;" />
+                                                <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" Glyph="&#xE77A;" />
                                             </MenuFlyoutItem.Icon>
                                         </MenuFlyoutItem>
                                         <MenuFlyoutSeparator />
@@ -180,7 +180,7 @@
                                             Style="{StaticResource AppMenuFlyoutItemStyle}"
                                             Text="Move up">
                                             <MenuFlyoutItem.Icon>
-                                                <FontIcon Glyph="&#xE74A;" />
+                                                <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" Glyph="&#xE74A;" />
                                             </MenuFlyoutItem.Icon>
                                         </MenuFlyoutItem>
                                         <MenuFlyoutItem
@@ -189,7 +189,7 @@
                                             Style="{StaticResource AppMenuFlyoutItemStyle}"
                                             Text="Move down">
                                             <MenuFlyoutItem.Icon>
-                                                <FontIcon Glyph="&#xE74B;" />
+                                                <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" Glyph="&#xE74B;" />
                                             </MenuFlyoutItem.Icon>
                                         </MenuFlyoutItem>
                                     </MenuFlyout>

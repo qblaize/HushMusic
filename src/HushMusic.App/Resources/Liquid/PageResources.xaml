@@ -314,6 +314,16 @@
         ===== Menus: rounder, with the rim; items are inset rounded highlights (16 - 2 - 4 = 10, concentric) =====
         Menus can open in a window of their own, so they keep the acrylic (AcrylicBackgroundFillColorDefaultBrush).
     -->
+    <!-- Content flyouts (account, "On YouTube Music"): the menus' glass, set per theme (they open inside the window). -->
+    <Style x:Key="AppFlyoutPresenterStyle" BasedOn="{StaticResource DefaultFlyoutPresenterStyle}" TargetType="FlyoutPresenter">
+        <Setter Property="Background" Value="{ThemeResource MenuGlassBrush}" />
+        <Setter Property="helpers:LiquidGlass.IsShaped" Value="True" />
+        <Setter Property="BorderBrush" Value="{ThemeResource GlassRimBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Foreground" Value="{ThemeResource TextPrimaryBrush}" />
+        <Setter Property="CornerRadius" Value="{StaticResource OverlayCornerRadius}" />
+    </Style>
+
     <Style x:Key="AppMenuFlyoutPresenterStyle" TargetType="MenuFlyoutPresenter">
         <Setter Property="CornerRadius" Value="{StaticResource OverlayCornerRadius}" />
         <Setter Property="Background" Value="{ThemeResource MenuGlassBrush}" />

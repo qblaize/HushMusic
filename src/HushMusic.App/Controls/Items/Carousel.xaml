@@ -67,7 +67,7 @@
             <Button.OpacityTransition>
                 <ScalarTransition Duration="0:0:0.15" />
             </Button.OpacityTransition>
-            <FontIcon FontSize="12" Glyph="&#xE76B;" />
+            <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" FontSize="12" Glyph="&#xE76B;" />
         </Button>
         <Button
             x:Name="NextButton"
@@ -83,7 +83,7 @@
             <Button.OpacityTransition>
                 <ScalarTransition Duration="0:0:0.15" />
             </Button.OpacityTransition>
-            <FontIcon FontSize="12" Glyph="&#xE76C;" />
+            <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" FontSize="12" Glyph="&#xE76C;" />
         </Button>
     </Grid>
 </UserControl>

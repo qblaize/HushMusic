@@ -63,7 +63,7 @@
                 IsEnabled="{x:Bind Selection.HasSelection, Mode=OneWay}"
                 Style="{StaticResource PillButtonStyle}">
                 <StackPanel Orientation="Horizontal" Spacing="8">
-                    <FontIcon FontSize="12" Glyph="&#xF5B0;" />
+                    <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" FontSize="12" Glyph="&#xF5B0;" />
                     <TextBlock Text="Play" />
                 </StackPanel>
             </Button>

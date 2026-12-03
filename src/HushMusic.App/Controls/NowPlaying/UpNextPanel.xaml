@@ -56,7 +56,7 @@
                             Style="{StaticResource AppMenuFlyoutItemStyle}"
                             Text="Save as playlist…">
                             <MenuFlyoutItem.Icon>
-                                <FontIcon Glyph="&#xE710;" />
+                                <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" Glyph="&#xE710;" />
                             </MenuFlyoutItem.Icon>
                         </MenuFlyoutItem>
                     </MenuFlyout>
@@ -138,7 +138,7 @@
                                             Style="{StaticResource AppMenuFlyoutItemStyle}"
                                             Text="Play">
                                             <MenuFlyoutItem.Icon>
-                                                <FontIcon Glyph="&#xE768;" />
+                                                <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" Glyph="&#xE768;" />
                                             </MenuFlyoutItem.Icon>
                                         </MenuFlyoutItem>
                                         <MenuFlyoutItem
@@ -146,7 +146,7 @@
                                             Style="{StaticResource AppMenuFlyoutItemStyle}"
                                             Text="Remove from queue">
                                             <MenuFlyoutItem.Icon>
-                                                <FontIcon Glyph="&#xE711;" />
+                                                <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" Glyph="&#xE711;" />
                                             </MenuFlyoutItem.Icon>
                                         </MenuFlyoutItem>
                                     </MenuFlyout>
@@ -158,6 +158,7 @@
                                     Background="{ThemeResource Surface2Brush}"
                                     CornerRadius="{StaticResource RadiusSmall}">
                                     <FontIcon
+                                        FontFamily="{StaticResource SymbolThemeFontFamily}"
                                         FontSize="14"
                                         Foreground="{ThemeResource TextTertiaryBrush}"
                                         Glyph="&#xEC4F;" />
@@ -249,6 +250,7 @@
             Spacing="6"
             Visibility="{x:Bind helpers:Format.VisibleIf(ViewModel.IsEmpty), Mode=OneWay}">
             <FontIcon
+                FontFamily="{StaticResource SymbolThemeFontFamily}"
                 Margin="0,0,0,6"
                 FontSize="28"
                 Foreground="{ThemeResource TextTertiaryBrush}"

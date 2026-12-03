@@ -99,7 +99,7 @@ public sealed partial class AccentSwatchPicker : UserControl
             var button = new ToggleButton { Tag = swatch.Value, Style = style };
             if (swatch.IsArtwork)
             {
-                button.Content = new FontIcon { Glyph = "", FontSize = 11 };
+                button.Content = new FontIcon { FontFamily = HushMusic.App.Helpers.Symbols.Font, Glyph = "", FontSize = 11 };
             }
 
             var label = string.IsNullOrEmpty(swatch.Description) ? swatch.Name : $"{swatch.Name}, {swatch.Description}";

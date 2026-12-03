@@ -42,7 +42,7 @@
                                     Command="{x:Bind ViewModel.PlayCommand}"
                                     Style="{StaticResource PillButtonStyle}">
                                     <StackPanel Orientation="Horizontal" Spacing="8">
-                                        <FontIcon FontSize="12" Glyph="&#xF5B0;" />
+                                        <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" FontSize="12" Glyph="&#xF5B0;" />
                                         <TextBlock Text="Play" />
                                     </StackPanel>
                                 </Button>
@@ -51,7 +51,7 @@
                                     Command="{x:Bind ViewModel.ShuffleCommand}"
                                     Style="{StaticResource PillSecondaryButtonStyle}">
                                     <StackPanel Orientation="Horizontal" Spacing="8">
-                                        <FontIcon FontSize="13" Glyph="&#xE8B1;" />
+                                        <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" FontSize="13" Glyph="&#xE8B1;" />
                                         <TextBlock Text="Shuffle" />
                                     </StackPanel>
                                 </Button>
@@ -62,7 +62,7 @@
                                     ToolTipService.ToolTip="Select several songs (or Ctrl-click them)"
                                     Visibility="{x:Bind ViewModel.HasContent, Mode=OneWay}">
                                     <StackPanel Orientation="Horizontal" Spacing="8">
-                                        <FontIcon FontSize="13" Glyph="&#xE762;" />
+                                        <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" FontSize="13" Glyph="&#xE762;" />
                                         <TextBlock Text="{x:Bind ViewModel.Selection.ModeButtonText, Mode=OneWay}" />
                                     </StackPanel>
                                 </Button>
@@ -71,7 +71,7 @@
                                     CornerRadius="18"
                                     Style="{StaticResource PillIconButtonStyle}"
                                     ToolTipService.ToolTip="More options">
-                                    <FontIcon Glyph="&#xE712;" />
+                                    <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" Glyph="&#xE712;" />
                                     <Button.Flyout>
                                         <MenuFlyout ShouldConstrainToRootBounds="{StaticResource MenusInWindow}" MenuFlyoutPresenterStyle="{StaticResource AppMenuFlyoutPresenterStyle}" Placement="BottomEdgeAlignedLeft">
                                             <MenuFlyoutItem
@@ -79,7 +79,7 @@
                                                 Style="{StaticResource AppMenuFlyoutItemStyle}"
                                                 Text="Play next">
                                                 <MenuFlyoutItem.Icon>
-                                                    <FontIcon Glyph="&#xE893;" />
+                                                    <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" Glyph="&#xE893;" />
                                                 </MenuFlyoutItem.Icon>
                                             </MenuFlyoutItem>
                                             <MenuFlyoutItem
@@ -87,7 +87,7 @@
                                                 Style="{StaticResource AppMenuFlyoutItemStyle}"
                                                 Text="Add to queue">
                                                 <MenuFlyoutItem.Icon>
-                                                    <FontIcon Glyph="&#xE8FD;" />
+                                                    <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" Glyph="&#xE8FD;" />
                                                 </MenuFlyoutItem.Icon>
                                             </MenuFlyoutItem>
                                             <MenuFlyoutSeparator Visibility="{x:Bind ViewModel.IsSignedIn, Mode=OneWay}" />
@@ -97,7 +97,7 @@
                                                 Text="Add to playlist…"
                                                 Visibility="{x:Bind ViewModel.IsSignedIn, Mode=OneWay}">
                                                 <MenuFlyoutItem.Icon>
-                                                    <FontIcon Glyph="&#xE710;" />
+                                                    <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" Glyph="&#xE710;" />
                                                 </MenuFlyoutItem.Icon>
                                             </MenuFlyoutItem>
                                             <MenuFlyoutSeparator Visibility="{x:Bind ViewModel.HasContent, Mode=OneWay}" />
@@ -108,7 +108,7 @@
                                                 Text="{x:Bind ViewModel.Pin.Label, Mode=OneWay}"
                                                 Visibility="{x:Bind ViewModel.Pin.CanPin, Mode=OneWay}">
                                                 <MenuFlyoutItem.Icon>
-                                                    <FontIcon Glyph="{x:Bind ViewModel.Pin.Glyph, Mode=OneWay}" />
+                                                    <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" Glyph="{x:Bind ViewModel.Pin.Glyph, Mode=OneWay}" />
                                                 </MenuFlyoutItem.Icon>
                                             </MenuFlyoutItem>
                                             <MenuFlyoutItem
@@ -118,7 +118,7 @@
                                                 Text="Export…"
                                                 Visibility="{x:Bind ViewModel.HasContent, Mode=OneWay}">
                                                 <MenuFlyoutItem.Icon>
-                                                    <FontIcon Glyph="&#xEDE1;" />
+                                                    <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" Glyph="&#xEDE1;" />
                                                 </MenuFlyoutItem.Icon>
                                             </MenuFlyoutItem>
                                         </MenuFlyout>

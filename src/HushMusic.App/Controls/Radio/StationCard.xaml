@@ -103,7 +103,7 @@
                 Style="{StaticResource AppMenuFlyoutItemStyle}"
                 Text="Play">
                 <MenuFlyoutItem.Icon>
-                    <FontIcon Glyph="&#xE768;" />
+                    <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" Glyph="&#xE768;" />
                 </MenuFlyoutItem.Icon>
             </MenuFlyoutItem>
             <MenuFlyoutItem
@@ -111,7 +111,7 @@
                 Style="{StaticResource AppMenuFlyoutItemStyle}"
                 Text="{x:Bind Item.FavoriteLabel, Mode=OneWay}">
                 <MenuFlyoutItem.Icon>
-                    <FontIcon Glyph="{x:Bind Item.FavoriteGlyph, Mode=OneWay}" />
+                    <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" Glyph="{x:Bind Item.FavoriteGlyph, Mode=OneWay}" />
                 </MenuFlyoutItem.Icon>
             </MenuFlyoutItem>
             <MenuFlyoutItem
@@ -120,7 +120,7 @@
                 Style="{StaticResource AppMenuFlyoutItemStyle}"
                 Text="{x:Bind Item.PinLabel, Mode=OneWay}">
                 <MenuFlyoutItem.Icon>
-                    <FontIcon Glyph="{x:Bind Item.PinGlyph, Mode=OneWay}" />
+                    <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" Glyph="{x:Bind Item.PinGlyph, Mode=OneWay}" />
                 </MenuFlyoutItem.Icon>
             </MenuFlyoutItem>
             <MenuFlyoutItem
@@ -129,7 +129,7 @@
                 Style="{StaticResource AppMenuFlyoutItemStyle}"
                 Text="{x:Bind Item.AutoSaveLabel, Mode=OneWay}">
                 <MenuFlyoutItem.Icon>
-                    <FontIcon Glyph="{x:Bind Item.AutoSaveGlyph, Mode=OneWay}" />
+                    <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" Glyph="{x:Bind Item.AutoSaveGlyph, Mode=OneWay}" />
                 </MenuFlyoutItem.Icon>
             </MenuFlyoutItem>
             <MenuFlyoutSeparator />
@@ -138,7 +138,7 @@
                 Style="{StaticResource AppMenuFlyoutItemStyle}"
                 Text="Open website">
                 <MenuFlyoutItem.Icon>
-                    <FontIcon Glyph="&#xE774;" />
+                    <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" Glyph="&#xE774;" />
                 </MenuFlyoutItem.Icon>
             </MenuFlyoutItem>
         </MenuFlyout>
@@ -284,6 +284,7 @@
         <!--  Over the artwork, as siblings of the card button (buttons can't nest): more options, favourite and play.  -->
         <Grid Height="{StaticResource CardArtSize}" VerticalAlignment="Top">
             <FontIcon
+                FontFamily="{StaticResource SymbolThemeFontFamily}"
                 x:Name="FavoriteMark"
                 Margin="0,14,14,0"
                 HorizontalAlignment="Right"
@@ -306,7 +307,7 @@
                 Opacity="0"
                 Style="{StaticResource StationArtIconButtonStyle}"
                 ToolTipService.ToolTip="More options">
-                <FontIcon FontSize="13" Glyph="&#xE712;" />
+                <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" FontSize="13" Glyph="&#xE712;" />
             </Button>
             <Button
                 x:Name="FavoriteButton"
@@ -319,7 +320,7 @@
                 Opacity="0"
                 Style="{StaticResource StationArtIconButtonStyle}"
                 ToolTipService.ToolTip="{x:Bind Item.FavoriteLabel, Mode=OneWay}">
-                <FontIcon FontSize="13" Glyph="{x:Bind Item.FavoriteGlyph, Mode=OneWay}" />
+                <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" FontSize="13" Glyph="{x:Bind Item.FavoriteGlyph, Mode=OneWay}" />
             </Button>
             <Button
                 x:Name="PlayButton"
@@ -333,7 +334,7 @@
                 Opacity="0"
                 Style="{StaticResource CardPlayButtonStyle}"
                 ToolTipService.ToolTip="Play">
-                <FontIcon FontSize="14" Glyph="&#xF5B0;" />
+                <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" FontSize="14" Glyph="&#xF5B0;" />
             </Button>
         </Grid>
     </Grid>

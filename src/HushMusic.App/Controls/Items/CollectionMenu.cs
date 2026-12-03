@@ -75,7 +75,7 @@ public static class CollectionMenu
     // Every action reports its own errors, so fire-and-forget is safe.
     private static MenuFlyoutItem Item(string text, string glyph, Func<Task> action)
     {
-        var item = new MenuFlyoutItem { Text = text, Style = TrackMenu.ItemStyle, Icon = new FontIcon { Glyph = glyph } };
+        var item = new MenuFlyoutItem { Text = text, Style = TrackMenu.ItemStyle, Icon = new FontIcon { FontFamily = HushMusic.App.Helpers.Symbols.Font, Glyph = glyph } };
         item.Click += (_, _) => _ = action();
         return item;
     }
